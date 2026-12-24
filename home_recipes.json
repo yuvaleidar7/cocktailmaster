@@ -1,0 +1,242 @@
+[
+ {
+  "name": "Chili Campari Sour",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "20 ml",
+    "name": "Gin"
+   },
+   {
+    "measure": "35 ml",
+    "name": "Campari"
+   },
+   {
+    "measure": "30 ml",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": "15 ml",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "2 slices",
+    "name": "Chili pepper"
+   },
+   {
+    "measure": "Few drops",
+    "name": "Egg white (optional)"
+   }
+  ],
+  "preparation": "Gently muddle the chili slices with the sugar syrup in a shaker. Add the remaining ingredients and ice, then shake well. Strain into a chilled glass. NOTE: Muddle lightly and taste first, because some chilies are much hotter than others.",
+  "image": "hb_chilicamparisour.webp",
+  "credit": {
+   "title": "The Primrose",
+   "author": "sarahstierch",
+   "page": "https://www.flickr.com/photos/7633518@N08/51964473457",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "name": "Ginger Old Fashioned",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "60 ml",
+    "name": "Bourbon"
+   },
+   {
+    "measure": "1 tsp",
+    "name": "Sugar"
+   },
+   {
+    "measure": "3 dashes",
+    "name": "Bitters"
+   },
+   {
+    "measure": "3 slices",
+    "name": "Fresh ginger"
+   },
+   {
+    "measure": "1 strip",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Muddle the ginger slices with the sugar and bitters in a mixing glass. Add the whiskey and ice, then stir for 20 seconds. Strain into a glass with fresh ice and garnish with the orange peel.",
+  "image": "hb_gingeroldfashioned.webp",
+  "credit": {
+   "title": "Rye Old Fashioned [57/366]",
+   "author": "timsackton",
+   "page": "https://www.flickr.com/photos/43581314@N08/24662811083",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  }
+ },
+ {
+  "name": "Ginger Lemon Shot",
+  "glass": "Shot glass",
+  "ingredients": [
+   {
+    "measure": "45 ml",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": "15 ml",
+    "name": "Honey"
+   },
+   {
+    "measure": "4 slices",
+    "name": "Fresh ginger"
+   }
+  ],
+  "preparation": "Muddle the ginger well with the honey. Add the lemon juice and stir until the honey dissolves. Strain into a small glass and serve chilled.",
+  "image": "hb_gingerlemonshot.webp",
+  "credit": {
+   "title": "Wonderful ginger shots",
+   "author": "andybullock77",
+   "page": "https://www.flickr.com/photos/94549249@N00/5696863911",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "name": "Angostura Sour",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "30 ml",
+    "name": "Bourbon"
+   },
+   {
+    "measure": "15 ml",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "25 ml",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": "20 ml",
+    "name": "Sugar syrup"
+   }
+  ],
+  "preparation": "Shake all ingredients well with ice. Strain into a chilled glass.",
+  "image": "hb_angosturasour.webp",
+  "credit": {
+   "title": "VTR - Trinidad Sour",
+   "author": "Edsel L",
+   "page": "https://www.flickr.com/photos/27119975@N00/18045674468",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  }
+ },
+ {
+  "name": "Chili Campari on the Rocks",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "50 ml",
+    "name": "Campari"
+   },
+   {
+    "measure": "2 slices",
+    "name": "Chili pepper"
+   }
+  ],
+  "preparation": "Place the chili slices in a glass and press them lightly. Add ice, pour in the Campari and stir for 15 seconds. NOTE: Take the chili out once it is as hot as you like.",
+  "image": "hb_chilicampariontherocks.webp",
+  "credit": {
+   "title": "Negroni",
+   "author": "mariobonifacio",
+   "page": "https://www.flickr.com/photos/9925629@N05/13979819930",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  }
+ },
+ {
+  "name": "Campari Sour",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "45 ml",
+    "name": "Campari"
+   },
+   {
+    "measure": "30 ml",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": "15 ml",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "Few drops",
+    "name": "Egg white (optional)"
+   }
+  ],
+  "preparation": "Shake all ingredients well with ice. Strain into a chilled glass.",
+  "image": "hb_camparisour.webp",
+  "credit": {
+   "title": "Juniper & Thyme (Plymouth Gin, Strawberry, Pomegranate and Thyme Shrub, Lemon, Aquafaba, Angostura)",
+   "author": "sarahstierch",
+   "page": "https://www.flickr.com/photos/7633518@N08/40878110723",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "name": "Sweet Chili Bourbon",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "60 ml",
+    "name": "Bourbon"
+   },
+   {
+    "measure": "25 ml",
+    "name": "Honey"
+   },
+   {
+    "measure": "2 slices",
+    "name": "Chili pepper"
+   }
+  ],
+  "preparation": "Muddle the chili lightly with the honey in a mixing glass. Add the whiskey and ice, then stir until the honey dissolves. Strain into a glass with fresh ice.",
+  "image": "hb_sweetchilibourbon.webp",
+  "credit": {
+   "title": "whiskey on the rocks",
+   "author": "Dominick Guzzo",
+   "page": "https://www.flickr.com/photos/49782305@N02/5980831098",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "name": "Bitter Gin Sour",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "50 ml",
+    "name": "Gin"
+   },
+   {
+    "measure": "25 ml",
+    "name": "Campari"
+   },
+   {
+    "measure": "30 ml",
+    "name": "Lemon juice"
+   }
+  ],
+  "preparation": "Shake all ingredients well with ice. Strain into a chilled glass. NOTE: If it is too sharp, add 5 ml of sugar syrup.",
+  "image": "hb_bitterginsour.webp",
+  "credit": {
+   "title": "Papageno cocktail, light aperitif with grappa vermouth and bergamot",
+   "author": "Wine Dharma",
+   "page": "https://www.flickr.com/photos/31027007@N08/37509946801",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ }
+]

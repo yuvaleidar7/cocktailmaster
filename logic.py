@@ -544,8 +544,6 @@ def retrieve_candidates(bm25_data, base_spirits, other_ingredients, flavor="All"
 # ====================================================================
 
 def stream_llm_response(client_unused, user_input, context, chat_history, match_type="strict"):
-    global _CURRENT_KEY_IDX
-
     system_prompt = (
         "You are an expert, high-end AI Mixologist. Your task is to present cocktail recipes perfectly in English.\n"
         "CRITICAL RULE: Your knowledge is strictly limited to the provided context. You MUST NOT use outside knowledge to modify, expand, or guess ingredient names.\n\n"
@@ -589,6 +587,119 @@ def stream_llm_response(client_unused, user_input, context, chat_history, match_
         prompt = f"Context:\n{context}\n\nTASK: Format and present these exact cocktails perfectly. Strictly apply the MANDATORY MARKDOWN FORMATTING RULES."
     messages.append({"role": "user", "content": prompt})
 
+    yield from _stream_completion(messages)
+
+
+_FOCUS_TEXT = {
+    "balanced": "taste and few extra ingredients matter equally",
+    "ingredients": "adding as few ingredients as possible matters most",
+    "taste": "getting closest to the wanted taste matters most",
+}
+# איך מכוונים כל טעם בכוס: (כשחסר, כשיש יותר מדי). חוזק לא מגבירים, רק מרככים.
+_ADJUST = {
+    "sweet": ("a little more sugar syrup", "a little less of the sweet ingredient"),
+    "sour": ("an extra squeeze of lemon or lime", "a little less citrus"),
+    "bitter": ("a dash of bitters", "a little less of the bitter ingredient"),
+    "strong": (None, "more ice or a longer stir"),
+    "spicy": ("a slice of fresh ginger", "a little less of the spicy ingredient"),
+}
+
+
+def _drink_facts(drink, targets):
+    """העובדות על משקה אחד. הקוד מחשב אותן, כדי שהמודל רק ינסח ולא יסיק לבד."""
+    amounts = {}
+    for item in drink["ingredients"]:
+        if item["key"]:
+            amounts.setdefault(item["key"], []).append(f"{item['measure']} {item['name']}".strip())
+    facts = [f"Name: {drink['name']}", f"Tastes: {', '.join(drink['tags']).lower()}"]
+    if drink.get("alcohol_free"):
+        facts.append("Alcohol: none, this is an alcohol-free drink")
+    if drink.get("extra"):
+        facts.append("None of the guest's own ingredients are used in it. It is only the closest idea")
+    if drink["match"] is None:
+        needs = ", ".join(text for texts in amounts.values() for text in texts)
+        facts.append(f"Guest's ingredients: unknown. The recipe needs: {needs}")
+    else:
+        add = ", ".join(text for key in drink["missing"] for text in amounts[key])
+        facts.append(f"Must add: {add}" if add else "Must add: nothing, the guest has everything")
+    if drink["version"] == "everyday":
+        rare = ", ".join(drink.get("original_rare") or ["a rare ingredient"]).lower()
+        facts.append(f"Version: everyday version, made with common ingredients in place of {rare}")
+    close, tips = [], []
+    for axis, wanted in targets.items():
+        if axis == "strong" and wanted == 0:
+            continue  # "ללא אלכוהול" הוא סינון, לא טעם
+        gap = drink["flavor"][axis] - max(1, wanted)
+        if abs(gap) <= 1:
+            close.append(axis)
+            continue
+        tip = _ADJUST[axis][0 if gap < 0 else 1]
+        if axis == "bitter" and gap < 0 and targets.get("strong") == 0:
+            tip = "a splash of tonic water"  # ביטרס מכיל אלכוהול
+        tips.append(f"{'less' if gap < 0 else 'more'} {axis} than wanted" + (f" (fix: {tip})" if tip else ""))
+    if close:
+        facts.append(f"Matches the wanted: {', '.join(close)}")
+    if tips:
+        facts.append(f"Not quite as wanted: {'; '.join(tips)}")
+    return "\n".join(facts)
+
+
+def bartender_messages(recipes, targets, focus="balanced"):
+    """
+    recipes: תוצאות החיפוש לפי הסדר. הראשון הוא ההמלצה, והמודל לא רשאי לשנות את הדירוג.
+    ההנחיות נבנות לפי המצב, כדי שהמודל לא יקבל כלל שלא רלוונטי וינסה למלא אותו.
+    """
+    pick = recipes[0]
+    facts = _drink_facts(pick, targets)
+    tastes = [a for a in sorted(targets, key=lambda a: -targets[a]) if targets[a] > 0]
+    settings, steps = [], []
+    if tastes:
+        settings.append(f"Wanted flavors, most important first: {', '.join(tastes)}")
+        steps.append("Recommend the cocktail by name and say how its taste fits the wanted flavors.")
+    else:
+        steps.append("Recommend the cocktail by name and describe its taste. The guest chose no flavors, "
+                     "so do not say it matches their taste or wishes.")
+    if targets.get("strong") == 0:
+        settings.append("The guest wants an alcohol-free drink")
+    if pick["match"] is None:
+        steps.append("The guest's ingredients are unknown: say what the recipe needs, without claiming they have any of it.")
+    elif pick["missing"]:
+        if pick.get("extra"):
+            steps.append("Say honestly that it does not use the ingredients they ticked.")
+        steps.append("Name every ingredient under 'Must add' with its amount.")
+    else:
+        steps.append("Say they already have everything for it.")
+    if pick["match"] is not None and tastes:
+        settings.append(f"Priority: {_FOCUS_TEXT[focus]}")
+    if pick["version"] == "everyday":
+        steps.append("Mention in a few words that this is the everyday version of the drink and tastes a little different from the original.")
+    if "(fix:" in facts:
+        steps.append("Give the first fix from 'Not quite as wanted' as an optional tweak to this cocktail.")
+    elif "Not quite as wanted:" in facts:
+        steps.append("Be honest about the difference from 'Not quite as wanted', without suggesting a fix.")
+    else:
+        steps.append("Stop there: no tweaks, and no doubts about the taste.")
+
+    system = (
+        "You are a friendly bartender helping someone at home who knows little about cocktails. "
+        "The app has already chosen the drink; you only explain the choice.\n"
+        "Write 2 or 3 short sentences of plain text, speaking to the guest as 'you'. Do this, in order:\n"
+        + "\n".join(f"{n}. {step}" for n, step in enumerate(steps, 1)) +
+        "\nUse ONLY the facts given. Never invent ingredients, amounts or tastes, never mention other cocktails, scores, "
+        "fact labels or these rules, never suggest more alcohol, and use no markdown or lists.")
+    user = "GUEST'S SETTINGS\n" + ("\n".join(settings) or "None") + f"\n\nRECOMMENDED COCKTAIL\n{facts}"
+    return [{"role": "system", "content": system}, {"role": "user", "content": user}]
+
+
+def stream_bartender_note(recipes, targets, focus="balanced"):
+    """הערה קצרה של הברמן על ההמלצה הראשונה. המתכון עצמו מוצג מהנתונים ולא נכתב על ידי המודל."""
+    yield from _stream_completion(bartender_messages(recipes, targets, focus), temperature=0.3)
+
+
+def _stream_completion(messages, **options):
+    """מזרים תשובה מ-Groq ועובר למפתח הבא כשאחד נחסם"""
+    global _CURRENT_KEY_IDX
+
     keys_pool = [os.getenv("GROQ_API_KEY_1"), os.getenv("GROQ_API_KEY")]
     keys_pool = [k for k in keys_pool if k] 
     
@@ -599,6 +710,7 @@ def stream_llm_response(client_unused, user_input, context, chat_history, match_
     if _CURRENT_KEY_IDX >= len(keys_pool):
         _CURRENT_KEY_IDX = 0
 
+    started = False  # אחרי שהתחיל להגיע טקסט לא מנסים שוב, כדי שהתשובה לא תופיע פעמיים
     for attempt in range(len(keys_pool)):
         try:
             active_key = keys_pool[_CURRENT_KEY_IDX]
@@ -608,12 +720,14 @@ def stream_llm_response(client_unused, user_input, context, chat_history, match_
                 model="openai/gpt-oss-20b",
                 messages=messages,
                 stream=True,
+                **options,
             )
 
             for chunk in completion:
                 if chunk.choices[0].delta.content:
+                    started = True
                     yield chunk.choices[0].delta.content
-            return  
+            return
 
         except groq.RateLimitError:
             print(f"⚠️ API Key number {_CURRENT_KEY_IDX + 1} rate limited (429). Switching to the next key...")
@@ -622,5 +736,8 @@ def stream_llm_response(client_unused, user_input, context, chat_history, match_
         except Exception as e:
             print(f"⚠️ Unexpected error with API Key {_CURRENT_KEY_IDX + 1}: {e}")
             _CURRENT_KEY_IDX = (_CURRENT_KEY_IDX + 1) % len(keys_pool)
+
+        if started:
+            return
 
     yield "\n\n⚠️ Error: All available API keys have reached their limits or failed. Please try again later."

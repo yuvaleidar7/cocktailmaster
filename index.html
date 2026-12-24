@@ -1,503 +1,143 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cocktailmaster 2.0 – Cocktail Master</title>
-    <meta name="description" content="Find cocktail recipes by selecting the ingredients you have at your bar.">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Cocktailmaster 2.0</title>
+    <meta name="description" content="Set the flavor you want, tick what is in your bar, and get cocktails that fit both.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css?v=3">
     <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/images/icon.png">
+    <link rel="apple-touch-icon" href="/images/icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="theme-color" content="#A98238">
-    
-    <style>
-        /* ── משתני עיצוב - פלטת בר יוקרתי בהיר (שיש, שמפנייה וזהב מוברש) ──────────────────────── */
-        :root {
-            --bg-gradient-start: #FAF8F5; /* גוון שמנת-שנהב רך ויוקרתי */
-            --bg-gradient-end: #EFEBE4;   /* גוון אבן טרוורטין בהירה */
-            --container-bg: #FFFFFF;      /* כרטיס לבן נקי ובוהק */
-            --border-color: rgba(169, 130, 56, 0.2); /* מסגרת זהב שמפנייה עדינה */
-            --accent-color: #A98238;      /* זהב מוברש עמוק לקריאות מושלמת */
-            --accent-hover: #C5A059;      /* זהב שמפנייה זוהר במעבר עכבר */
-            --text-color: #241E1A;        /* חום אספרסו עמוק ומתוחכם לטקסט הראשי */
-            --text-muted: #7A6E65;        /* גוון ברונזה-אפרפר עמום לטקסט משני */
-            --input-bg: #FDFDFD;          /* רקע אזור התוצאות */
-        }
-
-        /* ── Reset & Base ───────────────────────────────────── */
-        *,
-        *::before,
-        *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
-            background: linear-gradient(145deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
-            color: var(--text-color);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 40px 16px 60px;
-        }
-
-        /* ── Container ──────────────────────────────────────── */
-        .container {
-            background: var(--container-bg);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--border-color);
-            padding: 36px 32px 40px;
-            border-radius: 20px;
-            box-shadow: 0 30px 60px rgba(36, 30, 26, 0.05); /* צל סופר-רך ויוקרתי */
-            width: 100%;
-            max-width: 720px;
-        }
-
-        h1 {
-            font-size: 2rem;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 6px;
-            background: linear-gradient(135deg, var(--accent-hover), var(--accent-color));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            letter-spacing: -0.5px;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 32px;
-        }
-
-        /* ── Category Sections ──────────────────────────────── */
-        .category {
-            margin-bottom: 24px;
-        }
-
-        .category-title {
-            font-size: 1.05rem;
-            font-weight: 600;
-            color: var(--accent-color);
-            margin-bottom: 12px;
-            padding-bottom: 6px;
-            border-bottom: 1px solid var(--border-color);
-            letter-spacing: 0.3px;
-        }
-
-        .chips-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        /* ── Chip (label + hidden checkbox) ─────────────────── */
-        .tag-label {
-            cursor: pointer;
-            user-select: none;
-            display: inline-flex;
-            align-items: center;
-        }
-
-        .tag-label input[type="checkbox"] {
-            display: none;
-        }
-
-        .tag-text {
-            display: inline-block;
-            padding: 8px 18px;
-            font-size: 0.88rem;
-            font-weight: 500;
-            border-radius: 20px;
-            border: 1px solid rgba(36, 30, 26, 0.08); 
-            background: rgba(36, 30, 26, 0.02);       
-            color: var(--text-muted);
-            transition: all 0.25s ease;
-        }
-
-        .tag-text:hover {
-            background: rgba(169, 130, 56, 0.08);
-            border-color: var(--accent-color);
-            color: var(--text-color);
-        }
-
-        /* Checked state */
-        .tag-label input[type="checkbox"]:checked+.tag-text {
-            background: linear-gradient(135deg, var(--accent-hover), var(--accent-color));
-            color: #FFFFFF; /* טקסט לבן נקי ובוהק על רקע הזהב היוקרתי */
-            font-weight: 600;
-            border-color: transparent;
-            box-shadow: 0 6px 16px rgba(169, 130, 56, 0.25);
-        }
-
-        /* ── אזור כפתור החיפוש המרכזי ────────────────────────── */
-        .button-row {
-            display: flex;
-            justify-content: center;
-            margin-top: 28px;
-        }
-
-        #searchBtn {
-            padding: 14px 40px;
-            background: linear-gradient(135deg, var(--accent-hover), var(--accent-color));
-            color: #FFFFFF;
-            border: none;
-            border-radius: 25px; /* מראה קפסולה יוקרתי */
-            cursor: pointer;
-            font-size: 1rem;
-            font-weight: 600;
-            font-family: inherit;
-            letter-spacing: 0.5px;
-            transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
-            white-space: nowrap;
-            box-shadow: 0 4px 14px rgba(169, 130, 56, 0.2);
-        }
-
-        #searchBtn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 22px rgba(169, 130, 56, 0.35);
-        }
-
-        #searchBtn:active {
-            transform: translateY(0);
-        }
-
-        /* ── Results Area ───────────────────────────────────── */
-        #resultsArea {
-            display: block;
-            margin-top: 36px;
-            text-align: left;
-            direction: ltr;
-            background: var(--input-bg); 
-            padding: 26px;
-            border-radius: 14px;
-            min-height: 48px;
-            line-height: 1.75;
-            border-left: 4px solid var(--accent-color);
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            border-top: 1px solid rgba(169, 130, 56, 0.1);
-            border-bottom: 1px solid rgba(169, 130, 56, 0.1);
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.01);
-        }
-
-        #resultsArea h3 {
-            clear: both;             
-            color: var(--accent-color);
-            font-size: 1.4rem;       
-            margin-top: 40px;
-            margin-bottom: 18px;
-            padding-top: 28px;
-            border-top: 1px solid rgba(169, 130, 56, 0.15); 
-            display: block;
-            width: 100%;
-        }
-
-        #resultsArea h3:first-of-type {
-            margin-top: 4px;
-            padding-top: 0;
-            border-top: none;
-        }
-
-        #resultsArea img {
-            float: right;             
-            width: 160px;            
-            height: 160px;           
-            object-fit: cover;       
-            border-radius: 12px;     
-            margin-left: 24px;      
-            margin-bottom: 16px;     
-            box-shadow: 0 8px 24px rgba(36, 30, 26, 0.08); /* צל רך ומעודן לתמונת הקוקטייל */
-        }
-
-        #resultsArea strong {
-            color: var(--text-color);
-        }
-
-        #resultsArea ul {
-            padding-left: 20px;
-            margin-top: 5px;
-        }
-
-        #resultsArea li {
-            margin-bottom: 6px;
-            color: var(--text-color);
-        }
-
-        /* ── Welcome Modal ───────────────────────────────────── */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(36, 30, 26, 0.6);
-            backdrop-filter: blur(5px);
-            -webkit-backdrop-filter: blur(5px);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-        
-        .modal-overlay.active {
-            display: flex;
-        }
-        
-        .modal-content {
-            background: var(--container-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            padding: 30px;
-            max-width: 500px;
-            width: 100%;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-            position: relative;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-        
-        .modal-content h2 {
-            color: var(--accent-color);
-            margin-bottom: 20px;
-            font-size: 1.5rem;
-            text-align: center;
-        }
-        
-        .modal-content p, .modal-content li {
-            color: var(--text-color);
-            font-size: 0.95rem;
-            line-height: 1.6;
-            margin-bottom: 12px;
-        }
-        
-        .modal-content ul {
-            padding-left: 20px;
-            margin-bottom: 15px;
-        }
-        
-        .disclaimer {
-            font-size: 0.75rem !important; /* אזהרה קטנה כאותיות קטנות */
-            color: var(--text-muted) !important;
-            background: rgba(36, 30, 26, 0.05);
-            padding: 10px;
-            border-radius: 8px;
-            border-left: 4px solid #d9534f; /* פס אדום משמאל כי האפליקציה באנגלית */
-            margin-top: 20px;
-            line-height: 1.4;
-        }
-        
-        .close-modal-btn {
-            display: block;
-            width: 100%;
-            padding: 14px;
-            margin-top: 24px;
-            background: linear-gradient(135deg, var(--accent-hover), var(--accent-color));
-            color: #fff;
-            border: none;
-            border-radius: 14px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 4px 14px rgba(169, 130, 56, 0.2);
-            transition: transform 0.15s;
-        }
-        
-        .close-modal-btn:hover {
-            transform: translateY(-2px);
-        }
-
-        @media (max-width: 500px) {
-            body {
-                padding-bottom: 40px; /* הקטנו את הריווח כי הכפתור כבר לא תופס מקום למטה */
-            }
-
-            .container {
-                padding: 28px 20px 32px;
-            }
-
-            h1 {
-                font-size: 1.6rem;
-            }
-
-            /* הצמדת אזור הכפתור מתחת לתפריט המרכיבים (Sticky Top) */
-            .button-row.is-sticky {
-                position: sticky;
-                top: 10px; /* המרחק מהקצה העליון בעת גלילה */
-                background: var(--container-bg); /* שימוש ברקע הלבן כדי שהטקסט לא ישתקף מאחוריו */
-                padding: 15px 0;
-                margin-top: 10px;
-                margin-bottom: 20px;
-                z-index: 1000;
-            }
-
-            #searchBtn {
-                width: 100%;
-                border-radius: 14px;
-                padding: 16px;
-            }
-            
-            #resultsArea img {
-                float: none;
-                margin: 0 auto 15px;
-                display: block;
-                max-width: 100%;
-            }
-        }
-    </style>
+    <meta name="theme-color" content="#f5c93b">
 </head>
-
 <body>
 
-    <div class="container">
-        <h1>🍸 Cocktailmaster 2.0</h1>
-        <p class="subtitle">Choose the ingredients you have at your bar</p>
-        
-        <div style="background-color: #E8F4FD; border-left: 4px solid #2196F3; padding: 12px; margin-bottom: 20px; border-radius: 4px; font-size: 0.9rem; color: #0D47A1;">
-            💡 <strong>Tip:</strong> For the most accurate results, it is highly recommended to select at least one base spirit.
+<header class="hero">
+    <div class="wrap hero-grid">
+        <div class="intro">
+            <h1>What do you feel like drinking?</h1>
+            <p>Choose a flavor, a kind of alcohol, or both. You get the five cocktails that fit best.</p>
+            <!-- הכוס מתמלאת בשכבות לפי הטעמים שנבחרו -->
+            <svg class="glass" viewBox="0 0 200 270" role="img" aria-label="Glass filled with the flavors you chose">
+                <defs>
+                    <clipPath id="bowl"><path d="M34 50 H166 L152 240 Q151 250 141 250 H59 Q49 250 48 240 Z"/></clipPath>
+                </defs>
+                <ellipse cx="104" cy="256" rx="76" ry="8" fill="#1c1912" opacity=".16"/>
+                <path d="M26 42 H174 L159 244 Q157 260 141 260 H59 Q43 260 41 244 Z" fill="#fff" opacity=".5"/>
+                <g clip-path="url(#bowl)">
+                    <g id="layers"></g>
+                    <g fill="#fff" opacity=".26">
+                        <rect x="58" y="150" width="40" height="40" rx="7" transform="rotate(-14 78 170)"/>
+                        <rect x="102" y="182" width="42" height="42" rx="7" transform="rotate(11 123 203)"/>
+                        <rect x="98" y="112" width="38" height="38" rx="7" transform="rotate(24 117 131)"/>
+                    </g>
+                    <path d="M34 50 H62 L68 250 H48 Z" fill="#fff" opacity=".28"/>
+                </g>
+                <path d="M26 42 H174 L159 244 Q157 260 141 260 H59 Q43 260 41 244 Z" fill="none" stroke="#1c1912" stroke-width="4" stroke-linejoin="round"/>
+                <g transform="translate(160 44)">
+                    <circle r="31" fill="#e9a90f" stroke="#1c1912" stroke-width="4"/>
+                    <circle r="23" fill="#fff3b8"/>
+                    <path d="M0-21V21M-21 0H21M-15-15 15 15M15-15-15 15" stroke="#e9a90f" stroke-width="4"/>
+                </g>
+            </svg>
         </div>
-        
-        <div class="category">
-            <div class="category-title">🥃 Base Spirits</div>
-            <div class="chips-grid">
-                <label class="tag-label"><input type="checkbox" value="Vodka"><span class="tag-text">Vodka</span></label>
-                <label class="tag-label"><input type="checkbox" value="Gin"><span class="tag-text">Gin</span></label>
-                <label class="tag-label"><input type="checkbox" value="Tequila"><span class="tag-text">Tequila</span></label>
-                <label class="tag-label"><input type="checkbox" value="Mezcal"><span class="tag-text">Mezcal</span></label>
-                <label class="tag-label"><input type="checkbox" value="Whiskey"><span class="tag-text">Whiskey</span></label>
-                <label class="tag-label"><input type="checkbox" value="Smoked Whiskey"><span class="tag-text">Smoked Whiskey</span></label>
-                 <label class="tag-label"><input type="checkbox" value="White Rum"><span class="tag-text">White Rum</span></label>               
-                <label class="tag-label"><input type="checkbox" value="Dark Rum"><span class="tag-text">Dark Rum</span></label>
-                <label class="tag-label"><input type="checkbox" value="Brandy"><span class="tag-text">Brandy</span></label>
-                <label class="tag-label"><input type="checkbox" value="Cognac"><span class="tag-text">Cognac</span></label>
+
+        <section class="mixer" aria-labelledby="mixerTitle">
+            <div class="row-head">
+                <h2 id="mixerTitle" tabindex="-1">Pick a flavor</h2>
+                <button type="button" class="link" id="resetFlavors" hidden>Reset</button>
             </div>
-        </div>
-
-        <div class="category">
-            <div class="category-title">🍾 Liqueurs & Wine</div>
-            <div class="chips-grid">
-                <label class="tag-label"><input type="checkbox" value="Orange Liqueur"><span class="tag-text">Orange Liqueur </span></label>
-                <label class="tag-label"><input type="checkbox" value="Campari"><span class="tag-text">Campari</span></label>
-                <label class="tag-label"><input type="checkbox" value="Aperol"><span class="tag-text">Aperol</span></label>
-                <label class="tag-label"><input type="checkbox" value="Coffee Liqueur"><span class="tag-text">Coffee Liqueur (Kahlúa)</span></label>
-                <label class="tag-label"><input type="checkbox" value="Amaretto"><span class="tag-text">Amaretto (Almond)</span></label>
-                <label class="tag-label"><input type="checkbox" value="Sweet Vermouth"><span class="tag-text">Sweet Vermouth</span></label>
-                <label class="tag-label"><input type="checkbox" value="Dry Vermouth"><span class="tag-text">Dry Vermouth</span></label>
-                <label class="tag-label"><input type="checkbox" value="Chartreuse"><span class="tag-text">Chartreuse</span></label>
-                <label class="tag-label"><input type="checkbox" value="Absinthe"><span class="tag-text">Absinthe</span></label>
-                <label class="tag-label"><input type="checkbox" value="Sparkling Wine, Champagne, Cava, Prosecco"><span class="tag-text">Sparkling Wine (Champagne / Cava)</span></label>
-                <label class="tag-label"><input type="checkbox" value="Wine"><span class="tag-text">Wine (White / Red)</span></label>
-            </div>
-        </div>
-
-        <div class="category">
-            <div class="category-title">🍯 Syrups & Sweeteners</div>
-            <div class="chips-grid">
-                <label class="tag-label"><input type="checkbox" value="Sugar Syrup"><span class="tag-text">Simple Syrup</span></label>
-                <label class="tag-label"><input type="checkbox" value="Grenadine"><span class="tag-text">Grenadine</span></label>
-                <label class="tag-label"><input type="checkbox" value="Honey Syrup"><span class="tag-text">Honey Syrup</span></label>
-                <label class="tag-label"><input type="checkbox" value="Orgeat"><span class="tag-text">Orgeat (Almond Syrup)</span></label>
-                <label class="tag-label"><input type="checkbox" value="Sugar"><span class="tag-text">Sugar</span></label>
-            </div>
-        </div>
-
-        <div class="category">
-            <div class="category-title">🍋 Juices & Mixers</div>
-            <div class="chips-grid">
-                <label class="tag-label"><input type="checkbox" value="Lemon Juice"><span class="tag-text">Lemon Juice</span></label>
-                <label class="tag-label"><input type="checkbox" value="Lime Juice"><span class="tag-text">Lime Juice</span></label>
-                <label class="tag-label"><input type="checkbox" value="Orange Juice"><span class="tag-text">Orange Juice</span></label>
-                <label class="tag-label"><input type="checkbox" value="Pineapple Juice"><span class="tag-text">Pineapple Juice</span></label>
-                <label class="tag-label"><input type="checkbox" value="Grapefruit Juice"><span class="tag-text">Grapefruit Juice</span></label>
-                <label class="tag-label"><input type="checkbox" value="Cranberry Juice"><span class="tag-text">Cranberry Juice</span></label>
-                <label class="tag-label"><input type="checkbox" value="Tomato Juice"><span class="tag-text">Tomato Juice</span></label>
-                <label class="tag-label"><input type="checkbox" value="Soda Water"><span class="tag-text">Soda</span></label>
-                <label class="tag-label"><input type="checkbox" value="Ginger Beer"><span class="tag-text">Ginger Beer</span></label>
-                <label class="tag-label"><input type="checkbox" value="Ginger Ale"><span class="tag-text">Ginger Ale</span></label>
-                <label class="tag-label"><input type="checkbox" value="Cola"><span class="tag-text">Cola</span></label>
-                <label class="tag-label"><input type="checkbox" value="Espresso"><span class="tag-text">Espresso</span></label>
-                <label class="tag-label"><input type="checkbox" value="Cream"><span class="tag-text">Cream</span></label>
-            </div>
-        </div>
-
-        <div class="category">
-            <div class="category-title">🌿 Bitters, Garnishes & Misc</div>
-            <div class="chips-grid">
-                <label class="tag-label"><input type="checkbox" value="Angostura Bitters"><span class="tag-text">Angostura Bitters</span></label>
-                <label class="tag-label"><input type="checkbox" value="Orange Bitters"><span class="tag-text">Orange Bitters</span></label>
-                <label class="tag-label"><input type="checkbox" value="Peychaud's Bitters"><span class="tag-text">Peychaud's Bitters</span></label>
-                <label class="tag-label"><input type="checkbox" value="Mint"><span class="tag-text">Mint</span></label>
-                <label class="tag-label"><input type="checkbox" value="Basil"><span class="tag-text">Basil</span></label>
-                <label class="tag-label"><input type="checkbox" value="Egg White"><span class="tag-text">Egg White</span></label>
-                <label class="tag-label"><input type="checkbox" value="Egg Yolk"><span class="tag-text">Egg Yolk</span></label>
-                <label class="tag-label"><input type="checkbox" value="Salt"><span class="tag-text">Salt</span></label>
-                <label class="tag-label"><input type="checkbox" value="Tabasco"><span class="tag-text">Tabasco</span></label>
-                <label class="tag-label"><input type="checkbox" value="Worcestershire Sauce"><span class="tag-text">Worcestershire Sauce</span></label>
-            </div>
-        </div>
-        <div class="category">
-            <div class="category-title">👅 Flavor Profile (Strict Filter)</div>
-            <div class="chips-grid">
-                <label class="tag-label">
-                    <input type="radio" name="flavor" value="All" checked>
-                    <span class="tag-text">All (No Filter)</span>
-                </label>
-                <label class="tag-label"><input type="radio" name="flavor" value="Spirit-Forward"><span class="tag-text">Spirit-Forward</span></label>
-                <label class="tag-label"><input type="radio" name="flavor" value="Spicy"><span class="tag-text">Spicy</span></label>
-                <label class="tag-label"><input type="radio" name="flavor" value="Sweet"><span class="tag-text">Sweet</span></label>
-                <label class="tag-label"><input type="radio" name="flavor" value="Sweet & Sour"><span class="tag-text">Sweet & Sour</span></label>
-                <label class="tag-label"><input type="radio" name="flavor" value="Dry"><span class="tag-text">Dry</span></label>
-                <label class="tag-label"><input type="radio" name="flavor" value="Sweet & Bitter"><span class="tag-text">Sweet & Bitter</span></label>
-            </div>
-        </div>
-
-        <input type="hidden" id="ingredientsInput" value="">
-
-        <div class="button-row is-sticky" id="searchButtonRow">
-            <button id="searchBtn" onclick="searchCocktails()">🔍 Search Cocktails</button>
-        </div>
-
-        <div id="resultsArea">Results will appear here...</div>
-        
-    </div> <div id="welcomeModal" class="modal-overlay">
-        <div class="modal-content">
-            <h2>Welcome to Cocktailmaster 2.0 🍸</h2>
-            
-            <p><strong>What is it?</strong><br>
-            Your personal bartender on your phone. This app is designed to help you find and mix the perfect cocktails based on what you already have at home.</p>
-            
-            <p><strong>How to use?</strong></p>
-            <ul>
-                <li>Browse the categories and select the ingredients currently available in your bar.</li>
-                <li><strong>Base Spirits:</strong> The base alcohol (like vodka, gin, or rum).</li>
-                <li><strong>Liqueurs & Wine:</strong> Flavor additions and liqueurs.</li>
-                <li><strong>Syrups & Mixers:</strong> The juices, syrups, and sodas that top off the drink.</li>
-                <li>Click "Search Cocktails" and let our AI do the work!</li>
-            </ul>
-
-            <p><strong>Where do the recipes come from?</strong><br>
-            The recipes are pulled from a dedicated database and processed in real time by an AI model to ensure optimal matching and precise pouring measurements for every drink.</p>
-
-            <div class="disclaimer">
-                <strong>⚠️ Disclaimer:</strong><br>
-                The use of this app, preparation of drinks, and consumption of alcohol are strictly at the user's own risk. Please drink responsibly (legal drinking age applies)! The app developer bears no responsibility for any damage, injury, intoxication, or any other issue resulting from reliance on this app.
-            </div>
-
-            <button class="close-modal-btn" onclick="closeModal()">Got it, let's drink!</button>
-        </div>
+            <div class="presets" id="presets" role="group" aria-label="Quick flavors"></div>
+            <p class="hint">Or rate each flavor from 1 to 10. A higher number counts more.</p>
+            <div id="sliders"></div>
+            <h2 class="spirit-title" id="spiritTitle">Kind of alcohol</h2>
+            <p class="hint">Pick one or more, or skip it and go by flavor alone.</p>
+            <div class="chips" id="spirits" role="group" aria-labelledby="spiritTitle"></div>
+            <button type="button" class="button" id="findTop">Find my cocktails</button>
+        </section>
     </div>
+</header>
 
-    <script src="script.js"></script>
+<main class="wrap layout">
+    <section class="bar" aria-labelledby="barTitle">
+        <div class="row-head">
+            <h2 id="barTitle" tabindex="-1">What else do you have?</h2>
+            <button type="button" class="link" id="clearBar" hidden>Clear all</button>
+        </div>
+        <div class="picked" id="picked"></div>
+        <label class="field">
+            <span class="sr">Find an ingredient</span>
+            <input type="search" id="ingredientSearch" placeholder="Find an ingredient" autocomplete="off">
+        </label>
+        <div id="categories"></div>
+        <p class="hint">We assume you have ice, water, salt and pepper.</p>
+    </section>
+
+    <section class="results" id="results" aria-labelledby="resultsTitle">
+        <div class="run">
+            <fieldset class="focus" id="focusBox" hidden>
+                <legend>What matters more?</legend>
+                <label><input type="radio" name="focus" value="ingredients"><span>Fewest ingredients to add</span></label>
+                <label><input type="radio" name="focus" value="balanced" checked><span>Both equally</span></label>
+                <label><input type="radio" name="focus" value="taste"><span>Closest taste</span></label>
+            </fieldset>
+            <button type="button" class="button" id="find">Find my cocktails</button>
+        </div>
+        <div class="results-head">
+            <div>
+                <h2 id="resultsTitle" aria-live="polite">Your five cocktails</h2>
+                <p id="resultsNote"></p>
+            </div>
+        </div>
+        <div class="grid" id="grid"></div>
+        <button type="button" class="button more" id="showMore" hidden>Show the next 5</button>
+        <div class="note" id="noteBox" hidden>
+            <button type="button" class="button" id="askBartender">Ask the bartender</button>
+            <p id="noteText" aria-live="polite">Get a short AI tip on which of these to make first.</p>
+        </div>
+    </section>
+</main>
+
+<footer class="wrap">
+    Recipes: International Bartenders Association, and the
+    <a href="https://www.kaggle.com/datasets/aadyasingh55/cocktails">Cocktails</a> and
+    <a href="https://www.kaggle.com/datasets/filipkin/cocktails-and-ingredients-dataset">Cocktails and Ingredients</a> datasets on Kaggle,
+    with photos from <a href="https://www.thecocktaildb.com">TheCocktailDB</a>.
+    Flavor and alcohol levels are estimates. Please drink responsibly.
+    <button type="button" class="link" id="openAbout">About this app</button>
+</footer>
+
+<!-- סרגל קבוע: ביטול הבחירה האחרונה ואיפוס הכול, מכל מקום בעמוד -->
+<div class="actions" id="actions" role="region" aria-label="Your choices" hidden>
+    <span id="pickCount"></span>
+    <button type="button" id="undo">Undo last</button>
+    <button type="button" id="resetAll">Reset all</button>
+    <button type="button" id="findBar">Find<span class="wide"> cocktails</span></button>
+</div>
+
+<dialog id="welcome" aria-labelledby="welcomeTitle">
+    <div class="dialog-body">
+        <h2 id="welcomeTitle">Welcome to Cocktailmaster</h2>
+        <p>Your personal bartender: it finds cocktails that match your taste and what you already have at home.</p>
+        <ul>
+            <li><strong>Pick a flavor:</strong> tap a quick choice, or rate the flavors you care about from 1 to 10. A higher number counts more, and the rest stay on “Any”.</li>
+            <li><strong>Kind of alcohol:</strong> pick gin, vodka and so on to see only cocktails made with it. You can use it alone or together with flavors.</li>
+            <li><strong>What else do you have?</strong> Tick more ingredients to get drinks that need less shopping. Any brand works: triple sec, for example, is simply “Orange Liqueur”.</li>
+            <li><strong>Find my cocktails:</strong> five drinks, best first. Fewer things to add and a closer taste rank higher.</li>
+        </ul>
+        <p class="disclaimer"><strong>Disclaimer:</strong> The use of this app, preparation of drinks, and consumption
+            of alcohol are strictly at the user's own risk. Please drink responsibly (legal drinking age applies).
+            The app developer bears no responsibility for any damage, injury, intoxication, or any other issue
+            resulting from reliance on this app.</p>
+        <button type="button" class="button" id="closeWelcome">Got it, let's drink</button>
+    </div>
+</dialog>
+
+<script src="/script.js?v=3"></script>
 </body>
 </html>

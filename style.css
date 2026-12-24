@@ -1,0 +1,202 @@
+/* פלטה: צהוב לימונצ'לו, דיו כהה ולבן. לכל טעם צבע קבוע בכוס, במד ובכרטיסים. */
+:root {
+    color-scheme: light;
+    --lemon: #f5c93b;
+    --ink: #1c1912;
+    --muted: #625c4e;
+    --line: #dcd7ca;
+    --paper: #ffffff;
+    --soft: #f6f4ee;
+    --good: #1d6b3a;
+    --sweet: #d4508f;
+    --sour: #7c9a12;
+    --bitter: #a3161c;
+    --strong: #2f6db3;
+    --spicy: #e8791a;
+    --display: Caprasimo, "Cooper Black", Georgia, serif;
+    --gutter: max(4vw, 16px);
+}
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 Figtree, "Segoe UI", sans-serif; overflow-x: clip; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; text-wrap: balance; }
+h2 { font-size: 27px; }
+h2:focus { outline: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--strong); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.wrap {
+    max-width: 1280px; margin-inline: auto;
+    padding-left: max(4vw, 16px, env(safe-area-inset-left, 0px));
+    padding-right: max(4vw, 16px, env(safe-area-inset-right, 0px));
+}
+p { text-wrap: pretty; }
+.row-head .link { flex: none; }
+.row-head { display: flex; justify-content: space-between; align-items: center; min-height: 44px; gap: 12px; }
+.link { background: none; border: 0; padding: 8px 4px; min-width: 44px; min-height: 44px; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; font-size: 15px; }
+.button { background: var(--ink); color: #fff; border: 0; border-radius: 8px; padding: 12px 20px; min-height: 46px; font-weight: 600; }
+.button:hover { background: #3a3427; }
+.button:disabled { opacity: .55; cursor: default; }
+input[type=search] { width: 100%; min-height: 46px; padding: 0 14px; font-size: 16px; background: var(--paper); border: 1.5px solid #8b8473; border-radius: 8px; }
+
+/* ---------- ראש העמוד ומד הטעמים ---------- */
+.hero { background: var(--lemon); padding-block: clamp(24px, 4vw, 52px); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(20px, 5vw, 72px); align-items: center; }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) clamp(150px, 19vw, 260px); column-gap: 24px; align-items: center; }
+.intro h1 { font-size: clamp(33px, 4vw, 54px); line-height: 1.02; letter-spacing: -.01em; align-self: end; }
+.intro p { margin-top: 14px; max-width: 34ch; font-size: 17px; align-self: start; }
+.glass { grid-column: 2; grid-row: 1 / span 2; width: 100%; }
+#layers rect { transition: y .35s ease, height .35s ease; }
+.mixer { background: var(--paper); border-radius: 22px; padding: clamp(18px, 2.4vw, 30px); }
+
+.slider { display: grid; grid-template-columns: 74px minmax(0, 1fr) 56px; gap: 14px; align-items: center; min-height: 48px; }
+.slider label { font-weight: 600; }
+.slider output { font-size: 15px; text-align: right; }
+.slider output button { background: none; border: 0; min-width: 48px; min-height: 48px; padding: 10px 0 10px 8px; text-align: right; font-weight: 600; white-space: nowrap; }
+.slider output button::after { content: " ×"; color: var(--muted); }
+.slider .any { color: var(--muted); }
+.slider input { --fill: 50%; appearance: none; -webkit-appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
+.slider input::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: linear-gradient(to right, var(--c) var(--fill), #e6e2d7 var(--fill)); }
+.slider input::-moz-range-track { height: 10px; border-radius: 5px; background: linear-gradient(to right, var(--c) var(--fill), #e6e2d7 var(--fill)); }
+.slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -8px; border-radius: 50%; background: #fff; border: 5px solid var(--c); }
+.slider input::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 5px solid var(--c); }
+.slider.off input::-webkit-slider-runnable-track { background: #e6e2d7; }
+.slider.off input::-moz-range-track { background: #e6e2d7; }
+.slider.off input::-webkit-slider-thumb { border-color: #aaa392; }
+.slider.off input::-moz-range-thumb { border-color: #aaa392; }
+
+.spirit-title { margin-top: 20px; font-size: 22px; }
+.mixer .hint { margin-top: 6px; }
+#spirits { padding-block: 12px 18px; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 14px; border: 1.5px solid #bdb6a4; border-radius: 22px; background: var(--paper); font-size: 15px; font-weight: 500; }
+.chip:hover { border-color: var(--ink); }
+.chip[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+/* ---------- הבר שלי ---------- */
+.layout { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); padding-block: clamp(28px, 4vw, 48px); align-items: start; }
+.bar { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; padding: 4px; }
+.bar h2 { font-size: 25px; }
+.picked { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 10px 14px; font-size: 15px; color: var(--muted); }
+.picked button { min-height: 44px; background: var(--lemon); color: var(--ink); border: 0; border-radius: 22px; padding: 7px 13px; font-weight: 600; font-size: 14px; }
+details { border-bottom: 1px solid var(--line); }
+summary { display: flex; justify-content: space-between; padding: 14px 0; font-weight: 600; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 20px; line-height: 1; }
+details[open] summary::after { content: "–"; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 16px; }
+
+/* ---------- דגש והרצה ---------- */
+.run { margin: 0 0 32px; padding: 20px; background: var(--soft); border-radius: 12px; }
+.run legend { float: left; width: 100%; padding: 0; font: 400 22px/1.1 var(--display); margin-bottom: 14px; }
+.focus { border: 0; padding: 0; margin: 0 0 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.focus legend { grid-column: 1 / -1; }
+.focus label { position: relative; }
+.focus input { position: absolute; opacity: 0; }
+.focus span { display: grid; place-items: center; height: 100%; min-height: 48px; padding: 8px; text-align: center; font-weight: 600; font-size: 15px; line-height: 1.25; background: var(--paper); border: 1.5px solid #bdb6a4; border-radius: 8px; cursor: pointer; }
+.focus input:checked + span { background: var(--lemon); border-color: var(--ink); }
+.focus input:focus-visible + span { outline: 3px solid var(--strong); outline-offset: 2px; }
+#find, #findTop { width: 100%; font-size: 17px; min-height: 52px; }
+
+/* ---------- תוצאות ---------- */
+.results-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.results-head p { color: var(--muted); margin-top: 4px; }
+.note { display: flex; gap: 18px; align-items: center; background: var(--soft); border-radius: 12px; padding: 16px 18px; margin-top: 24px; }
+.note .button { flex: none; }
+.grid { display: grid; gap: 72px; }
+.grid.busy { opacity: .6; }
+/* בלי מסגרת סביב הכרטיס: התמונה היא מה שמפריד בין קוקטייל לקוקטייל */
+.card { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: clamp(24px, 3vw, 44px); }
+/* מסגרת ריבועית כמו התמונות עצמן: המשקה תמיד שלם, ונשאר לצד המתכון בזמן גלילה */
+.photo { position: sticky; top: 16px; align-self: start; aspect-ratio: 1; background: #0b0a08; border-radius: 22px; overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.credit { margin-top: 18px; color: var(--muted); font-size: 13px; }
+.credit a { color: inherit; }
+.badge { position: absolute; left: 14px; top: 14px; background: var(--paper); color: var(--ink); border-radius: 16px; padding: 5px 13px; font-weight: 700; font-size: 15px; box-shadow: 0 0 0 1px var(--line); }
+.badge.ready { background: var(--good); color: #fff; }
+.card-body { display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.card .name { font: 400 clamp(28px, 3.1vw, 40px)/1.05 var(--display); }
+.card .tags { color: var(--muted); font-size: 16px; }
+.card .missing { font-size: 16px; }
+
+/* המתכון המלא. התמונה משמאל, לכל גובה הכרטיס */
+.photo { grid-row: 1 / span 2; }
+.recipe { padding-top: 6px; }
+.recipe h4 { margin: 22px 0 6px; font-size: 18px; }
+.recipe ul { list-style: none; margin: 0; padding: 0; }
+.recipe ul li { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.recipe ul li > span:nth-child(2) { text-align: right; font-weight: 600; flex: none; max-width: 60%; }
+.recipe li.have > span:first-child::before { content: "✓ "; color: var(--good); font-weight: 700; }
+.recipe em { font-style: normal; font-size: 13px; font-weight: 700; background: var(--lemon); border-radius: 4px; padding: 1px 6px; margin-left: 4px; }
+.notes { margin-top: 18px; padding: 12px 16px; background: var(--soft); border-radius: 8px; }
+.notes h4 { margin: 0 0 4px; }
+.notes p + p { margin-top: 6px; }
+.versions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; background: var(--soft); border-radius: 10px; }
+.versions button { min-height: 46px; border: 0; border-radius: 7px; background: none; font-weight: 600; font-size: 15px; }
+.versions button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.recipe ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+
+/* פסי טעם: אורך = עוצמה, הקו השחור = מה שהמשתמש ביקש */
+.taste { display: grid; gap: 5px; }
+.taste div { display: grid; grid-template-columns: 52px minmax(0, 1fr) 18px; gap: 10px; align-items: center; font-size: 13px; }
+.taste i { position: relative; height: 8px; border-radius: 4px; background: #ece9e0; }
+.taste b { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--c); }
+.taste u { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; background: var(--ink); box-shadow: 0 0 0 1.5px #fff; }
+.taste span:last-child { text-align: right; font-weight: 700; }
+.empty { grid-column: 1 / -1; background: var(--soft); border-radius: 12px; padding: 32px 24px; }
+.empty h3 { font-size: 22px; margin-bottom: 8px; }
+.more { display: block; margin: 28px auto 0; }
+
+/* ---------- חלונות ---------- */
+dialog { border: 0; border-radius: 16px; padding: 0; width: min(860px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); color: var(--ink); }
+dialog::backdrop { background: rgb(20 17 12 / .72); }
+body:has(dialog[open]) { overflow: hidden; }
+#welcome { width: min(520px, calc(100vw - 24px)); }
+.dialog-body { padding: clamp(20px, 4vw, 34px); display: grid; gap: 14px; }
+.dialog-body ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.disclaimer { background: var(--soft); border-radius: 8px; padding: 12px 14px; font-size: 14px; }
+footer { padding-block: 24px 96px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+footer a { color: inherit; display: inline-block; padding-block: 13px; }
+footer .link { font-size: 14px; margin-left: 6px; }
+/* סרגל הפעולות הקבוע */
+.actions { position: fixed; z-index: 5; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 6px; width: max-content; max-width: calc(100vw - 24px); padding: 6px; background: var(--ink); color: #fff; border-radius: 12px; }
+.actions #pickCount { padding: 0 12px; white-space: nowrap; }
+.actions .wide { white-space: pre; }
+.actions button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: #3a3427; color: #fff; font-weight: 600; white-space: nowrap; display: inline-flex; align-items: center; }
+.actions button:hover { background: #544c3b; }
+.actions button:disabled { opacity: .45; cursor: default; }
+.actions #findBar { background: var(--lemon); color: var(--ink); }
+.hint { color: var(--muted); font-size: 14px; margin-top: 12px; }
+
+@media (max-width: 900px) {
+    .hero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+    .bar { position: static; max-height: none; overflow: visible; padding: 0; }
+}
+@media (max-width: 600px) {
+    .intro { grid-template-columns: minmax(0, 1fr) 112px; column-gap: 14px; }
+    .grid { gap: 48px; }
+    .intro p { font-size: 16px; margin-top: 10px; }
+    .slider { grid-template-columns: 56px minmax(0, 1fr) 52px; gap: 12px; }
+    .note { flex-direction: column; align-items: stretch; }
+    /* בנייד התמונה ברוחב מלא, כדי שהמשקה ייראה בבירור */
+    .card { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+    .photo { position: relative; top: 0; grid-row: auto; margin-inline: calc(-1 * var(--gutter)); border-radius: 0; }
+    .card-body { padding-top: 18px; }
+    .badge { left: var(--gutter); }
+}
+@media (max-width: 480px) {
+    .actions { width: calc(100vw - 24px); }
+    .actions #pickCount { display: none; }
+    .actions button { flex: 1; justify-content: center; padding: 0 8px; font-size: 15px; }
+}
+@media (max-width: 370px) {
+    .actions .wide { display: none; }
+    .focus { grid-template-columns: minmax(0, 1fr); }
+}
+/* טלפון לרוחב: התמונה גבוהה מהמסך, אז היא נגללת יחד עם המתכון */
+@media (max-height: 500px) { .photo { position: relative; top: 0; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+.grid.stale { opacity: .5; }

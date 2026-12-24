@@ -1,123 +1,129 @@
 # app.py
 import os
 from pathlib import Path
-from fastapi import FastAPI, BackgroundTasks, Request  # <--- שינוי: הוספנו Request
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse, FileResponse
-from fastapi.staticfiles import StaticFiles 
-from pydantic import BaseModel
-from groq import Groq
-import logic
+from typing import Annotated, Literal
+
 from dotenv import load_dotenv
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from posthog import Posthog
-from fastapi import FastAPI, BackgroundTasks, Request, HTTPException
+from pydantic import BaseModel, Field
 
 current_dir = Path(__file__).parent
-env_path = current_dir / ".env"
+load_dotenv(dotenv_path=current_dir / ".env")
 
-load_dotenv(dotenv_path=env_path)
+import catalog  # noqa: E402
+import logic  # noqa: E402
 
-# Uses GROQ_API_KEY_1 to match your rotation setup configuration
-client = Groq(api_key=os.getenv("GROQ_API_KEY_1"))
-
-# אתחול פוסטהוג - ודא שאתה מוסיף את ה-POSTHOG_API_KEY לקובץ ה-.env שלך
-posthog = Posthog(project_api_key=os.getenv("POSTHOG_API_KEY"), host='https://eu.posthog.com')
+# בלי POSTHOG_API_KEY בקובץ .env האפליקציה עובדת כרגיל, רק בלי אנליטיקה
+_posthog_key = os.getenv("POSTHOG_API_KEY")
+posthog = Posthog(project_api_key=_posthog_key, host="https://eu.posthog.com") if _posthog_key else None
 
 app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], 
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+
+@app.middleware("http")
+async def always_revalidate(request: Request, call_next):
+    """בלי זה טלפון עלול להציג script.js ישן מהמטמון עם דף חדש. קובץ שלא השתנה חוזר כ-304."""
+    response = await call_next(request)
+    if request.method == "GET":
+        response.headers.setdefault("Cache-Control", "no-cache")
+    return response
+
+
 app.mount("/images", StaticFiles(directory=current_dir / "cocktail_images"), name="images")
+
 
 @app.get("/")
 async def serve_index():
     return FileResponse(current_dir / "index.html")
 
+
 @app.get("/script.js")
 async def serve_script():
     return FileResponse(current_dir / "script.js")
+
+
+@app.get("/style.css")
+async def serve_style():
+    return FileResponse(current_dir / "style.css")
+
+
+@app.get("/favicon.ico")
+async def serve_favicon():
+    return FileResponse(current_dir / "cocktail_images" / "icon.png")
+
 
 @app.get("/manifest.json")
 async def serve_manifest():
     return FileResponse(current_dir / "manifest.json")
 
-bm25_data = logic.load_bm25_index()
 
-# מודל הבקשה המעודכן המפריד בין משקה הבסיס לשאר המרכיבים
-class ChatRequest(BaseModel):
-    base_spirits: list = []
-    other_ingredients: list = []
-    flavor: str = "All"
-    history: list = []
+Axis = Literal["sweet", "sour", "bitter", "strong", "spicy"]
+
+
+class SearchRequest(BaseModel):
+    ingredients: list[str] = Field(default=[], max_length=200)
+    # רק הטעמים שהמשתמש קבע, 1-10 (strong: 0 = ללא אלכוהול)
+    flavors: dict[Axis, Annotated[float, Field(ge=0, le=10)]] = {}
+    offset: int = Field(default=0, ge=0)
+    limit: int = Field(default=catalog.PAGE, ge=1, le=60)
+    focus: Literal["balanced", "ingredients", "taste"] = "balanced"  # על מה לשים דגש בדירוג
     session_id: str = "anonymous_session"
+    track: bool = False  # הלקוח מסמן כשהבחירה התייצבה, כדי לא לתעד כל תזוזה של מחוון
 
-# פונקציית רקע לשליחת אירועי חיפוש מוצלחים
-def track_search_event(session_id: str, message: str, history_len: int, client_ip: str, match_type: str):
+
+def track_search(data: SearchRequest, total: int, ready: int, client_ip: str):
+    if posthog is None:
+        return
     try:
         posthog.capture(
-            distinct_id=session_id,
-            event="cocktail_search",
+            distinct_id=data.session_id,
+            event="cocktail_search" if total else "cocktail_search_failed",
             properties={
-                "$ip": client_ip,  # מעביר את ה-IP האמיתי לפוסטהוג לצורך הפקת מיקום גאוגרפי
-                "search_term": message,
-                "chat_history_length": history_len,
-                "match_type": match_type  # שומר את סוג ההתאמה (מדויק, spell-checker וכו')
-            }
+                "$ip": client_ip,  # לצורך מיקום גאוגרפי בפוסטהוג
+                "ingredients": data.ingredients,
+                "flavors": data.flavors,
+                "focus": data.focus,
+                "result_count": total,
+                "ready_count": ready,
+            },
         )
     except Exception as e:
         print(f"⚠️ Error logging to PostHog: {e}")
 
-# פונקציית רקע לשליחת אירועים שבהם לא נמצא מתכון
-def track_failed_search_event(session_id: str, message: str, client_ip: str):
-    try:
-        posthog.capture(
-            distinct_id=session_id,
-            event="cocktail_search_failed",
-            properties={
-                "$ip": client_ip,
-                "missing_recipe_term": message
-            }
-        )
-    except Exception as e:
-        print(f"⚠️ Error logging failed search to PostHog: {e}")
+
+@app.get("/api/ingredients")
+def ingredients_endpoint():
+    return {"categories": catalog.ingredient_menu(), "cocktail_count": len(catalog.COCKTAILS)}
+
+
+@app.post("/api/search")
+def search_endpoint(data: SearchRequest, request: Request, background_tasks: BackgroundTasks):
+    found = catalog.search(data.ingredients, data.flavors, data.offset, data.limit, data.focus)
+    if data.track:
+        background_tasks.add_task(track_search, data, found["total"], found["ready"], request.client.host)
+    return found
+
 
 @app.post("/chat")
-async def chat_endpoint(request_data: ChatRequest, request: Request, background_tasks: BackgroundTasks):
-    client_ip = request.client.host 
-
-    # העברת המשתנים המופרדים ללוגיקה
-    context, match_type = logic.retrieve_candidates(
-        bm25_data, 
-        request_data.base_spirits,
-        request_data.other_ingredients,
-        request_data.flavor, 
-        top_k=4
-    )
-
-    exact_message = f"Base: {request_data.base_spirits}, Other: {request_data.other_ingredients}, Flavor: {request_data.flavor}"
-
-    if context is None:
-        background_tasks.add_task(track_failed_search_event, request_data.session_id, exact_message, client_ip)
-        # זורקים שגיאת 404 כדי שהדפדפן יפעיל את הטיפול בשגיאות ויציג הודעה נקייה למשתמש
+def chat_endpoint(data: SearchRequest):
+    """הערת ברמן קצרה מה-AI על ארבע ההמלצות המובילות"""
+    found = catalog.search(data.ingredients, data.flavors, limit=4, focus=data.focus)
+    if not found["results"]:
         raise HTTPException(status_code=404, detail="No matching recipes found.")
-    background_tasks.add_task(
-        track_search_event, 
-        request_data.session_id, 
-        exact_message, 
-        len(request_data.history), 
-        client_ip,
-        match_type
-    )
-
     return StreamingResponse(
-        logic.stream_llm_response(client, exact_message, context, request_data.history, match_type),
-        media_type="text/plain"
-    )
+        logic.stream_bartender_note(found["results"], data.flavors, data.focus), media_type="text/plain")
+
 
 if __name__ == "__main__":
     import uvicorn
