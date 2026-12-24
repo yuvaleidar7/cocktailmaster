@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=3">
+    <link rel="stylesheet" href="/style.css?v=4">
     <link rel="manifest" href="/manifest.json">
     <link rel="icon" href="/images/icon.png">
     <link rel="apple-touch-icon" href="/images/icon.png">
@@ -57,7 +57,7 @@
             <div id="sliders"></div>
             <h2 class="spirit-title" id="spiritTitle">Kind of alcohol</h2>
             <p class="hint">Pick one or more, or skip it and go by flavor alone.</p>
-            <div class="chips" id="spirits" role="group" aria-labelledby="spiritTitle"></div>
+            <div class="chips" id="spirits" role="group" aria-labelledby="spiritTitle"><i class="bone" style="width:78px"></i><i class="bone" style="width:62px"></i><i class="bone" style="width:108px"></i><i class="bone" style="width:92px"></i><i class="bone" style="width:104px"></i><i class="bone" style="width:86px"></i><i class="bone" style="width:84px"></i></div>
             <button type="button" class="button" id="findTop">Find my cocktails</button>
         </section>
     </div>
@@ -74,7 +74,7 @@
             <span class="sr">Find an ingredient</span>
             <input type="search" id="ingredientSearch" placeholder="Find an ingredient" autocomplete="off">
         </label>
-        <div id="categories"></div>
+        <div id="categories"><div class="chips" aria-hidden="true"><i class="bone" style="width:128px"></i><i class="bone" style="width:136px"></i><i class="bone" style="width:140px"></i><i class="bone" style="width:132px"></i><i class="bone" style="width:120px"></i><i class="bone" style="width:126px"></i></div></div>
         <p class="hint">We assume you have ice, water, salt and pepper.</p>
     </section>
 
@@ -104,12 +104,14 @@
 </main>
 
 <footer class="wrap">
-    Recipes: International Bartenders Association, and the
-    <a href="https://www.kaggle.com/datasets/aadyasingh55/cocktails">Cocktails</a> and
-    <a href="https://www.kaggle.com/datasets/filipkin/cocktails-and-ingredients-dataset">Cocktails and Ingredients</a> datasets on Kaggle,
-    with photos from <a href="https://www.thecocktaildb.com">TheCocktailDB</a>.
-    Flavor and alcohol levels are estimates. Please drink responsibly.
-    <button type="button" class="link" id="openAbout">About this app</button>
+    <p>Recipes come from the International Bartenders Association and two Kaggle datasets, with photos from
+        TheCocktailDB. Flavor and alcohol levels are estimates. Please drink responsibly.</p>
+    <div class="footer-links">
+        <button type="button" class="link" id="openAbout">About this app</button>
+        <a class="link" href="https://www.kaggle.com/datasets/aadyasingh55/cocktails">Cocktails dataset</a>
+        <a class="link" href="https://www.kaggle.com/datasets/filipkin/cocktails-and-ingredients-dataset">Cocktails and Ingredients dataset</a>
+        <a class="link" href="https://www.thecocktaildb.com">TheCocktailDB</a>
+    </div>
 </footer>
 
 <!-- סרגל קבוע: ביטול הבחירה האחרונה ואיפוס הכול, מכל מקום בעמוד -->
@@ -122,7 +124,12 @@
 
 <dialog id="welcome" aria-labelledby="welcomeTitle">
     <div class="dialog-body">
-        <h2 id="welcomeTitle">Welcome to Cocktailmaster</h2>
+        <div class="dialog-head">
+            <h2 id="welcomeTitle" tabindex="-1" autofocus>Welcome to Cocktailmaster</h2>
+            <button type="button" class="close" id="closeX" aria-label="Close">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+            </button>
+        </div>
         <p>Your personal bartender: it finds cocktails that match your taste and what you already have at home.</p>
         <ul>
             <li><strong>Pick a flavor:</strong> tap a quick choice, or rate the flavors you care about from 1 to 10. A higher number counts more, and the rest stay on “Any”.</li>
@@ -138,6 +145,6 @@
     </div>
 </dialog>
 
-<script src="/script.js?v=3"></script>
+<script src="/script.js?v=4"></script>
 </body>
 </html>

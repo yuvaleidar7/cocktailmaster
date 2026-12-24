@@ -147,7 +147,7 @@ function buildMixer() {
     $('presets').innerHTML = PRESETS.map((p, i) =>
         `<button type="button" class="chip" data-preset="${i}">${esc(p.label)}</button>`).join('');
     $('layers').innerHTML = AXES.map(({ id }) =>
-        `<rect id="layer-${id}" x="30" y="250" width="140" height="0" fill="var(--${id})"/>`).join('');
+        `<rect id="layer-${id}" x="30" y="0" width="140" height="1" fill="var(--${id})" style="transform:translateY(250px) scaleY(0)"/>`).join('');
 
     for (const { id } of AXES) {
         const input = $(`flavor-${id}`);
@@ -202,8 +202,7 @@ function renderMixer() {
             : '<span class="any">Any</span>';
         const height = total ? liquid * (value || 0) / total : 0;
         bottom -= height;
-        $(`layer-${id}`).setAttribute('y', bottom);
-        $(`layer-${id}`).setAttribute('height', height);
+        $(`layer-${id}`).style.transform = `translateY(${bottom}px) scaleY(${height})`;
     }
     for (const button of $('presets').children) {
         button.setAttribute('aria-pressed', sameFlavors(PRESETS[button.dataset.preset].flavors, state.flavors));
@@ -301,11 +300,12 @@ function tasteBars(drink) {
     }).join('')}</div>`;
 }
 
-function photo(drink) {
+// התמונה הראשונה נטענת מיד, והשאר רק כשמתקרבים אליהן בגלילה
+function photo(drink, index) {
     let badge = '';
     if (drink.ready) badge = '<span class="badge ready">You can make this</span>';
     else if (drink.match !== null || drink.fit !== null) badge = `<span class="badge">${drink.score}% match</span>`;
-    return `<span class="photo"><img loading="lazy" width="640" height="640" alt="${esc(drink.name)}"
+    return `<span class="photo"><img ${index ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" width="640" height="640" alt="${esc(drink.name)}"
         src="/images/${encodeURIComponent(drink.image)}">${badge}</span>`;
 }
 
@@ -351,7 +351,7 @@ function card(result, index) {
         return `<li class="${state}"><span>${esc(name)}${note}</span><span>${esc(measure)}</span></li>`;
     }).join('');
     return `<article class="card" data-index="${index}">
-        ${photo(drink)}
+        ${photo(drink, index)}
         <div class="card-body">
             <h3 class="name">${index + 1}. ${esc(drink.name)}</h3>
             <p class="tags">${esc(describe(drink))}</p>
@@ -371,6 +371,10 @@ function card(result, index) {
     </article>`;
 }
 
+// שלד של כרטיס, תופס את אותו מקום עד שהקוקטיילים מגיעים
+const SKELETON = `<div class="card skeleton" aria-hidden="true"><span class="photo"></span><div class="card-body">
+    <i class="bone title"></i><i class="bone"></i><i class="bone bars"></i><i class="bone short"></i></div></div>`;
+
 const plural = n => `${n} cocktail${n === 1 ? '' : 's'}`;
 
 const hasPicks = () => Boolean(state.bar.size || Object.keys(state.flavors).length);
@@ -379,12 +383,15 @@ const focusMatters = () => Boolean(state.bar.size && Object.keys(state.flavors).
 const selectionKey = () => JSON.stringify([[...state.bar].sort(), AXES.map(({ id }) => state.flavors[id] ?? null),
     focusMatters() ? state.focus : null]);
 
-function renderResults() {
+// from: כשמוסיפים "5 הבאים" מציירים רק את החדשים, כדי שהתמונות הקיימות לא יהבהבו
+function renderResults(from = 0) {
     const { results, total, ready } = state;
     const searched = ran !== null;
     $('resultsTitle').textContent = !searched ? 'Your five cocktails' : !total ? 'No match'
         : results.length < 5 ? plural(results.length) : `Your top ${results.length}`;
-    $('grid').innerHTML = !searched
+    for (const bone of $('grid').querySelectorAll('.skeleton')) bone.remove();
+    if (from) $('grid').insertAdjacentHTML('beforeend', results.slice(from).map((r, i) => card(r, from + i)).join(''));
+    else $('grid').innerHTML = !searched
         ? '<div class="empty"><h3>Nothing mixed yet</h3><p id="emptyText"></p></div>'
         : results.map(card).join('') || `<div class="empty"><h3>Nothing fits that combination</h3>
             <p>Remove an ingredient or set a flavor back to “Any”.</p></div>`;
@@ -418,12 +425,26 @@ const post = (url, body, signal) =>
 
 // מחזיר true כשהתוצאות הוצגו, false בשגיאה ו-null כשהחיפוש בוטל
 let pending;
-async function search({ append = false } = {}) {
+async function search({ append = false, onWait } = {}) {
     // "5 הבאים" ממשיך את הרשימה שעל המסך, גם אם הבחירות השתנו מאז
     const key = append ? ran : selectionKey(), picks = append ? ranPicks : picksNow();
     pending?.abort();
     const request = pending = new AbortController();
-    $('grid').classList.add('busy');
+    $('grid').setAttribute('aria-busy', 'true');
+    // תשובה מהירה מוצגת מיד. רק כשמחכים מופיע שלד, ואחרי כמה שניות גם הסבר
+    const waits = [setTimeout(() => {
+        if (append) $('grid').insertAdjacentHTML('beforeend', SKELETON);
+        else {
+            $('grid').classList.remove('stale');
+            $('grid').innerHTML = SKELETON.repeat(2);
+            $('resultsTitle').textContent = 'Mixing your cocktails';
+            $('resultsNote').textContent = '';
+            $('showMore').hidden = $('noteBox').hidden = true;
+        }
+        onWait?.();
+    }, 180), setTimeout(() => {
+        $('resultsNote').textContent = 'Still mixing. The first search after a break can take up to a minute.';
+    }, 4000)];
     try {
         const offset = append ? state.results.length : 0;
         const response = await post('/api/search', requestBody(picks, { offset, limit: PAGE_SIZE }), request.signal);
@@ -433,16 +454,17 @@ async function search({ append = false } = {}) {
         Object.assign(state, { total: data.total, ready: data.ready, notice: data.notice, spirits: data.spirits, error: '' });
         ran = key;
         ranPicks = picks;
-        renderResults();
+        renderResults(offset);
         return true;
     } catch (error) {
         if (error.name === 'AbortError') return null;
         state.error = append ? 'Could not load more cocktails. Press “Show the next 5” to try again.'
             : 'Could not load cocktails. Check your connection and press “Find my cocktails” again.';
-        renderStatus();
+        renderResults(append ? state.results.length : 0);
         return false;
     } finally {
-        if (pending === request) $('grid').classList.remove('busy');
+        waits.forEach(clearTimeout);
+        if (pending === request) $('grid').removeAttribute('aria-busy');
     }
 }
 
@@ -484,9 +506,10 @@ async function askBartender() {
 async function run() {
     if (!hasPicks()) return;
     resetNote();
-    const found = await search();
+    const show = () => $('results').querySelector('.results-head').scrollIntoView({ block: 'start' });
+    const found = await search({ onWait: show });
     if (found === null) return;
-    $('results').querySelector('.results-head').scrollIntoView({ block: 'start' });
+    show();
     if (found) post('/api/search', requestBody(ranPicks, { limit: 1, track: true })).catch(() => {});  // אנליטיקה: פעם אחת לכל הרצה
 }
 
@@ -511,6 +534,7 @@ function setupDialogs() {
     }
     const welcome = $('welcome');
     $('closeWelcome').addEventListener('click', () => welcome.close());
+    $('closeX').addEventListener('click', () => welcome.close());
     $('openAbout').addEventListener('click', () => welcome.showModal());
     welcome.addEventListener('close', () => {
         try { localStorage.setItem('hasSeenWelcomeCM2', 'true'); } catch { /* לא קריטי */ }
@@ -520,7 +544,7 @@ function setupDialogs() {
     if (!seen) welcome.showModal();
 }
 
-async function start() {
+function start() {
     loadSelection();
     current = snapshot();
     buildMixer();
@@ -531,9 +555,15 @@ async function start() {
         if (!button) return;
         const article = button.closest('.card'), index = Number(article.dataset.index);
         state.results[index].picked = button.dataset.version;
+        const image = article.querySelector('img');
         article.outerHTML = card(state.results[index], index);
+        $('grid').querySelector(`.card[data-index="${index}"] img`).replaceWith(image);  // אותה תמונה, בלי טעינה מחדש
         $('grid').querySelector(`.card[data-index="${index}"] [data-version="${button.dataset.version}"]`).focus({ preventScroll: true });
     });
+    // load ו-error לא מבעבעים, לכן מאזינים בשלב הלכידה
+    for (const type of ['load', 'error']) {
+        $('grid').addEventListener(type, event => event.target.classList.add(type === 'load' ? 'loaded' : 'failed'), true);
+    }
     $('showMore').addEventListener('click', () => search({ append: true }));
     $('askBartender').addEventListener('click', askBartender);
     $('undo').addEventListener('click', undo);
@@ -548,12 +578,21 @@ async function start() {
     renderMixer();
     renderBar();
     renderResults();
+    $('categories').addEventListener('click', event => {
+        if (event.target.closest('[data-retry]')) loadIngredients();
+    });
+    loadIngredients();
+}
+
+async function loadIngredients() {
     try {
         const response = await fetch('/api/ingredients');
         if (!response.ok) throw new Error(`Server answered ${response.status}`);
         categories = (await response.json()).categories;
     } catch {
-        $('categories').textContent = 'Could not load the ingredients. Check your connection and reload the page.';
+        $('spirits').innerHTML = '';
+        $('categories').innerHTML = `<p class="load-error">Could not load the ingredients. Check your connection.</p>
+            <button type="button" class="button" data-retry>Try again</button>`;
         return;
     }
     // מצרך שנשמר בעבר וכבר לא בתפריט יוצא מהבחירה

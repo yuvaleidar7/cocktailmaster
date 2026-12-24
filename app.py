@@ -33,10 +33,14 @@ app.add_middleware(
 
 @app.middleware("http")
 async def always_revalidate(request: Request, call_next):
-    """בלי זה טלפון עלול להציג script.js ישן מהמטמון עם דף חדש. קובץ שלא השתנה חוזר כ-304."""
+    """
+    בלי זה טלפון עלול להציג script.js ישן מהמטמון עם דף חדש. קובץ שלא השתנה חוזר כ-304.
+    תמונות כמעט לא משתנות, ולכן הדפדפן שומר אותן לשבוע ולא פונה שוב לשרת.
+    """
     response = await call_next(request)
     if request.method == "GET":
-        response.headers.setdefault("Cache-Control", "no-cache")
+        is_photo = request.url.path.startswith("/images/") and response.status_code in (200, 304)
+        response.headers.setdefault("Cache-Control", "public, max-age=604800" if is_photo else "no-cache")
     return response
 
 
