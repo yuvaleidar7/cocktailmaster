@@ -179,7 +179,7 @@ def _own_notice(owned, total):
     if not owned:
         return "Tick what you have at home to see what you can make."
     if not total:
-        return "Nothing here can be made with only what you ticked. Tick more, or switch to “Plan & shop”."
+        return "Nothing here can be made with only what you ticked. Tick more, or switch to “All that fit”."
     return ""
 
 

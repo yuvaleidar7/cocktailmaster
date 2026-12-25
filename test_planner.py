@@ -162,7 +162,7 @@ def test_own_mode_finds_the_same_ready_drinks_as_plan_mode():
 def test_own_mode_explains_an_empty_result():
     assert "Tick what you have" in api(mode="own", flavors={"sour": 7})["notice"]
     nothing = api(ingredients=["Jelly Powder"], mode="own")
-    assert nothing["total"] == 0 and "Plan & shop" in nothing["notice"]
+    assert nothing["total"] == 0 and "All that fit" in nothing["notice"]
 
 
 @pytest.mark.parametrize("familiarity, tiers", [("known", {"Classic", "Popular"}), ("rare", {"Uncommon", "Rare Gem"})])
