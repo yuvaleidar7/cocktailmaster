@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=9">
+    <link rel="stylesheet" href="/style.css?v=11">
     <link rel="manifest" href="/manifest.json">
     <link rel="icon" href="/images/icon.png">
     <link rel="apple-touch-icon" href="/images/icon.png">
@@ -62,11 +62,11 @@
         <section class="mixer" aria-labelledby="mixerTitle">
             <div class="row-head">
                 <h2 id="mixerTitle" tabindex="-1">Pick a flavor</h2>
-                <button type="button" class="link" id="resetFlavors" hidden>Clear</button>
             </div>
             <div class="presets" id="presets" role="group" aria-label="Quick flavors"></div>
-            <p class="hint">Or set how strong each flavor should be, from 1 (a hint) to 10 (intense). “Any” means you don’t mind. Strong at 0 is alcohol-free.</p>
+            <p class="hint">Or set how strong each flavor should be, from 1 (a hint) to 10 (intense). At 0 it stays on “Any”, which means you don’t mind. For no alcohol, tap “Alcohol-free”.</p>
             <div id="sliders"></div>
+            <button type="button" class="button light" id="resetFlavors" aria-disabled="true">Reset all flavors</button>
             <h2 class="spirit-title" id="spiritTitle">Kind of alcohol</h2>
             <p class="hint">Pick one or more to see drinks made with it, or skip this and go by flavor alone.</p>
             <div class="tiles" id="spirits" role="group" aria-labelledby="spiritTitle"><i class="bone"></i><i class="bone"></i><i class="bone"></i><i class="bone"></i><i class="bone"></i><i class="bone"></i><i class="bone"></i></div>
@@ -126,6 +126,15 @@
             <button type="button" class="button" id="update">Update my cocktails</button>
         </div>
         <div class="amounts" id="amounts" hidden>
+            <fieldset class="units sort" id="sortBox">
+                <legend class="amounts-label">Sort these cocktails by</legend>
+                <label class="choice"><input type="radio" name="sort" value="match" checked><span>Best match</span></label>
+                <label class="choice"><input type="radio" name="sort" value="fewest"><span>Fewest ingredients</span></label>
+                <label class="choice"><input type="radio" name="sort" value="most"><span>Most ingredients</span></label>
+                <label class="choice" data-taste><input type="radio" name="sort" value="closest"><span>Closest taste</span></label>
+                <label class="choice" data-taste><input type="radio" name="sort" value="farthest"><span>Farthest taste</span></label>
+                <p class="hint" id="sortHint">Search with a flavor to sort by taste too.</p>
+            </fieldset>
             <div role="group" aria-labelledby="servingsLabel">
                 <span class="amounts-label" id="servingsLabel">How many servings?</span>
                 <div class="stepper">
@@ -195,7 +204,7 @@
         <details id="guide">
             <summary>How everything works</summary>
             <ul>
-            <li><strong>Pick a flavor:</strong> tap a quick choice, or set how strong each flavor should be, from 1 (a hint) to 10 (intense). Flavors you leave on “Any” are not checked. “Alcohol-free” works together with any flavor.</li>
+            <li><strong>Pick a flavor:</strong> tap a quick choice, or set how strong each flavor should be, from 1 (a hint) to 10 (intense). Slide back to 0 or tap the round arrow to set a flavor back to “Any”. Flavors you leave on “Any” are not checked. “Alcohol-free” works together with any flavor.</li>
             <li><strong>Kind of alcohol:</strong> pick gin, vodka and so on to see cocktails made with it. You can use it alone or together with flavors.</li>
             <li><strong>What else do you have?</strong> Tick more ingredients to get drinks that need less shopping. Any brand works: triple sec, for example, is simply “Orange Liqueur”.</li>
             <li><strong>Servings and units:</strong> above the recipes, choose how many servings you are making, up to 99. Show amounts in ml, ounces or as a ratio.</li>
@@ -237,6 +246,6 @@
 
 <script src="/planner.js?v=9"></script>
 <script src="/swaps.js?v=9"></script>
-<script src="/script.js?v=9"></script>
+<script src="/script.js?v=11"></script>
 </body>
 </html>

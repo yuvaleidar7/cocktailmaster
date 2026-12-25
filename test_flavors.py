@@ -475,3 +475,44 @@ def test_every_ingredient_gives_at_least_five_cocktails(flavors):
         extra = [d["extra"] for d in found]
         assert extra == sorted(extra), name  # משקאות עם המצרך של המשתמש קודמים לרעיונות הנוספים
         assert flavors != {"strong": 0} or all(d["alcohol_free"] for d in found), name
+
+
+def _all(sort, **query):
+    return catalog.search(sort=sort, limit=1000, **query)["results"]
+
+
+@pytest.mark.parametrize("query", [
+    {"flavors": {"sour": 7, "sweet": 6}},
+    {"ingredients": ["Gin", "Lemon Juice"], "flavors": {"sour": 7}},
+    {"ingredients": ["Gin", "Lemon Juice", "Sugar / Sugar Syrup"], "flavors": {"sour": 7}, "mode": "own"},
+])
+def test_sorting_reorders_the_same_drinks(query):
+    names = {d["name"] for d in _all("match", **query)}
+    assert len(names) > 1
+    keys = {"fewest": lambda d: len(d["ingredients"]), "most": lambda d: -len(d["ingredients"]),
+            "closest": lambda d: -d["fit"], "farthest": lambda d: d["fit"]}
+    for sort, key in keys.items():
+        found = _all(sort, **query)
+        assert {d["name"] for d in found} == names
+        values = [(d["extra"], key(d)) for d in found]  # "רעיון קרוב" תמיד אחרי מה שמשתמש במצרכים שנבחרו
+        assert values == sorted(values)
+
+
+def test_sorted_pages_continue_each_other():
+    query = {"flavors": {"sour": 7}, "sort": "fewest"}
+    pages = [d["name"] for offset in (0, 5) for d in catalog.search(offset=offset, **query)["results"]]
+    assert pages == [d["name"] for d in catalog.search(limit=10, **query)["results"]]
+
+
+def test_api_sorts_and_refuses_an_unknown_order():
+    client = TestClient(app_module.app)
+    body = {"flavors": {"sour": 7}, "sort": "most"}
+    counts = [len(d["ingredients"]) for d in client.post("/api/search", json=body).json()["results"]]
+    assert counts == sorted(counts, reverse=True)
+    assert client.post("/api/search", json={**body, "sort": "random"}).status_code == 422
+
+
+def test_rare_ingredients_name_a_group_from_the_menu():
+    """מצרך נדיר שנבחר בחיפוש מוצג מסומן בתוך הקבוצה שלו"""
+    groups = {group["category"] for group in catalog.ingredient_menu()}
+    assert all(item["category"] in groups for item in catalog.rare_ingredients())
