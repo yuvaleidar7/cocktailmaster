@@ -44,6 +44,11 @@ _TABLE = [
     (r"marshmallow", "Marshmallow", EXTRA, dict(staple=True)),
     (r"soda water|club soda|carbonated water|sparkling water", "Soda Water", JUICE, {}),
     (r"orange flower water|rose water", "Orange Flower Water", EXTRA, {}),
+    (r"star anise", "Warm Spices", EXTRA, dict(spice=10, piece_ml=1)),
+    (r"red bell pepper", "Fresh Fruit", JUICE, dict(sugar=.04, piece_ml=10, show="Red Bell Pepper")),
+    (r"bell pepper", "Fresh Fruit", JUICE, dict(sugar=.03, piece_ml=10, show="Green Bell Pepper")),
+    *[(rf"{fruit} (?:jam|marmalade)", "Fruit Syrup", SWEET, dict(sugar=.6, acid=.006, show=f"{fruit.title()} {kind}"))
+      for fruit, kind in (("raspberry", "Jam"), ("strawberry", "Jam"), ("apricot", "Jam"), ("fig", "Jam"), ("orange", "Marmalade"))],
     (r"tonic", "Tonic Water", JUICE, dict(sugar=.09, acid=.003, bitter=2.5)),
     (r"coconut milk", "Coconut Cream", SWEET, dict(sugar=.05)),
     (r"^water$|plain water|^wormwood water", "Water", EXTRA, dict(staple=True)),
@@ -59,6 +64,7 @@ _TABLE = [
 
     # --- ליקרים (לפני ג'ין, רום וברנדי, כי השמות חופפים) ---
     (r"aperol", "Campari / Aperol", LIQUEUR, dict(sugar=.25, bitter=10, abv=.11, show="Aperol")),
+    (r"gentian liqueur|suze", "Bitter Herbal Liqueur", LIQUEUR, dict(sugar=.18, bitter=20, abv=.2, show="Gentian Liqueur")),
     (r"cynar", "Bitter Herbal Liqueur", LIQUEUR, dict(sugar=.2, bitter=20, abv=.165)),
     (r"fernet", "Bitter Herbal Liqueur", LIQUEUR, dict(sugar=.08, bitter=45, abv=.39)),
     (r"amaro|j[äa]germeister", "Bitter Herbal Liqueur", LIQUEUR, dict(sugar=.2, bitter=13, abv=.33)),
@@ -67,7 +73,7 @@ _TABLE = [
     (r"advocaat", "Cream Liqueur", LIQUEUR, dict(sugar=.3, abv=.17, show="Egg Liqueur (Advocaat)")),
     (r"bailey'?s|irish cream|erin cream", "Cream Liqueur", LIQUEUR, dict(sugar=.2, abv=.17)),
     (r"chocolate liqueur|cacao|godiva", "Chocolate Liqueur", LIQUEUR, dict(sugar=.4, bitter=1, abv=.24)),
-    (r"apricot brandy", "Peach Liqueur", LIQUEUR, dict(sugar=.28, abv=.24, show="Apricot Liqueur (or peach liqueur)")),
+    (r"apricot (?:brandy|liqueur)", "Peach Liqueur", LIQUEUR, dict(sugar=.28, abv=.24, show="Apricot Liqueur (or peach liqueur)")),
     (r"blackberry brandy|cr[eè]me de m[uû]re", "Berry Liqueur", LIQUEUR, dict(sugar=.33, abv=.2)),
     (r"peach (brandy|schnapps|liqueur)|peachtree", "Peach Liqueur", LIQUEUR, dict(sugar=.27, abv=.2)),
     (r"cherry (brandy|heering|liqueur|sangue)|maraschino (liqueur|luxardo|cherry liqueur)", "Cherry Liqueur", LIQUEUR,
@@ -80,6 +86,8 @@ _TABLE = [
     (r"frangelico", "Almond Liqueur", LIQUEUR, dict(sugar=.3, abv=.2, show="Hazelnut Liqueur (or almond liqueur)")),
     (r"menthe|mint liqueur|(pepper|spear)mint schnapps", "Mint Liqueur", LIQUEUR, dict(sugar=.38, abv=.22)),
     (r"violette", "Floral Liqueur", LIQUEUR, dict(sugar=.25, abv=.2, show="Violet Liqueur")),
+    (r"honey liqueur", "Herbal Liqueur", LIQUEUR, dict(sugar=.35, abv=.35, show="Honey Liqueur")),
+    (r"strega", "Herbal Liqueur", LIQUEUR, dict(sugar=.3, bitter=2, abv=.4)),
     (r"chartreuse", "Herbal Liqueur", LIQUEUR, dict(sugar=.25, bitter=3, abv=.5)),
     (r"b[eé]n[eé]dictine", "Herbal Liqueur", LIQUEUR, dict(sugar=.25, bitter=2, abv=.4)),
     (r"drambuie", "Herbal Liqueur", LIQUEUR, dict(sugar=.3, abv=.4)),
@@ -99,14 +107,24 @@ _TABLE = [
     (r"blueberry (schnapps|liqueur)", "Berry Liqueur", LIQUEUR, dict(sugar=.27, abv=.2, show="Blueberry Liqueur")),
     (r"apple schnapps|apfelkorn", "Fruit Liqueur", LIQUEUR, dict(sugar=.27, abv=.2, show="Apple Liqueur")),
     (r"kiwi liqueur", "Fruit Liqueur", LIQUEUR, dict(sugar=.27, abv=.2, show="Kiwi Liqueur")),
+    (r"ginger liqueur", "Fruit Liqueur", LIQUEUR, dict(sugar=.27, abv=.28, spice=6, show="Ginger Liqueur")),
+    (r"pimm'?s", "Fruit Liqueur", LIQUEUR, dict(sugar=.12, bitter=2, abv=.25, show="Pimm's No. 1")),
+    *[(rf"{taste} liqueur", "Fruit Liqueur", LIQUEUR, dict(sugar=.27, abv=.25, show=f"{taste.title()} Liqueur"))
+      for taste in ("pear", "vanilla", "cranberry", "quince", "lychee")],
+    (r"licor 43", "Fruit Liqueur", LIQUEUR, dict(sugar=.32, abv=.31, show="Spanish Vanilla Liqueur")),
+    (r"hazelnut liqueur", "Almond Liqueur", LIQUEUR, dict(sugar=.3, abv=.2, show="Hazelnut Liqueur (or almond liqueur)")),
+    (r"walnut liqueur", "Almond Liqueur", LIQUEUR, dict(sugar=.25, bitter=4, abv=.3, show="Walnut Liqueur (or almond liqueur)")),
     (r"schnapps", "Fruit Liqueur", LIQUEUR, dict(sugar=.27, abv=.2)),
 
     # --- יין, ורמוט ובירה ---
+    (r"bianco vermouth", "Sweet Vermouth", LIQUEUR, dict(sugar=.15, acid=.004, bitter=2, abv=.16, show="Sweet White Vermouth (Bianco)")),
     (r"dry vermouth", "Dry Vermouth", LIQUEUR, dict(sugar=.03, acid=.005, bitter=2.5, abv=.18)),
     (r"vermouth|dubonnet", "Sweet Vermouth", LIQUEUR, dict(sugar=.16, acid=.004, bitter=4, abv=.165)),
     (r"lillet", "Dry Vermouth", LIQUEUR, dict(sugar=.09, acid=.005, bitter=3, abv=.17)),
     (r"champagne|prosecco|cava|sparkling wine", "Sparkling Wine", LIQUEUR, dict(sugar=.01, acid=.006, abv=.12)),
     (r"\bport\b", "Dessert Wine", LIQUEUR, dict(sugar=.1, acid=.004, bitter=.5, abv=.2, show="Port Wine")),
+    (r"sweet sherry", "Dessert Wine", LIQUEUR, dict(sugar=.2, acid=.004, bitter=.5, abv=.18, show="Sweet Sherry")),
+    (r"madeira", "Dessert Wine", LIQUEUR, dict(sugar=.05, acid=.006, bitter=.5, abv=.19, show="Madeira")),
     (r"sherry|palo cortado", "Dessert Wine", LIQUEUR, dict(sugar=.02, acid=.004, bitter=.5, abv=.17, show="Sherry")),
     (r"muscat", "Dessert Wine", LIQUEUR, dict(sugar=.12, acid=.004, abv=.17, show="Sweet Muscat Wine")),
     (r"ginger wine", "Ginger Wine", LIQUEUR, dict(sugar=.15, acid=.003, abv=.13, spice=5)),
@@ -121,6 +139,7 @@ _TABLE = [
 
     # --- משקאות בסיס ---
     # משקה בן 75%-95% אלכוהול מוצג ומחושב כמשקה רגיל, כי זה מה שיש בבית וזה גם הבטוח
+    (r"aquavit", "Vodka", SPIRIT, dict(abv=.42, show="Aquavit (or vodka)")),
     (r"everclear|grain alcohol", "Vodka", SPIRIT, dict(abv=.4)),
     (r"lagavulin|islay|smoked whisk", "Whiskey", SPIRIT, dict(abv=.43, show="Smoky Whiskey (or any whiskey)")),
     (r"whisk|bourbon|scotch|jack daniel|maker'?s mark|the irishman|wild turkey|crown royal|jim beam", "Whiskey", SPIRIT, dict(abv=.42)),
@@ -136,6 +155,8 @@ _TABLE = [
     (r"grappa", "Brandy", SPIRIT, dict(abv=.4, show="Grappa or Brandy")),
     (r"pisco", "Brandy", SPIRIT, dict(abv=.4, show="Pisco or Brandy")),
     (r"calvados|applejack|apple brandy", "Brandy", SPIRIT, dict(abv=.4, show="Apple Brandy (or brandy)")),
+    *[(rf"{fruit} brandy", "Brandy", SPIRIT, dict(abv=.4, show=f"{fruit.title()} Brandy (or brandy)")) for fruit in ("pear", "plum", "raspberry")],
+    (r"kirsch", "Brandy", SPIRIT, dict(abv=.4, show="Kirsch (or brandy)")),
     (r"cognac", "Brandy", SPIRIT, dict(abv=.4)),
     (r"brandy", "Brandy", SPIRIT, dict(abv=.4)),
     (r"151", "Dark Rum", SPIRIT, dict(abv=.4)),
@@ -145,12 +166,15 @@ _TABLE = [
     (r"blackstrap", "Dark Rum", SPIRIT, dict(abv=.4, show="Blackstrap Rum (or dark rum)")),
     (r"(dark|gold|aged|a[nñ]ejo|spiced|blackstrap|jamaican|amber|goslings).*(rh?um|ron)|smoky havana|captain morgan", "Dark Rum", SPIRIT, dict(abv=.4)),
     (r"\brh?um\b|\bron\b", "Rum", SPIRIT, dict(abv=.4)),
+    (r"genever", "Gin", SPIRIT, dict(abv=.42, show="Genever (or gin)")),
     (r"\bgin\b|bombay sapphire", "Gin", SPIRIT, dict(abv=.42)),
 
     # --- סירופים וממתיקים ---
+    (r"\b(?:water)?melon juice", "Fresh Fruit", JUICE, dict(sugar=.08, acid=.002)),
     (r"honey", "Honey", SWEET, dict(sugar=.8)),
     (r"agave", "Honey", SWEET, dict(sugar=.9, show="Agave or Honey")),
     (r"maple", "Honey", SWEET, dict(sugar=.85, show="Maple Syrup or Honey")),
+    (r"pomegranate molasses", "Fruit Syrup", SWEET, dict(sugar=.6, acid=.06, show="Pomegranate Molasses")),
     (r"grenadine", "Fruit Syrup", SWEET, dict(sugar=.68, acid=.002, show="Grenadine")),
     (r"orgeat|almond flavou?ring", "Almond Syrup", SWEET, dict(sugar=.65)),
     (r"passion fruit syrup", "Fruit Syrup", SWEET, dict(sugar=.6, acid=.008, show="Passion Fruit Syrup")),
@@ -174,7 +198,8 @@ _TABLE = [
     (r"fruit punch", "Lemonade", JUICE, dict(sugar=.11, acid=.005, show="Fruit Punch")),
     # סירופ בטעם: ההתאמה היא לסירופ סוכר, אבל המתכון מציג את הטעם
     *[(rf"{taste} s[yi]rup", "Sugar / Sugar Syrup", SWEET, dict(sugar=.62, show=f"{taste.title()} Syrup"))
-      for taste in ("raspberry", "pineapple", "rosemary", "mint", "vanilla")],
+      for taste in ("raspberry", "pineapple", "rosemary", "mint", "vanilla", "cranberry", "lemongrass", "clove", "cardamom",
+                    "kumquat", "grapefruit", "lemon", "sour cherry")],
     (r"rose syrup|s[yi]rup of roses", "Sugar / Sugar Syrup", SWEET, dict(sugar=.62, show="Rose Syrup")),
     (r"sugar ?cane juice", "Sugar / Sugar Syrup", SWEET, dict(sugar=.15, show="Sugar Cane Juice")),
     (r"syrup|sirup", "Sugar / Sugar Syrup", SWEET, dict(sugar=.62, show="Sugar Syrup")),
@@ -187,6 +212,7 @@ _TABLE = [
     (r"oreo", "Chocolate", SWEET, dict(sugar=.4, bitter=2, piece_ml=20, show="Chocolate Cookie")),
     (r"hot chocolate|cocoa|chocolate", "Chocolate", SWEET, dict(sugar=.4, bitter=2, piece_ml=20)),
     (r"sherbet", "Ice Cream", SWEET, dict(sugar=.25, acid=.003, piece_ml=60, show="Sherbet")),
+    (r"pineapple ice-?cream", "Ice Cream", SWEET, dict(sugar=.2, piece_ml=60, show="Pineapple Ice Cream")),
     (r"ice-?cream", "Ice Cream", SWEET, dict(sugar=.2, piece_ml=60)),
     (r"vanilla", "Vanilla", EXTRA, dict(piece_ml=2)),
 
@@ -203,6 +229,7 @@ _TABLE = [
     (r"orange", "Orange Juice", JUICE, dict(sugar=.09, acid=.008, piece_ml=80)),
     (r"pineapple", "Pineapple Juice", JUICE, dict(sugar=.12, acid=.008, piece_ml=20)),
     (r"cranberry", "Cranberry Juice", JUICE, dict(sugar=.12, acid=.012, bitter=.5)),
+    (r"clamato", "Tomato Juice", JUICE, dict(sugar=.04, acid=.004, show="Tomato and Clam Juice (or tomato juice)")),
     (r"tomato", "Tomato Juice", JUICE, dict(sugar=.025, acid=.004)),
     (r"apple", "Apple Juice", JUICE, dict(sugar=.11, acid=.005, piece_ml=100)),
     (r"pomegranate|cherry juice", "Pomegranate or Cherry Juice", JUICE, dict(sugar=.13, acid=.012)),
@@ -212,6 +239,7 @@ _TABLE = [
     # נפח של פרי אחד שונה מאוד מפרי לפרי
     (r"mango|papaya|cantaloupe", "Fresh Fruit", JUICE, dict(sugar=.12, acid=.004, piece_ml=200)),
     (r"banana", "Fresh Fruit", JUICE, dict(sugar=.15, acid=.003, piece_ml=100)),
+    (r"(?:rhubarb|pumpkin|prickly pear|tamarind) puree", "Fresh Fruit", JUICE, dict(sugar=.05, acid=.01)),
     (r"grapes|\bfigs?\b", "Fresh Fruit", JUICE, dict(sugar=.15, acid=.004, piece_ml=30)),
     (r"berries|berry", "Fresh Fruit", JUICE, dict(sugar=.07, acid=.009, piece_ml=12)),
     (r"kiwi|fruit", "Fresh Fruit", JUICE, dict(sugar=.1, acid=.008, piece_ml=60)),
@@ -239,7 +267,7 @@ _TABLE = [
     (r"\beggs?\b", "Egg", EXTRA, dict(piece_ml=50)),
     (r"mint", "Mint", EXTRA, {}),
     (r"basil", "Fresh Herbs", EXTRA, dict(show="Basil")),
-    (r"rosemary|thyme|lavender|\brose\b", "Fresh Herbs", EXTRA, {}),
+    (r"rosemary|thyme|lavender|sage|shiso|oregano|\brose\b", "Fresh Herbs", EXTRA, {}),
     (r"olive brine", "Olive", EXTRA, dict(show="Olive Brine")),
     (r"olive", "Olive", EXTRA, dict(piece_ml=0)),
     (r"cucumber", "Cucumber", EXTRA, dict(piece_ml=10)),

@@ -405,8 +405,22 @@ def test_big_batches_say_how_many_servings():
 def test_dropped_and_duplicate_drinks_are_not_in_the_catalog():
     slugs = [build_catalog.slug(d["name"]) for d in catalog.COCKTAILS]
     assert len(slugs) == len(set(slugs))
-    assert not set(slugs) & (build_catalog.DROPPED.keys() | (build_catalog.SAME_DRINK.keys() - set(build_catalog.SAME_DRINK.values())))
+    assert not set(slugs) & (build_catalog.SAME_DRINK.keys() - set(build_catalog.SAME_DRINK.values()))
+    # משקה שהוסר בגלל התמונה יכול לחזור רק מ-Decent, שם יש לו תמונה אחרת
+    others = {build_catalog.slug(d["name"]) for d in catalog.COCKTAILS if d["source"] != build_catalog.DECENT}
+    assert not others & build_catalog.DROPPED.keys()
     assert all(build_catalog.DROPPED.values())  # לכל הסרה יש סיבה
+
+
+def test_added_pictures_have_a_free_license_and_a_full_credit():
+    added = [d for d in catalog.COCKTAILS if d["source"] in (build_catalog.DECENT, build_catalog.COMMONS)]
+    assert len(added) > 200
+    for drink in added:
+        credit = drink["credit"]
+        assert re.fullmatch(r"Public domain|CC0|CC BY(-SA)? \d\.\d( \w+)?", credit["license"]), drink["name"]
+        assert credit["title"] and credit["author"], drink["name"]
+        assert credit["page"].startswith("https://") and credit["license_url"].startswith("https://"), drink["name"]
+        assert credit.get("book") or credit["recipe"].startswith("https://"), drink["name"]  # מקור המתכון
 
 
 def test_every_drink_of_the_photo_source_is_loaded():

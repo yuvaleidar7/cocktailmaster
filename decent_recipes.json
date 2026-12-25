@@ -1,0 +1,5993 @@
+[
+ {
+  "name": "20th Century",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lillet"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "White crème de cacao"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/20th%20Century",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/20th_century.png?v=1791283301"
+ },
+ {
+  "name": "212",
+  "glass": "Collins glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Tequila"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Grapefruit juice"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Aperol"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled Collins glass filled with ice. Garnish with an orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/212",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/212.png?v=1791283300"
+ },
+ {
+  "name": "21st Century",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 tsp",
+    "name": "Pastis"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Tequila"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "White crème de cacao"
+   }
+  ],
+  "preparation": "Rinse a chilled glass with the pastis and pour out the excess. Shake everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/21st%20Century",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/21st_century.png?v=1791283301"
+ },
+ {
+  "name": "#3 Cup",
+  "glass": "Collins glass",
+  "ingredients": [
+   {
+    "measure": "4-5 leaves",
+    "name": "Mint"
+   },
+   {
+    "measure": "2 slices",
+    "name": "Cucumber"
+   },
+   {
+    "measure": "2 slices",
+    "name": "Orange"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Cognac"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Ginger beer"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Sweet vermouth"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Cherry Heering"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Orange liqueur"
+   },
+   {
+    "measure": "1 sprig for garnish",
+    "name": "Mint"
+   },
+   {
+    "measure": "1 slice for garnish",
+    "name": "Orange"
+   }
+  ],
+  "preparation": "Muddle the mint leaves, cucumber slice and orange slice, then add the other ingredients. Shake everything with ice and strain into a chilled Collins glass filled with ice. Garnish with a mint sprig and an orange slice.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/%233%20Cup",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/3_cup.png?v=1791283300"
+ },
+ {
+  "name": "#8",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Tequila"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Orange bitters"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Dry sherry"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Honey liqueur"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/%238",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/8.png?v=1791283300"
+ },
+ {
+  "name": "Absinthe Drip",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Absinthe"
+   },
+   {
+    "measure": "1",
+    "name": "Sugar cube"
+   },
+   {
+    "measure": "4.5-6 oz",
+    "name": "Water"
+   }
+  ],
+  "preparation": "Pour absinthe into a chilled absinthe glass. Place an absinthe spoon over the rim and set a sugar cube on top. Using an absinthe fountain or water carafe, slowly pour or drip ice-cold water over sugar cube into the glass.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Absinthe%20Drip",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/absinthe_drip.png?v=1791283301"
+ },
+ {
+  "name": "Against All Odds Cocktail",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 tsp",
+    "name": "Mezcal"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Irish whiskey"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "White wine"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Apricot liqueur"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Orange liqueur"
+   }
+  ],
+  "preparation": "Rinse a chilled glass with the mezcal and pour out the excess. Stir everything with ice and strain into a chilled coupe. Garnish with a pansy flower.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Against%20All%20Odds%20Cocktail",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/against_all_odds_cocktail.png?v=1791283298"
+ },
+ {
+  "name": "Aguila Azteca",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "Melon juice"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Tequila"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Ginger liqueur"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Crème de violette"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Aguila%20Azteca",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/aguila_azteca.png?v=1791283298"
+ },
+ {
+  "name": "Airmail",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "White rum"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Honey syrup"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Sparkling wine"
+   },
+   {
+    "measure": "1 slice for garnish",
+    "name": "Lime"
+   }
+  ],
+  "preparation": "Shake everything except the sparkling wine with ice and strain into a chilled coupe. Top with the sparkling wine. Garnish with a lime wheel.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Airmail",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/airmail.png?v=1791283298"
+ },
+ {
+  "name": "Albert Mathieu",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 dash",
+    "name": "Orange bitters"
+   },
+   {
+    "measure": "1 bar spoon",
+    "name": "Elderflower liqueur"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Green Chartreuse"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lillet"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with an orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Albert%20Mathieu",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/albert_mathieu.png?v=1791283299"
+ },
+ {
+  "name": "Apple Daiquiri",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "White rum"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Apple schnapps"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Sugar syrup"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Apple%20Daiquiri",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/apple_daiquiri.png?v=1791283299"
+ },
+ {
+  "name": "Applejack Rabbit",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Apple brandy"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Orange juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Maple syrup"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Applejack%20Rabbit",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/applejack_rabbit.png?v=1791283299"
+ },
+ {
+  "name": "Apricot Flip",
+  "glass": "Highball glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Cognac"
+   },
+   {
+    "measure": "1",
+    "name": "Egg"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Apricot liqueur"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "1 pinch for garnish",
+    "name": "Grated nutmeg"
+   }
+  ],
+  "preparation": "Dry-shake everything, then shake with ice and strain into a chilled fizz glass. Garnish with grated nutmeg.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Apricot%20Flip",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/apricot_flip.png?v=1791462578"
+ },
+ {
+  "name": "Archangel",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 slices",
+    "name": "Cucumber"
+   },
+   {
+    "measure": "2.25 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Aperol"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Muddle the cucumber slice, then add the other ingredients. Stir everything with ice and fine-strain into a chilled coupe. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Archangel",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/archangel.png?v=1791283299"
+ },
+ {
+  "name": "Astoria Bianco",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 dashes",
+    "name": "Orange bitters"
+   },
+   {
+    "measure": "2.5 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Bianco vermouth"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with an orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Astoria%20Bianco",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/astoria_bianco.png?v=1791283300"
+ },
+ {
+  "name": "Beachbum",
+  "glass": "Tiki mug",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "White rum"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Dark rum"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Pineapple juice"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Orgeat syrup"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Apricot liqueur"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled tiki mug filled with ice cubes. Garnish with an orange-cherry flag and an umbrella.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Beachbum",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/beachbum.png?v=1791283300"
+ },
+ {
+  "name": "Beer and a Smoke",
+  "glass": "Collins glass",
+  "ingredients": [
+   {
+    "measure": "to taste",
+    "name": "Salt"
+   },
+   {
+    "measure": "to taste",
+    "name": "Celery salt"
+   },
+   {
+    "measure": "to taste",
+    "name": "Black pepper"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Mezcal"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": "1 dash",
+    "name": "Celery bitters"
+   },
+   {
+    "measure": "4 dashes",
+    "name": "Hot sauce"
+   },
+   {
+    "measure": "6 oz",
+    "name": "Lager beer"
+   },
+   {
+    "measure": "1 strip for garnish",
+    "name": "Lime peel"
+   },
+   {
+    "measure": "1 strip for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Muddle the salt, celery salt and black pepper, then add the other ingredients. Stir everything except the lager beer with ice and strain into a chilled Collins glass. Top with the lager beer. Garnish with a lime zest and an orange zest.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Beer%20and%20a%20Smoke",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/beer_and_a_smoke.png?v=1791283300"
+ },
+ {
+  "name": "Beer Cassis",
+  "glass": "Wine glass",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "Dubonnet"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Crème de cassis"
+   },
+   {
+    "measure": "6 oz",
+    "name": "Wheat beer"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Stir everything except the wheat beer with ice and strain into a chilled white wine glass. Top with the wheat beer. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Beer%20Cassis",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/beer_cassis.png?v=1791283300"
+ },
+ {
+  "name": "Berlioni",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Cynar"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Dry vermouth"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain over one large cube into a chilled rocks glass. Garnish with an orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Berlioni",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/berlioni.png?v=1791283300"
+ },
+ {
+  "name": "Betsy Ross",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Cognac"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Port"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Orange liqueur"
+   },
+   {
+    "measure": "1 pinch for garnish",
+    "name": "Grated nutmeg"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with grated nutmeg.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Betsy%20Ross",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/betsy_ross.png?v=1791283300"
+ },
+ {
+  "name": "Bizet",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Rosé"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Campari"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Amaro"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Sparkling wine"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Stir everything except the sparkling wine with ice and strain into a chilled coupe. Top with the sparkling wine. Garnish with a flamed orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Bizet",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/bizet.png?v=1791447871"
+ },
+ {
+  "name": "Black Flip",
+  "glass": "Highball glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Chocolate stout"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Blackstrap rum"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "1",
+    "name": "Egg"
+   },
+   {
+    "measure": "1 pinch for garnish",
+    "name": "Grated nutmeg"
+   }
+  ],
+  "preparation": "Swirl to decarbonate beer, dry-shake and then shake with ice and strain into a chilled fizz glass. Garnish with grated nutmeg.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Black%20Flip",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/black_flip.png?v=1791283300"
+ },
+ {
+  "name": "Black Jack",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Cognac"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Espresso"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Kirsch"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "3 for garnish",
+    "name": "Cocktail cherry"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe. Garnish with three cocktail cherries.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Black%20Jack",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/black_jack.png?v=1791967821"
+ },
+ {
+  "name": "Blackstar",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Vodka"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Grapefruit juice"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Sambuca"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "1 pod for garnish",
+    "name": "Star anise"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe. Garnish with a star anise.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Blackstar",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/blackstar.png?v=1791283300"
+ },
+ {
+  "name": "Black Thorn (Irish)",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 tsp",
+    "name": "Absinthe"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Irish whiskey"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Dry vermouth"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Rinse a chilled glass with the absinthe and pour out the excess. Stir everything with ice and strain into a chilled coupe. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Black%20Thorn%20%28Irish%29",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/black_thorn_irish.png?v=1791462578"
+ },
+ {
+  "name": "Blackthorn Rose",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": "1 bar spoon",
+    "name": "Rose syrup"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lillet"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sloe gin"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Blackthorn%20Rose",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/blackthorn_rose.png?v=1791283300"
+ },
+ {
+  "name": "Blinker",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Rye whiskey"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Grapefruit juice"
+   },
+   {
+    "measure": "1 bar spoon",
+    "name": "Raspberry jam"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Sugar syrup"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Blinker",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/blinker.png?v=1791283300"
+ },
+ {
+  "name": "Blood and Sand",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Scotch whisky"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Orange juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sweet vermouth"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Cherry Heering"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Blood%20and%20Sand",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/blood_and_sand.png?v=1791283300"
+ },
+ {
+  "name": "Bronx",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Orange juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sweet vermouth"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Dry vermouth"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Bronx",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/bronx.png?v=1791283300"
+ },
+ {
+  "name": "Brown Bomber",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Whiskey"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lillet"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Gentian liqueur"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Brown%20Bomber",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/brown_bomber.png?v=1791283300"
+ },
+ {
+  "name": "Brown Derby",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Bourbon"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Grapefruit juice"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Honey syrup"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Brown%20Derby",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/brown_derby.png?v=1791283300"
+ },
+ {
+  "name": "Bubbaloo",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "3 dashes",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "2.25 oz",
+    "name": "Pisco"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sweet vermouth"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Apricot liqueur"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Bubbaloo",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/bubbaloo.png?v=1791283300"
+ },
+ {
+  "name": "Cameron's Kick",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "Scotch whisky"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Irish whiskey"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Orgeat syrup"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Cameron%27s%20Kick",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/cameron's_kick.png?v=1791463272"
+ },
+ {
+  "name": "Caprice",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 dash",
+    "name": "Orange bitters"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Dry vermouth"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Bénédictine"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with an orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Caprice",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/caprice.png?v=1791463272"
+ },
+ {
+  "name": "Cavalier",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Cognac"
+   },
+   {
+    "measure": "1 dash",
+    "name": "Orange bitters"
+   },
+   {
+    "measure": "1 bar spoon",
+    "name": "Apricot jam"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Orange liqueur"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Orgeat syrup"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe. Garnish with a lemon peel.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Cavalier",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/cavalier.png?v=1791283300"
+ },
+ {
+  "name": "Champs-Elysees",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Cognac"
+   },
+   {
+    "measure": "1 dash",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Green Chartreuse"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Champs-Elysees",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/champs-elysees.png?v=1791283301"
+ },
+ {
+  "name": "Cherry Pop",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "2",
+    "name": "Cocktail cherry"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Maraschino liqueur"
+   },
+   {
+    "measure": "1 for garnish",
+    "name": "Cocktail cherry"
+   }
+  ],
+  "preparation": "Muddle the cocktail cherry and sugar syrup, then add the other ingredients. Shake everything with ice and strain into a chilled rocks glass filled with crushed ice. Garnish with a cocktail cherry.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Cherry%20Pop",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/cherry_pop.png?v=1791283301"
+ },
+ {
+  "name": "Chrysanthemum",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Dry vermouth"
+   },
+   {
+    "measure": "1 dash",
+    "name": "Orange bitters"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Bénédictine"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Absinthe"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with an orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Chrysanthemum",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/chrysanthemum.png?v=1791283301"
+ },
+ {
+  "name": "Cloister",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Yellow Chartreuse"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Grapefruit juice"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Grapefruit peel"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe. Garnish with a grapefruit twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Cloister",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/cloister.png?v=1791283301"
+ },
+ {
+  "name": "Coda",
+  "glass": "Highball glass",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": "1 oz",
+    "name": "White rum"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Dark rum"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Allspice dram"
+   },
+   {
+    "measure": "1",
+    "name": "Egg"
+   },
+   {
+    "measure": "1 pinch for garnish",
+    "name": "Grated nutmeg"
+   }
+  ],
+  "preparation": "Dry-shake everything, then shake with ice and strain into a chilled fizz glass. Garnish with grated nutmeg.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Coda",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/coda.png?v=1791283301"
+ },
+ {
+  "name": "Coffee Cocktail",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Cognac"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Port"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "1",
+    "name": "Egg"
+   },
+   {
+    "measure": "1 pinch for garnish",
+    "name": "Grated nutmeg"
+   }
+  ],
+  "preparation": "Dry-shake everything, then shake with ice and strain into a chilled egg coupe. Garnish with grated nutmeg.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Coffee%20Cocktail",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/coffee_cocktail.png?v=1791283301"
+ },
+ {
+  "name": "Conquistador",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 dashes",
+    "name": "Orange bitters"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Dark rum"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Tequila"
+   },
+   {
+    "measure": "1",
+    "name": "Egg white"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lime juice"
+   }
+  ],
+  "preparation": "Dry-shake everything, then shake with ice and strain into a chilled egg coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Conquistador",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/conquistador.png?v=1791462578"
+ },
+ {
+  "name": "Cuzco",
+  "glass": "Collins glass",
+  "ingredients": [
+   {
+    "measure": "1 tsp",
+    "name": "Kirsch"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Pisco"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Aperol"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Grapefruit juice"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Grapefruit peel"
+   }
+  ],
+  "preparation": "Rinse a chilled glass with the kirsch and pour out the excess. Shake everything with ice and strain into a chilled Collins glass filled with ice. Garnish with a grapefruit twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Cuzco",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/cuzco.png?v=1791283301"
+ },
+ {
+  "name": "Death Bed",
+  "glass": "Collins glass",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "Dark rum"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "White rum"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Cherry Heering"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Pineapple juice"
+   },
+   {
+    "measure": "1 slice for garnish",
+    "name": "Lime"
+   },
+   {
+    "measure": "1 for garnish",
+    "name": "Cocktail cherry"
+   }
+  ],
+  "preparation": "Build in a chilled Collins glass, fill with crushed ice and swizzle, then add more ice. Garnish with a lime wheel and a cocktail cherry.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Death%20Bed",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/death_bed.png?v=1791283301"
+ },
+ {
+  "name": "De La Louisiane",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Rye whiskey"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Sweet vermouth"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Bénédictine"
+   },
+   {
+    "measure": "3 dashes",
+    "name": "Peychaud's bitters"
+   },
+   {
+    "measure": "3 dashes",
+    "name": "Absinthe"
+   },
+   {
+    "measure": "3 for garnish",
+    "name": "Cocktail cherry"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with three cocktail cherries.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/De%20La%20Louisiane",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/de_la_louisiane.png?v=1791967821"
+ },
+ {
+  "name": "Deshler",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 dashes",
+    "name": "Peychaud's bitters"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Dubonnet"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Rye whiskey"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Orange liqueur"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with an orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Deshler",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/deshler.png?v=1791283301"
+ },
+ {
+  "name": "Dewey D.",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Rye whiskey"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Sweet sherry"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Aperol"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with an orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Dewey%20D.",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/dewey_d.png?v=1791462578"
+ },
+ {
+  "name": "Diamondback",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Rye whiskey"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Apple brandy"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Yellow Chartreuse"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Diamondback",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/diamondback.png?v=1791462578"
+ },
+ {
+  "name": "Donizetti",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Amaro"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Apricot liqueur"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Sparkling wine"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Stir everything except the sparkling wine with ice and strain into a chilled coupe. Top with the sparkling wine. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Donizetti",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/donizetti.png?v=1791283301"
+ },
+ {
+  "name": "Dry County Cocktail",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Whiskey"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Dry vermouth"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Ginger liqueur"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Dry%20County%20Cocktail",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/dry_county_cocktail.png?v=1791283301"
+ },
+ {
+  "name": "Duboudreau Cocktail",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Rye whiskey"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Dubonnet"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Fernet Branca"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Elderflower liqueur"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Duboudreau%20Cocktail",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/duboudreau_cocktail.png?v=1791283301"
+ },
+ {
+  "name": "Dulce de Leche",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1.25 oz",
+    "name": "Tequila"
+   },
+   {
+    "measure": "1",
+    "name": "Egg"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Sweet sherry"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Heavy cream"
+   },
+   {
+    "measure": "1 pinch for garnish",
+    "name": "Ground cinnamon"
+   }
+  ],
+  "preparation": "Dry-shake everything, then shake with ice and strain into a chilled coupe. Garnish with ground cinnamon.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Dulce%20de%20Leche",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/dulce_de_leche.png?v=1791283301"
+ },
+ {
+  "name": "East India Cocktail",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 dashes",
+    "name": "Orange bitters"
+   },
+   {
+    "measure": "1.75 oz",
+    "name": "Cognac"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Orange liqueur"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Pineapple juice"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Dark rum"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe. Garnish with an orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/East%20India%20Cocktail",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/east_india_cocktail.png?v=1791283301"
+ },
+ {
+  "name": "East Village Athletic Club Cocktail",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Tequila"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Orange liqueur"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Yellow Chartreuse"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/East%20Village%20Athletic%20Club%20Cocktail",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/east_village_athletic_club_cocktail.png?v=1791283301"
+ },
+ {
+  "name": "Eclipse Cocktail",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 tsp",
+    "name": "Mezcal"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Tequila"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Aperol"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Cherry Heering"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Rinse a chilled glass with the mezcal and pour out the excess. Shake everything with ice and strain into a chilled coupe. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Eclipse%20Cocktail",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/eclipse_cocktail.png?v=1791283301"
+ },
+ {
+  "name": "Edgewood",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "Grapefruit juice"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lillet"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sweet vermouth"
+   },
+   {
+    "measure": "1 pinch for garnish",
+    "name": "Salt"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe. Garnish with salt.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Edgewood",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/edgewood.png?v=1791463272"
+ },
+ {
+  "name": "El Burro",
+  "glass": "Collins glass",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "Ginger beer"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Tequila"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Pineapple juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Absinthe"
+   },
+   {
+    "measure": "1 slice",
+    "name": "Lime"
+   },
+   {
+    "measure": "1",
+    "name": "Fresh ginger"
+   }
+  ],
+  "preparation": "Muddle the lime wheel and fresh ginger, then add the other ingredients. Shake everything with ice and strain into a chilled Collins glass filled with ice.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/El%20Burro",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/el_burro.png?v=1791283301"
+ },
+ {
+  "name": "El Diablo",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Tequila"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Ginger beer"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Crème de cassis"
+   },
+   {
+    "measure": "1 slice for garnish",
+    "name": "Lemon"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled rocks glass filled with ice. Garnish with a lemon wheel and a candied ginger.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/El%20Diablo",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/el_diablo.png?v=1791283301"
+ },
+ {
+  "name": "El Molino",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Mezcal"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Dry sherry"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "White crème de cacao"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Allspice dram"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/El%20Molino",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/el_molino.png?v=1791283301"
+ },
+ {
+  "name": "El Puente",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 tsp",
+    "name": "Mezcal"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Tequila"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Grapefruit juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Bianco vermouth"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Elderflower liqueur"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Grapefruit peel"
+   }
+  ],
+  "preparation": "Rinse a chilled glass with the mezcal and pour out the excess. Shake everything with ice and strain into a chilled coupe. Garnish with a grapefruit twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/El%20Puente",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/el_puente.png?v=1791283301"
+ },
+ {
+  "name": "Ephemeral",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Bianco vermouth"
+   },
+   {
+    "measure": "1 dash",
+    "name": "Celery bitters"
+   },
+   {
+    "measure": "1 bar spoon",
+    "name": "Elderflower liqueur"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Grapefruit peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with a grapefruit twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Ephemeral",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/ephemeral.png?v=1791283301"
+ },
+ {
+  "name": "Espresso Bongo",
+  "glass": "Tiki mug",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Dark rum"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Passion fruit puree"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Coffee liqueur"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Orange juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Pineapple juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sugar syrup"
+   }
+  ],
+  "preparation": "Shake everything with ice and pour unstrained into a chilled tiki mug.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Espresso%20Bongo",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/espresso_bongo.png?v=1791462578"
+ },
+ {
+  "name": "Falling Leaves",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "3 dashes",
+    "name": "Peychaud's bitters"
+   },
+   {
+    "measure": "2 oz",
+    "name": "White wine"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Pear brandy"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Orange liqueur"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Honey syrup"
+   },
+   {
+    "measure": "1 pod for garnish",
+    "name": "Star anise"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with a star anise.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Falling%20Leaves",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/falling_leaves.png?v=1791283301"
+ },
+ {
+  "name": "Field Cocktail",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Cognac"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Dry vermouth"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Pineapple juice"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with a pineapple leaf.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Field%20Cocktail",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/field_cocktail.png?v=1791283301"
+ },
+ {
+  "name": "Figetaboutit",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Bourbon"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "1 bar spoon",
+    "name": "Fig jam"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Amaretto"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   },
+   {
+    "measure": "3 for garnish",
+    "name": "Cocktail cherry"
+   }
+  ],
+  "preparation": "Shake everything with ice and fine-strain into a chilled coupe. Garnish with an orange twist and three cocktail cherries.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Figetaboutit",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/figetaboutit.png?v=1791967821"
+ },
+ {
+  "name": "Fish House Punch",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Dark rum"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Cognac"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Peach liqueur"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": "1 pinch for garnish",
+    "name": "Grated nutmeg"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled rocks glass filled with ice. Garnish with grated nutmeg.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Fish%20House%20Punch",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/fish_house_punch.png?v=1791283298"
+ },
+ {
+  "name": "Fog Cutter",
+  "glass": "Tiki mug",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "Dark rum"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Cognac"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Orange juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Orgeat syrup"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sweet sherry"
+   },
+   {
+    "measure": "1 sprig for garnish",
+    "name": "Mint"
+   }
+  ],
+  "preparation": "Shake everything with ice and pour unstrained into a chilled tiki mug. Garnish with a mint sprig.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Fog%20Cutter",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/fog_cutter.png?v=1791283298"
+ },
+ {
+  "name": "Foreign Legion",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "1 dash",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "1 bar spoon",
+    "name": "Dark crème de cacao"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Dark rum"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Aperol"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Dubonnet"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Dry sherry"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain over an ice sphere into a chilled rocks glass. Garnish with an orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Foreign%20Legion",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/foreign_legion.png?v=1791283298"
+ },
+ {
+  "name": "Framboise Fizz",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Tequila"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Dark crème de cacao"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Raspberry beer"
+   },
+   {
+    "measure": "3 for garnish",
+    "name": "Raspberries"
+   }
+  ],
+  "preparation": "Shake everything except the raspberry beer with ice and strain into a chilled egg coupe. Top with the raspberry beer. Garnish with three raspberries.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Framboise%20Fizz",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/framboise_fizz.png?v=1791967821"
+ },
+ {
+  "name": "French Maid",
+  "glass": "Collins glass",
+  "ingredients": [
+   {
+    "measure": "3 slices",
+    "name": "Cucumber"
+   },
+   {
+    "measure": "6-8 leaves",
+    "name": "Mint"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Cognac"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Ginger beer"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Falernum"
+   },
+   {
+    "measure": "1 slice for garnish",
+    "name": "Cucumber"
+   },
+   {
+    "measure": "1 sprig for garnish",
+    "name": "Mint"
+   }
+  ],
+  "preparation": "Muddle the cucumber wheel, mint leaves and sugar syrup, then add the other ingredients. Shake everything with ice and strain into a chilled Collins glass filled with ice. Garnish with a cucumber wheel and a mint sprig.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/French%20Maid",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/french_maid.png?v=1791283298"
+ },
+ {
+  "name": "Fresa Verde",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Tequila"
+   },
+   {
+    "measure": "2 slices",
+    "name": "Green bell pepper"
+   },
+   {
+    "measure": "2",
+    "name": "Strawberries"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Pomegranate molasses"
+   },
+   {
+    "measure": "1 slice for garnish",
+    "name": "Strawberry Slice"
+   }
+  ],
+  "preparation": "Muddle the green bell pepper and strawberries, then add the other ingredients. Shake everything with ice and fine-strain into a chilled coupe. Garnish with a strawberry slice.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Fresa%20Verde",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/fresa_verde.png?v=1791283298"
+ },
+ {
+  "name": "Gilchrist",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 dashes",
+    "name": "Grapefruit bitters"
+   },
+   {
+    "measure": "1.25 oz",
+    "name": "Scotch whisky"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Pear brandy"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Grapefruit juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Amaro"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Gilchrist",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/gilchrist.png?v=1791283298"
+ },
+ {
+  "name": "Girl from Jerez",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "Cachaça"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Dark rum"
+   },
+   {
+    "measure": "1 bar spoon",
+    "name": "Allspice dram"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sweet sherry"
+   },
+   {
+    "measure": "1 pinch for garnish",
+    "name": "Grated nutmeg"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe. Garnish with grated nutmeg.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Girl%20from%20Jerez",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/girl_from_jerez.png?v=1791283298"
+ },
+ {
+  "name": "Gold Rush",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Bourbon"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Honey syrup"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain over one large cube into a chilled rocks glass.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Gold%20Rush",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/gold_rush.png?v=1791283298"
+ },
+ {
+  "name": "Great Pumpkin",
+  "glass": "Highball glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Pumpkin beer"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Apple brandy"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Rye whiskey"
+   },
+   {
+    "measure": "1",
+    "name": "Egg"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Maple syrup"
+   },
+   {
+    "measure": "1 pinch for garnish",
+    "name": "Grated nutmeg"
+   }
+  ],
+  "preparation": "Swirl to decarbonate beer, dry-shake and then shake with ice and strain into a chilled fizz glass. Garnish with grated nutmeg.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Great%20Pumpkin",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/great_pumpkin.png?v=1791283298"
+ },
+ {
+  "name": "Green Deacon",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 tsp",
+    "name": "Absinthe"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Grapefruit juice"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Sloe gin"
+   }
+  ],
+  "preparation": "Rinse a chilled glass with the absinthe and pour out the excess. Shake everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Green%20Deacon",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/green_deacon.png?v=1791283298"
+ },
+ {
+  "name": "Green Harvest",
+  "glass": "Highball glass",
+  "ingredients": [
+   {
+    "measure": "4",
+    "name": "Grapes"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Hibiscus tea"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Tequila"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Green Chartreuse"
+   },
+   {
+    "measure": "3 for garnish",
+    "name": "Grapes"
+   }
+  ],
+  "preparation": "Muddle the grapes, then add the other ingredients. Stir everything with ice and fine-strain into a chilled fizz glass filled with ice. Garnish with three grapes.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Green%20Harvest",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/green_harvest.png?v=1791967821"
+ },
+ {
+  "name": "Greenpoint",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Rye whiskey"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Sweet vermouth"
+   },
+   {
+    "measure": "1 dash",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "1 bar spoon",
+    "name": "Yellow Chartreuse"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Greenpoint",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/greenpoint.png?v=1791283298"
+ },
+ {
+  "name": "Harvest Moon",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "3 dashes",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Lillet"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Rye whiskey"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Apple brandy"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Green Chartreuse"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with an orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Harvest%20Moon",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/harvest_moon.png?v=1791283298"
+ },
+ {
+  "name": "Harvest Sling",
+  "glass": "Collins glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Apple brandy"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Bénédictine"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Cherry Heering"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Ginger beer"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sweet vermouth"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled Collins glass filled with ice. Garnish with an orange-cherry flag.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Harvest%20Sling",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/harvest_sling.png?v=1791283298"
+ },
+ {
+  "name": "Honeymoon Cocktail",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Apple brandy"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Bénédictine"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Orange liqueur"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Honeymoon%20Cocktail",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/honeymoon_cocktail.png?v=1791283299"
+ },
+ {
+  "name": "Hotel D'Alsace",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": ".5 oz",
+    "name": "Orange liqueur"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Bénédictine"
+   },
+   {
+    "measure": "1 sprig",
+    "name": "Rosemary"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Irish whiskey"
+   },
+   {
+    "measure": "1 sprig for garnish",
+    "name": "Rosemary"
+   }
+  ],
+  "preparation": "Muddle the orange liqueur, bénédictine and rosemary sprig, then add the other ingredients. Stir everything with ice and fine-strain over one large cube into a chilled rocks glass. Garnish with a rosemary sprig.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Hotel%20D%27Alsace",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/hotel_d'alsace.png?v=1791283299"
+ },
+ {
+  "name": "Hotel Nacional Special",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Dark rum"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Pineapple juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Apricot liqueur"
+   },
+   {
+    "measure": "1 slice for garnish",
+    "name": "Lime"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe. Garnish with a lime wheel.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Hotel%20Nacional%20Special",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/hotel_nacional_special.png?v=1791283299"
+ },
+ {
+  "name": "Imperial Blueberry Fizz",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1",
+    "name": "Blueberries"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Crème de violette"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Cognac"
+   },
+   {
+    "measure": "2.5 oz",
+    "name": "Sparkling wine"
+   }
+  ],
+  "preparation": "Muddle the blueberries and crème de violette, then add the other ingredients. Shake everything except the sparkling wine with ice and fine-strain into a chilled egg coupe. Top with the sparkling wine. Garnish with an edible orchid.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Imperial%20Blueberry%20Fizz",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/imperial_blueberry_fizz.png?v=1791283299"
+ },
+ {
+  "name": "Improved Whiskey Cocktail",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "1 tsp",
+    "name": "Absinthe"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Rye whiskey"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Maraschino liqueur"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Rinse a chilled glass with the absinthe and pour out the excess. Stir everything with ice and strain over one large cube into a chilled rocks glass. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Improved%20Whiskey%20Cocktail",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/improved_whiskey_cocktail.png?v=1791283299"
+ },
+ {
+  "name": "Japanese Cocktail",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Cognac"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Orgeat syrup"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Japanese%20Cocktail",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/japanese_cocktail.png?v=1791283299"
+ },
+ {
+  "name": "Jimmie Roosevelt",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "Cognac"
+   },
+   {
+    "measure": "1",
+    "name": "Sugar cube"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Sparkling wine"
+   },
+   {
+    "measure": "1 bar spoon",
+    "name": "Green Chartreuse"
+   }
+  ],
+  "preparation": "Stir the cognac with ice, strain into chilled egg coupe filled with three cracked ice cubes; add sugar cube and top then float. Top with the sparkling wine.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Jimmie%20Roosevelt",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/jimmie_roosevelt.png?v=1791463272"
+ },
+ {
+  "name": "Johnny Apple Collins",
+  "glass": "Collins glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Bourbon"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Apple schnapps"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Bitter lemon"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Shake everything except the bitter lemon with ice and strain into a chilled Collins glass filled with ice. Top with the bitter lemon. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Johnny%20Apple%20Collins",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/johnny_apple_collins.png?v=1791283299"
+ },
+ {
+  "name": "Judgment Day",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 tsp",
+    "name": "Pastis"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Pisco"
+   },
+   {
+    "measure": "1",
+    "name": "Egg white"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Elderflower liqueur"
+   },
+   {
+    "measure": "2",
+    "name": "Allspice dram"
+   }
+  ],
+  "preparation": "Rinse a chilled glass with the pastis and pour out the excess. Dry-shake everything, then shake with ice and strain into a chilled egg coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Judgment%20Day",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/judgment_day.png?v=1791283299"
+ },
+ {
+  "name": "Junior",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Rye whiskey"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Bénédictine"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Junior",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/junior.png?v=1791283299"
+ },
+ {
+  "name": "Kansai Kick",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Whiskey"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Madeira"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".4 oz",
+    "name": "Orgeat syrup"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Kansai%20Kick",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/kansai_kick.png?v=1791283299"
+ },
+ {
+  "name": "King Bee",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Pisco"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Honey liqueur"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Bénédictine"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Dry sherry"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/King%20Bee",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/king_bee.png?v=1791283299"
+ },
+ {
+  "name": "Kin Kan",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 tsp",
+    "name": "Elderflower liqueur"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Kumquat Syrup"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   }
+  ],
+  "preparation": "Rinse a chilled glass with the elderflower liqueur and pour out the excess. Shake everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Kin%20Kan",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/kin_kan.png?v=1791283299"
+ },
+ {
+  "name": "Lacrimosa",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Rye whiskey"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Campari"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Amaro"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain over one large cube into a chilled rocks glass. Garnish with a flamed orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Lacrimosa",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/lacrimosa.png?v=1791283299"
+ },
+ {
+  "name": "La Florida Cocktail",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "White rum"
+   },
+   {
+    "measure": "1 bar spoon",
+    "name": "Grenadine"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "White crème de cacao"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Sweet vermouth"
+   },
+   {
+    "measure": "1 slice for garnish",
+    "name": "Lime"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe. Garnish with a lime wheel.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/La%20Florida%20Cocktail",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/la_florida_cocktail.png?v=1791283299"
+ },
+ {
+  "name": "Lake George",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "Scotch whisky"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Irish whiskey"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Drambuie"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lemon juice"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Lake%20George",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/lake_george.png?v=1791283299"
+ },
+ {
+  "name": "La Louche",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "Lillet"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Yellow Chartreuse"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/La%20Louche",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/la_louche.png?v=1791283299"
+ },
+ {
+  "name": "La Perla",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Dry sherry"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Tequila"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Pear liqueur"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/La%20Perla",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/la_perla.png?v=1791283299"
+ },
+ {
+  "name": "Lawn Dart",
+  "glass": "Collins glass",
+  "ingredients": [
+   {
+    "measure": "1 slice",
+    "name": "Green bell pepper"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Agave syrup"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Tequila"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Green Chartreuse"
+   },
+   {
+    "measure": "1 slice for garnish",
+    "name": "Lime"
+   }
+  ],
+  "preparation": "Muddle the green bell pepper and agave syrup, then add the other ingredients. Shake everything with ice and fine-strain into a chilled Collins glass filled with ice. Garnish with an umbrella and a lime wheel.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Lawn%20Dart",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/lawn_dart.png?v=1791283299"
+ },
+ {
+  "name": "Leapfrog",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "6 leaves",
+    "name": "Mint"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Apricot liqueur"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Orange bitters"
+   }
+  ],
+  "preparation": "Muddle the mint leaves and sugar syrup, then add the other ingredients. Shake everything with ice and fine-strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Leapfrog",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/leapfrog.png?v=1791283299"
+ },
+ {
+  "name": "Left Coast",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 bar spoon",
+    "name": "Crème de violette"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Genever"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Pear brandy"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Maraschino liqueur"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Pineapple juice"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Left%20Coast",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/left_coast.png?v=1791283299"
+ },
+ {
+  "name": "Left Hand Cocktail",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 dashes",
+    "name": "Chocolate bitters"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Bourbon"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Campari"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Sweet vermouth"
+   },
+   {
+    "measure": "3 for garnish",
+    "name": "Cocktail cherry"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with three cocktail cherries.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Left%20Hand%20Cocktail",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/left_hand_cocktail.png?v=1791967821"
+ },
+ {
+  "name": "Le Pere Bis",
+  "glass": "Coffee mug",
+  "ingredients": [
+   {
+    "measure": "4 oz",
+    "name": "Chamomile tea"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Islay whisky"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Honey syrup"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Elderflower liqueur"
+   },
+   {
+    "measure": "3",
+    "name": "Cloves"
+   },
+   {
+    "measure": "1 wedge",
+    "name": "Lemon"
+   }
+  ],
+  "preparation": "Muddle the cloves and lemon wedge, then add the other ingredients. Add everything to a pre-heated heatproof mug and stir.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Le%20Pere%20Bis",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/le_pere_bis.png?v=1791462578"
+ },
+ {
+  "name": "L.E.S. Globetrotter",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "1.25 oz",
+    "name": "Rye whiskey"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Cognac"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Bénédictine"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Orange liqueur"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain over an ice sphere into a chilled rocks glass. Garnish with an orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/L.E.S.%20Globetrotter",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/l.e.s._globetrotter.png?v=1791462578"
+ },
+ {
+  "name": "Little Bit Country",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 slice",
+    "name": "Chili pepper"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Bourbon"
+   },
+   {
+    "measure": "1 dash",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "1 dash",
+    "name": "Orange bitters"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Maple syrup"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Maraschino liqueur"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Muddle the chili pepper, then add the other ingredients. Shake everything with ice and fine-strain into a chilled coupe. Garnish with a flamed orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Little%20Bit%20Country",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/little_bit_country.png?v=1791283299"
+ },
+ {
+  "name": "Luau",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": ".75 oz",
+    "name": "White rum"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Dark rum"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Dark rum"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Passion fruit puree"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Orgeat syrup"
+   },
+   {
+    "measure": "1 dash",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "1 slice for garnish",
+    "name": "Lime"
+   },
+   {
+    "measure": "1 slice for garnish",
+    "name": "Orange"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled rocks glass filled with crushed ice. Garnish with an umbrella, a lime wheel, an orange wheel and a large straw.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Luau",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/luau.png?v=1791967821"
+ },
+ {
+  "name": "Mariner",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Scotch whisky"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Black Cardamom Syrup"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Pineapple juice"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain over one large cube into a chilled rocks glass. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Mariner",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/mariner.png?v=1791283299"
+ },
+ {
+  "name": "Masataka Swizzle",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "1 bar spoon",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Whiskey"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Amaretto"
+   },
+   {
+    "measure": "3 dashes",
+    "name": "Peychaud's bitters"
+   },
+   {
+    "measure": "1 sprig for garnish",
+    "name": "Mint"
+   }
+  ],
+  "preparation": "Add everything to a chilled rocks glass, then top with crushed ice. Swizzle, then top with more crushed ice and swizzle again. Garnish with three peychaud's bitters and a mint sprig.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Masataka%20Swizzle",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/masataka_swizzle.png?v=1791283299"
+ },
+ {
+  "name": "May Daisy",
+  "glass": "Wine glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Cognac"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Green Chartreuse"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "1 sprig for garnish",
+    "name": "Mint"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled white wine glass filled with ice. Garnish with a mint sprig.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/May%20Daisy",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/may_daisy.png?v=1791283299"
+ },
+ {
+  "name": "May Day",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "3 dashes",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "1 bar spoon",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Aperol"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Sparkling wine"
+   }
+  ],
+  "preparation": "Stir everything except the sparkling wine with ice and strain into a chilled coupe. Top with the sparkling wine.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/May%20Day",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/may_day.png?v=1791283299"
+ },
+ {
+  "name": "Melon Stand",
+  "glass": "Collins glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Watermelon juice"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Aperol"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sugar syrup"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled Collins glass filled with crushed ice. Garnish with a watermelon ball.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Melon%20Stand",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/melon_stand.png?v=1791967821"
+ },
+ {
+  "name": "Mexicano",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "3 slices",
+    "name": "Cucumber"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Tequila"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Amaro"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Sparkling wine"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Muddle the cucumber slice, then add the other ingredients. Stir everything except the sparkling wine with ice and fine-strain into a chilled coupe. Top with the sparkling wine. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Mexicano",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/mexicano.png?v=1791283299"
+ },
+ {
+  "name": "Mezcal Mule",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "3 slices",
+    "name": "Cucumber"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Agave syrup"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Mezcal"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Ginger beer"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Passion fruit puree"
+   },
+   {
+    "measure": "1 slice for garnish",
+    "name": "Cucumber"
+   },
+   {
+    "measure": "1 pinch for garnish",
+    "name": "Chili pepper"
+   }
+  ],
+  "preparation": "Muddle the cucumber slice and agave syrup, then add the other ingredients. Shake everything with ice and strain into a chilled rocks glass filled with ice. Garnish with a candied ginger, a cucumber slice and chili pepper.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Mezcal%20Mule",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/mezcal_mule.png?v=1791283299"
+ },
+ {
+  "name": "Milk Punch",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "Dark rum"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Cognac"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Milk"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "1 pinch for garnish",
+    "name": "Grated nutmeg"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain over one large cube into a chilled rocks glass. Garnish with grated nutmeg.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Milk%20Punch",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/milk_punch.png?v=1791283299"
+ },
+ {
+  "name": "Montgomery Smith",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Cognac"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Bénédictine"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Fernet Branca"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Montgomery%20Smith",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/montgomery_smith.png?v=1791283299"
+ },
+ {
+  "name": "Mount Vernon",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "Kirsch"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Cognac"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Grapefruit juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Cherry Heering"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sweet sherry"
+   },
+   {
+    "measure": "3 for garnish",
+    "name": "Cocktail cherry"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe. Garnish with three cocktail cherries.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Mount%20Vernon",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/mount_vernon.png?v=1791967821"
+ },
+ {
+  "name": "Mum's Apple Pie",
+  "glass": "Collins glass",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "Apple juice"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Dark rum"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "1 slice for garnish",
+    "name": "Apple"
+   },
+   {
+    "measure": "1 pinch for garnish",
+    "name": "Ground cinnamon"
+   },
+   {
+    "measure": "1 pinch for garnish",
+    "name": "Grated nutmeg"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled Collins glass filled with crushed ice. Garnish with an apple slice, ground cinnamon and grated nutmeg.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Mum%27s%20Apple%20Pie",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/mum's_apple_pie.png?v=1791283299"
+ },
+ {
+  "name": "Navy Grog",
+  "glass": "Collins glass",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "Dark rum"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Dark rum"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Dark rum"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Grapefruit juice"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Honey syrup"
+   }
+  ],
+  "preparation": "Build in a chilled Collins glass, fill with crushed ice and swizzle, then add more ice.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Navy%20Grog",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/navy_grog.png?v=1791283299"
+ },
+ {
+  "name": "New Amsterdam",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Genever"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Peychaud's bitters"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Kirsch"
+   },
+   {
+    "measure": "1 bar spoon",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/New%20Amsterdam",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/new_amsterdam.png?v=1791283299"
+ },
+ {
+  "name": "Newark",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Apple brandy"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Sweet vermouth"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Fernet Branca"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Maraschino liqueur"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Newark",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/newark.png?v=1791283299"
+ },
+ {
+  "name": "Newfangled",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1/2 slice",
+    "name": "Orange"
+   },
+   {
+    "measure": "3",
+    "name": "Cocktail cherry"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Bourbon"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Wheat beer"
+   }
+  ],
+  "preparation": "Muddle the half an orange wheel and cocktail cherry, then add the other ingredients. Shake everything except the wheat beer with ice and fine-strain into a chilled coupe. Top with the wheat beer.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Newfangled",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/newfangled.png?v=1791283299"
+ },
+ {
+  "name": "New York Flip",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "Bourbon"
+   },
+   {
+    "measure": "1",
+    "name": "Egg yolk"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Heavy cream"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Port"
+   },
+   {
+    "measure": "1 pinch for garnish",
+    "name": "Grated nutmeg"
+   }
+  ],
+  "preparation": "Dry-shake everything except the port, then shake with ice and strain into a chilled coupe. Top with the port. Garnish with grated nutmeg.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/New%20York%20Flip",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/new_york_flip.png?v=1791283299"
+ },
+ {
+  "name": "Noce Royale",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sloe gin"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Walnut liqueur"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Sparkling wine"
+   }
+  ],
+  "preparation": "Stir everything except the sparkling wine with ice and strain into a chilled coupe. Top with the sparkling wine.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Noce%20Royale",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/noce_royale.png?v=1791283299"
+ },
+ {
+  "name": "Norman Inversion",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": "1 dash",
+    "name": "Orange bitters"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Apple schnapps"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Grapefruit juice"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Sparkling cider"
+   }
+  ],
+  "preparation": "Shake everything except the sparkling cider with ice and strain into a chilled coupe. Top with the sparkling cider.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Norman%20Inversion",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/norman_inversion.png?v=1791283299"
+ },
+ {
+  "name": "Nouveau Carre",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Tequila"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lillet"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Bénédictine"
+   },
+   {
+    "measure": "3 dashes",
+    "name": "Peychaud's bitters"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Nouveau%20Carre",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/nouveau_carre.png?v=1791283299"
+ },
+ {
+  "name": "Nouveau Sangaree",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Red wine"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Apple brandy"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sloe gin"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Maple syrup"
+   },
+   {
+    "measure": "1 pinch for garnish",
+    "name": "Ground cinnamon"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with an apple fan and ground cinnamon.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Nouveau%20Sangaree",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/nouveau_sangaree.png?v=1791283299"
+ },
+ {
+  "name": "Noval Cup",
+  "glass": "Collins glass",
+  "ingredients": [
+   {
+    "measure": "1",
+    "name": "Strawberry"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Port"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Soda water"
+   },
+   {
+    "measure": "1 slice for garnish",
+    "name": "Cucumber"
+   }
+  ],
+  "preparation": "Muddle the strawberry and sugar syrup, then add the other ingredients. Shake everything except the soda water with ice and fine-strain into a chilled Collins glass filled with ice. Top with the soda water. Garnish with a cucumber wheel.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Noval%20Cup",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/noval_cup.png?v=1791283299"
+ },
+ {
+  "name": "Nth Degree",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "1",
+    "name": "Sugar cube"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Apple brandy"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Dark rum"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Green Chartreuse"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Muddle the sugar cube, then add the other ingredients. Stir everything with ice and strain over one large cube into a chilled rocks glass. Garnish with an orange twist and a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Nth%20Degree",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/nth_degree.png?v=1791283299"
+ },
+ {
+  "name": "Old Flame",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": "1",
+    "name": "Egg white"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Green Chartreuse"
+   }
+  ],
+  "preparation": "Dry-shake everything, then shake with ice and strain into a chilled egg coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Old%20Flame",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/old_flame.png?v=1791283299"
+ },
+ {
+  "name": "Old Maid",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "3 slices",
+    "name": "Cucumber"
+   },
+   {
+    "measure": "6 leaves",
+    "name": "Mint"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": "1 slice for garnish",
+    "name": "Cucumber"
+   },
+   {
+    "measure": "1 sprig for garnish",
+    "name": "Mint"
+   }
+  ],
+  "preparation": "Muddle the cucumber slice, mint leaves and sugar syrup, then add the other ingredients. Shake everything with ice and fine-strain over one large cube into a chilled rocks glass. Garnish with a cucumber slice and a mint sprig.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Old%20Maid",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/old_maid.png?v=1791283299"
+ },
+ {
+  "name": "Opera Cocktail",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Dubonnet"
+   },
+   {
+    "measure": "1 dash",
+    "name": "Orange bitters"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Orange liqueur"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with an orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Opera%20Cocktail",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/opera_cocktail.png?v=1791283299"
+ },
+ {
+  "name": "Paddington",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 tsp",
+    "name": "Absinthe"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "White rum"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lillet"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Grapefruit juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": "1 bar spoon",
+    "name": "Orange marmalade"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Grapefruit peel"
+   }
+  ],
+  "preparation": "Rinse a chilled glass with the absinthe and pour out the excess. Shake everything with ice and strain into a chilled coupe. Garnish with a grapefruit twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Paddington",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/paddington.png?v=1791283299"
+ },
+ {
+  "name": "Paddy Wallbanger",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 dashes",
+    "name": "Orange bitters"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Irish whiskey"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Dry vermouth"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Galliano"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Paddy%20Wallbanger",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/paddy_wallbanger.png?v=1791283299"
+ },
+ {
+  "name": "Parkside Fizz",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "8 leaves",
+    "name": "Mint"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Orgeat syrup"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Vodka"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Soda water"
+   },
+   {
+    "measure": "1 sprig for garnish",
+    "name": "Mint"
+   }
+  ],
+  "preparation": "Muddle the mint leaves and orgeat syrup, then add the other ingredients. Shake everything except the soda water with ice and strain into a chilled rocks glass filled with ice. Top with the soda water. Garnish with a mint sprig.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Parkside%20Fizz",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/parkside_fizz.png?v=1791283299"
+ },
+ {
+  "name": "Pearl Button",
+  "glass": "Collins glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Cachaça"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lillet"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Lemonade"
+   },
+   {
+    "measure": "1 for garnish",
+    "name": "Half a Grapefruit Wheel"
+   }
+  ],
+  "preparation": "Shake everything except the lemonade with ice and strain into a chilled Collins glass filled with ice. Top with the lemonade. Garnish with half a grapefruit wheel.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Pearl%20Button",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/pearl_button.png?v=1791283299"
+ },
+ {
+  "name": "Pearl of Puebla",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "4 sprigs",
+    "name": "Oregano"
+   },
+   {
+    "measure": "1 bar spoon",
+    "name": "Agave syrup"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Mezcal"
+   },
+   {
+    "measure": "1 bar spoon",
+    "name": "Pastis"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Yellow Chartreuse"
+   }
+  ],
+  "preparation": "Muddle the oregano sprigs and agave syrup, then add the other ingredients. Shake everything with ice and fine-strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Pearl%20of%20Puebla",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/pearl_of_puebla.png?v=1791283299"
+ },
+ {
+  "name": "Perfect Pear",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Pear brandy"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Orange juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "",
+    "name": "Sugar"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Perfect%20Pear",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/perfect_pear.png?v=1791283299"
+ },
+ {
+  "name": "Persephone",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "Apple brandy"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Sweet vermouth"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sloe gin"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sugar syrup"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Persephone",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/persephone.png?v=1791283299"
+ },
+ {
+  "name": "Pharaoh Cooler",
+  "glass": "Collins glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Tequila"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Watermelon juice"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Grenadine"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": "4 drops",
+    "name": "Rose water"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Soda water"
+   }
+  ],
+  "preparation": "Shake everything except the soda water with ice and strain into a chilled Collins glass filled with ice. Top with the soda water.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Pharaoh%20Cooler",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/pharaoh_cooler.png?v=1791283299"
+ },
+ {
+  "name": "Pimm's Cup",
+  "glass": "Collins glass",
+  "ingredients": [
+   {
+    "measure": "3 slices",
+    "name": "Cucumber"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Pimm's No. 1"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Ginger ale"
+   },
+   {
+    "measure": "1 slice for garnish",
+    "name": "Cucumber"
+   }
+  ],
+  "preparation": "Muddle the cucumber slice and sugar syrup, then add the other ingredients. Shake everything except the ginger ale with ice and strain into a chilled Collins glass filled with ice. Top with the ginger ale. Garnish with a cucumber slice.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Pimms%20Cup",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/pimms_cup.png?v=1791283300"
+ },
+ {
+  "name": "Pink Lady",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": "1",
+    "name": "Egg white"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Grenadine"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Apple brandy"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sugar syrup"
+   }
+  ],
+  "preparation": "Dry-shake everything, then shake with ice and strain into a chilled egg coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Pink%20Lady",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/pink_lady.png?v=1791283300"
+ },
+ {
+  "name": "Platanos en Mole Old Fashioned",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Dark rum"
+   },
+   {
+    "measure": "12 drops",
+    "name": "Chocolate bitters"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Banana liqueur"
+   },
+   {
+    "measure": "1 pinch for garnish",
+    "name": "Chili pepper"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain over one large cube into a chilled rocks glass. Garnish with chili pepper.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Platanos%20en%20Mole%20Old%20Fashioned",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/platanos_en_mole_old_fashioned.png?v=1791283300"
+ },
+ {
+  "name": "Prince Edward",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Scotch whisky"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Orange bitters"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lillet"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Drambuie"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with an orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Prince%20Edward",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/prince_edward.png?v=1791283300"
+ },
+ {
+  "name": "Prince of Wales",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "Madeira"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Cognac"
+   },
+   {
+    "measure": "1 dash",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Orange liqueur"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Sparkling wine"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Stir everything except the sparkling wine with ice and strain into a chilled coupe. Top with the sparkling wine. Garnish with an orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Prince%20of%20Wales",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/prince_of_wales.png?v=1791283300"
+ },
+ {
+  "name": "Professor",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Dark rum"
+   },
+   {
+    "measure": "1 dash",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "1 dash",
+    "name": "Orange bitters"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Port"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sweet vermouth"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with an orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Professor",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/professor.png?v=1791283300"
+ },
+ {
+  "name": "Pumpkin Toddy",
+  "glass": "Coffee mug",
+  "ingredients": [
+   {
+    "measure": "2 dashes",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "1 tsp",
+    "name": "Pumpkin puree"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Apple brandy"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Maple syrup"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Rye whiskey"
+   },
+   {
+    "measure": ".5 oz hot",
+    "name": "Water"
+   },
+   {
+    "measure": "1 pinch for garnish",
+    "name": "Ground cinnamon"
+   }
+  ],
+  "preparation": "Add everything to a pre-heated heatproof mug and stir. Top with the water. Garnish with ground cinnamon.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Pumpkin%20Toddy",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/pumpkin_toddy.png?v=1791283300"
+ },
+ {
+  "name": "Queen's Park Swizzle",
+  "glass": "Collins glass",
+  "ingredients": [
+   {
+    "measure": "8 leaves",
+    "name": "Mint"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Dark rum"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Peychaud's bitters"
+   },
+   {
+    "measure": "1 sprig for garnish",
+    "name": "Mint"
+   }
+  ],
+  "preparation": "Muddle the mint leaves and sugar syrup, then add the other ingredients. Build in a chilled Collins glass, fill with crushed ice and swizzle, then add more ice. Top with the angostura bitters and peychaud's bitters. Garnish with a mint sprig.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Queen%27s%20Park%20Swizzle",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/queen's_park_swizzle.png?v=1791283300"
+ },
+ {
+  "name": "Rapscallion",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 tsp",
+    "name": "Absinthe"
+   },
+   {
+    "measure": "2.25 oz",
+    "name": "Islay whisky"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Sweet sherry"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Rinse a chilled glass with the absinthe and pour out the excess. Stir everything with ice and strain into a chilled coupe. Garnish with a lemon peel.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Rapscallion",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/rapscallion.png?v=1791283300"
+ },
+ {
+  "name": "Rattlesnake",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 tsp",
+    "name": "Absinthe"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Rye whiskey"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": "1",
+    "name": "Egg white"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Sugar syrup"
+   }
+  ],
+  "preparation": "Rinse a chilled glass with the absinthe and pour out the excess. Dry-shake everything, then shake with ice and strain into a chilled egg coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Rattlesnake",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/rattlesnake.png?v=1791283300"
+ },
+ {
+  "name": "Resting Point",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1",
+    "name": "Strawberry"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Tequila"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Agave syrup"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sweet vermouth"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Yellow Chartreuse"
+   }
+  ],
+  "preparation": "Muddle the strawberry, then add the other ingredients. Shake everything with ice and fine-strain into a chilled coupe. Garnish with a strawberry fan.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Resting%20Point",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/resting_point.png?v=1791462578"
+ },
+ {
+  "name": "Rhubarbarita",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Tequila"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Orange liqueur"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Rhubarb puree"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Grenadine"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Grapefruit peel"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe. Garnish with a grapefruit twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Rhubarbarita",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/rhubarbarita.png?v=1791283300"
+ },
+ {
+  "name": "Rhum Club",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "White rum"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Orange liqueur"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "1 dash",
+    "name": "Orange bitters"
+   },
+   {
+    "measure": "1 wedge for garnish",
+    "name": "Orange"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe. Garnish with an orange wedge.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Rhum%20Club",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/rhum_club.png?v=1791283300"
+ },
+ {
+  "name": "Rio Bravo",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "3 slices",
+    "name": "Fresh ginger"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Orgeat syrup"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Cachaça"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Muddle the fresh ginger and orgeat syrup, then add the other ingredients. Shake everything with ice and fine-strain into a chilled coupe. Garnish with an orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Rio%20Bravo",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/rio_bravo.png?v=1791283300"
+ },
+ {
+  "name": "Rob Roy",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 dashes",
+    "name": "Orange bitters"
+   },
+   {
+    "measure": "2.5 oz",
+    "name": "Scotch whisky"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Sweet vermouth"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Rob%20Roy",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/rob_roy.png?v=1791283300"
+ },
+ {
+  "name": "Rosita",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 dash",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Tequila"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sweet vermouth"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Dry vermouth"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Campari"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with an orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Rosita",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/rosita.png?v=1791283300"
+ },
+ {
+  "name": "Royal Bermuda Yachtclub Cocktail",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Dark rum"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Orange liqueur"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Falernum"
+   },
+   {
+    "measure": "1 slice for garnish",
+    "name": "Lime"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe. Garnish with a lime wheel.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Royal%20Bermuda%20Yachtclub%20Cocktail",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/royal_bermuda_yachtclub_cocktail.png?v=1791283300"
+ },
+ {
+  "name": "Rye Witch",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "1",
+    "name": "Sugar cube"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Orange bitters"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Rye whiskey"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Dry sherry"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Strega"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Muddle the sugar cube and orange bitters, then add the other ingredients. Stir everything with ice and strain into a chilled rocks glass. Garnish with an orange peel.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Rye%20Witch",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/rye_witch.png?v=1791283300"
+ },
+ {
+  "name": "Sage Old Buck",
+  "glass": "Collins glass",
+  "ingredients": [
+   {
+    "measure": "8",
+    "name": "Black pepper"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Scotch whisky"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Ginger beer"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Pear liqueur"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Vanilla syrup"
+   }
+  ],
+  "preparation": "Muddle the black pepper and sugar syrup, then add the other ingredients. Shake everything with ice and fine-strain into a chilled Collins glass filled with ice. Garnish with a sage leaf.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Sage%20Old%20Buck",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/sage_old_buck.png?v=1791283300"
+ },
+ {
+  "name": "Seelbach Cocktail",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "Bourbon"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Orange liqueur"
+   },
+   {
+    "measure": "3 dashes",
+    "name": "Peychaud's bitters"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Sparkling wine"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Stir everything except the sparkling wine with ice and strain into a chilled coupe. Top with the sparkling wine. Garnish with an orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Seelbach%20Cocktail",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/seelbach_cocktail.png?v=1791283300"
+ },
+ {
+  "name": "Shaddock Rose",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Tequila"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Grapefruit cordial"
+   },
+   {
+    "measure": "1 dash",
+    "name": "Peychaud's bitters"
+   },
+   {
+    "measure": "1 dash",
+    "name": "Orange bitters"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Shaddock%20Rose",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/shaddock_rose.png?v=1791283300"
+ },
+ {
+  "name": "Shiso Delicious",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 leaves",
+    "name": "Shiso"
+   },
+   {
+    "measure": "1 slice",
+    "name": "Red bell pepper"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "1.75 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Grapefruit juice"
+   }
+  ],
+  "preparation": "Muddle the shiso leaves, red bell pepper slice and sugar syrup, then add the other ingredients. Shake everything with ice and fine-strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Shiso%20Delicious",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/shiso_delicious.png?v=1791283300"
+ },
+ {
+  "name": "Shiso Malt Sour",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 leaves",
+    "name": "Shiso"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Whiskey"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Absinthe"
+   },
+   {
+    "measure": "1",
+    "name": "Egg white"
+   },
+   {
+    "measure": "1 leaf for garnish",
+    "name": "Shiso"
+   }
+  ],
+  "preparation": "Muddle the shiso leaves and sugar syrup, then add the other ingredients. Dry-shake everything, then shake with ice and fine-strain into a chilled egg coupe. Garnish with a shiso leaf.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Shiso%20Malt%20Sour",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/shiso_malt_sour.png?v=1791283300"
+ },
+ {
+  "name": "Siesta",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Tequila"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Campari"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Grapefruit juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Grapefruit peel"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe. Garnish with a grapefruit twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Siesta",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/siesta.png?v=1791283300"
+ },
+ {
+  "name": "Silver Lining",
+  "glass": "Highball glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Rye whiskey"
+   },
+   {
+    "measure": "1",
+    "name": "Egg white"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Vanilla liqueur"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Soda water"
+   }
+  ],
+  "preparation": "Dry-shake everything except the soda water, then shake with ice and strain into a chilled fizz glass. Top with the soda water.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Silver%20Lining",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/silver_lining.png?v=1791283300"
+ },
+ {
+  "name": "Silver Root Beer Fizz",
+  "glass": "Highball glass",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "White rum"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Dark rum"
+   },
+   {
+    "measure": "1",
+    "name": "Egg white"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Pineapple juice"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Root beer"
+   },
+   {
+    "measure": "1 pinch for garnish",
+    "name": "Grated nutmeg"
+   }
+  ],
+  "preparation": "Dry-shake everything except the root beer, then shake with ice and strain into a chilled fizz glass. Top with the root beer. Garnish with grated nutmeg.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Silver%20Root%20Beer%20Fizz",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/silver_root_beer_fizz.png?v=1791283300"
+ },
+ {
+  "name": "Silver Sangaree",
+  "glass": "Wine glass",
+  "ingredients": [
+   {
+    "measure": "4",
+    "name": "Cocktail cherry"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Clove Syrup"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Red wine"
+   },
+   {
+    "measure": "1",
+    "name": "Egg white"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Port"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Scotch whisky"
+   },
+   {
+    "measure": "1 pinch for garnish",
+    "name": "Grated nutmeg"
+   }
+  ],
+  "preparation": "Muddle the cocktail cherry and clove syrup, then add the other ingredients. Dry-shake everything, then shake with ice and strain into a chilled wine glass. Garnish with grated nutmeg.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Silver%20Sangaree",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/silver_sangaree.png?v=1791283300"
+ },
+ {
+  "name": "Single Malt Sangaree",
+  "glass": "Coffee mug",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Red wine"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Dubonnet"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Scotch whisky"
+   },
+   {
+    "measure": "1 bar spoon",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Orange liqueur"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   },
+   {
+    "measure": "1 for garnish",
+    "name": "Cinnamon stick"
+   }
+  ],
+  "preparation": "Heat everything and serve in a pre-warmed heatproof mug. Garnish with an orange peel and a cinnamon stick.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Single%20Malt%20Sangaree",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/single_malt_sangaree.png?v=1791462578"
+ },
+ {
+  "name": "Sloe Gin Fizz",
+  "glass": "Highball glass",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "Sloe gin"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "3 oz",
+    "name": "Soda water"
+   }
+  ],
+  "preparation": "Shake everything except the soda water with ice and strain into a chilled fizz glass. Top with the soda water.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Sloe%20Gin%20Fizz",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/sloe_gin_fizz.png?v=1791283300"
+ },
+ {
+  "name": "Smoky Grove",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Islay whisky"
+   },
+   {
+    "measure": "1 dash",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "1 dash",
+    "name": "Orange bitters"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sweet vermouth"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Dry vermouth"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with a flamed orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Smoky%20Grove",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/smoky_grove.png?v=1791283300"
+ },
+ {
+  "name": "Solstice",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Rye whiskey"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Dubonnet"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Apple brandy"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Amaro"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Grenadine"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Solstice",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/solstice.png?v=1791283300"
+ },
+ {
+  "name": "Southside",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "4 leaves",
+    "name": "Mint"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   }
+  ],
+  "preparation": "Muddle the mint leaves and sugar syrup, then add the other ingredients. Shake everything with ice and fine-strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Southside",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/southside.png?v=1791283300"
+ },
+ {
+  "name": "South Slope",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": ".75 oz",
+    "name": "Aperol"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lillet"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Orange liqueur"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/South%20Slope",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/south_slope.png?v=1791283300"
+ },
+ {
+  "name": "Staggerac",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "1 tsp",
+    "name": "Absinthe"
+   },
+   {
+    "measure": "1",
+    "name": "Sugar cube"
+   },
+   {
+    "measure": "3 dashes",
+    "name": "Peychaud's bitters"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Bourbon"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Rinse a chilled glass with the absinthe and pour out the excess. Muddle the sugar cube, peychaud's bitters and angostura bitters, then add the other ingredients. Stir everything with ice and strain into a chilled rocks glass. Garnish with a lemon peel.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Staggerac",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/staggerac.png?v=1791462578"
+ },
+ {
+  "name": "Statesman",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": "1 dash",
+    "name": "Orange bitters"
+   },
+   {
+    "measure": "1 bar spoon",
+    "name": "Green Chartreuse"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Pear liqueur"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Statesman",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/statesman.png?v=1791462578"
+ },
+ {
+  "name": "Occidental",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 tsp",
+    "name": "Fernet"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Aquavit"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Orange liqueur"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Amaro"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Rinse a chilled glass with the fernet and pour out the excess. Stir everything with ice and strain into a chilled coupe. Garnish with an orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Occidental",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/occidental.png?v=1791283299"
+ },
+ {
+  "name": "Rust Belt",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Aged rum"
+   },
+   {
+    "measure": "1",
+    "name": "Egg white"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Vanilla liqueur"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Orgeat syrup"
+   },
+   {
+    "measure": "2 drops",
+    "name": "Angostura bitters"
+   }
+  ],
+  "preparation": "Shake everything except the bitters without ice, then shake again with ice and strain into a chilled coupe. Finish with the bitters on top of the foam.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Rust%20Belt",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/rust_belt.png?v=1791283300"
+ },
+ {
+  "name": "Swollen Gland",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 tsp",
+    "name": "Absinthe"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Orange juice"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Yellow Chartreuse"
+   },
+   {
+    "measure": "4 dashes",
+    "name": "Peychaud's bitters"
+   },
+   {
+    "measure": "1 slice for garnish",
+    "name": "Cucumber"
+   }
+  ],
+  "preparation": "Rinse a chilled glass with the absinthe and pour out the excess. Shake everything with ice and strain into a chilled coupe. Garnish with a cucumber ribbon.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Swollen%20Gland",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/swollen_gland.png?v=1791462578"
+ },
+ {
+  "name": "T&T",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 dashes",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Tequila"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Mezcal"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Tamarind puree"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Bénédictine"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe. Garnish with an orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/T%26T",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/t_and_t.png?v=1791283300"
+ },
+ {
+  "name": "Talbott Leaf",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "6 leaves",
+    "name": "Mint"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Cynar"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Bourbon"
+   },
+   {
+    "measure": "1 bar spoon",
+    "name": "Strawberry jam"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Green Chartreuse"
+   }
+  ],
+  "preparation": "Muddle the mint and cynar, then add the other ingredients. Shake everything with ice and fine-strain into a chilled coupe. Garnish with a mint leaf.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Talbott%20Leaf",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/talbott_leaf.png?v=1791283300"
+ },
+ {
+  "name": "There Will Be Blood",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Bourbon"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Blood orange juice"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Chocolate liqueur"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe. Garnish with a flamed orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/There%20Will%20Be%20Blood",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/there_will_be_blood.png?v=1791283300"
+ },
+ {
+  "name": "Ti-Punch",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "1 slice",
+    "name": "Lime"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Rhum agricole"
+   },
+   {
+    "measure": "1 bar spoon",
+    "name": "Sugar syrup"
+   }
+  ],
+  "preparation": "Add everything to a chilled rocks glass, then top with crushed ice. Swizzle, then top with more crushed ice and swizzle again.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Ti-Punch",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/ti-punch.png?v=1791283300"
+ },
+ {
+  "name": "Triborough",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Rye whiskey"
+   },
+   {
+    "measure": "1 dash",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Amaro"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Kirsch"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sweet vermouth"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled rocks glass. Garnish with an orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Triborough",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/triborough.png?v=1791283300"
+ },
+ {
+  "name": "Trident",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 dashes",
+    "name": "Peach bitters"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Aquavit"
+   },
+   {
+    "measure": "1.5 oz",
+    "name": "Dry sherry"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Cynar"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Trident",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/trident.png?v=1791283300"
+ },
+ {
+  "name": "Up to Date",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Rye whiskey"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Dry sherry"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Orange liqueur"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Up%20to%20Date",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/up_to_date.png?v=1791283300"
+ },
+ {
+  "name": "Vauvert Slim",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 tsp",
+    "name": "Islay whisky"
+   },
+   {
+    "measure": "6 leaves",
+    "name": "Mint"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lime juice"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Grapefruit juice"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Green Chartreuse"
+   },
+   {
+    "measure": "1",
+    "name": "Egg white"
+   }
+  ],
+  "preparation": "Rinse a chilled glass with the whiskey and pour out the excess. Muddle the mint and lime juice, then add the other ingredients. Shake everything without ice, then shake again with ice and fine-strain into the glass. Garnish with a mint leaf.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Vauvert%20Slim",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/vauvert_slim.png?v=1791283300"
+ },
+ {
+  "name": "Velvet Club",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1 oz",
+    "name": "Cognac"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lillet"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "White crème de cacao"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Champagne"
+   }
+  ],
+  "preparation": "Stir everything except the sparkling wine with ice and strain into a chilled coupe. Top with the sparkling wine.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Velvet%20Club",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/velvet_club.png?v=1791283300"
+ },
+ {
+  "name": "Vieux Mot",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Elderflower liqueur"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Vieux%20Mot",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/vieux_mot.png?v=1791283300"
+ },
+ {
+  "name": "Ward Eight",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Rye whiskey"
+   },
+   {
+    "measure": "1 bar spoon",
+    "name": "Pomegranate molasses"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Orange juice"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Sugar syrup"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Ward%20Eight",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/ward_eight.png?v=1791283300"
+ },
+ {
+  "name": "Water Lily",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": ".75 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Crème de violette"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Orange liqueur"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled coupe. Garnish with an orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Water%20Lily",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/water_lily.png?v=1791283300"
+ },
+ {
+  "name": "Weeski",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Irish whiskey"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Orange bitters"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lillet"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Orange liqueur"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with an orange twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Weeski",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/weeski.png?v=1791283300"
+ },
+ {
+  "name": "Whiskey Smash",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "3 wedges",
+    "name": "Lemon"
+   },
+   {
+    "measure": "6 leaves",
+    "name": "Mint"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Sugar syrup"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Rye whiskey"
+   }
+  ],
+  "preparation": "Muddle the lemon wedges, mint and sugar syrup, then add the whiskey. Shake everything with ice and fine-strain into a chilled rocks glass filled with ice. Garnish with a mint leaf.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Whiskey%20Smash",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/whiskey_smash.png?v=1791283300"
+ },
+ {
+  "name": "White Birch Fizz",
+  "glass": "Collins glass",
+  "ingredients": [
+   {
+    "measure": "1.5 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": "1",
+    "name": "Egg white"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Lemon juice"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Strega"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Apricot liqueur"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Soda water"
+   },
+   {
+    "measure": "1 dash",
+    "name": "Gentian liqueur (optional)"
+   }
+  ],
+  "preparation": "Shake everything except the soda water without ice, then shake again with ice and strain into a chilled Collins glass. Top with the soda water. Finish with a dash of gentian liqueur on the foam.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/White%20Birch%20Fizz",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/white_birch_fizz.png?v=1791283300"
+ },
+ {
+  "name": "White Negroni",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Gin"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Lillet"
+   },
+   {
+    "measure": ".75 oz",
+    "name": "Gentian liqueur"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/White%20Negroni",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/white_negroni.png?v=1791283300"
+ },
+ {
+  "name": "Widow's Kiss",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Apple brandy"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Bénédictine"
+   },
+   {
+    "measure": ".25 oz",
+    "name": "Yellow Chartreuse"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Widow%27s%20Kiss",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/widow's_kiss.png?v=1791283300"
+ },
+ {
+  "name": "Woolworth",
+  "glass": "Coupe glass",
+  "ingredients": [
+   {
+    "measure": "2 oz",
+    "name": "Blended Scotch whisky"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Orange bitters"
+   },
+   {
+    "measure": "1 oz",
+    "name": "Dry sherry"
+   },
+   {
+    "measure": ".5 oz",
+    "name": "Bénédictine"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Lemon peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled coupe. Garnish with a lemon twist.",
+  "page": "https://media.decentespresso.com/cocktails/pdt/recipes/Woolworth",
+  "image_url": "https://fast.decentespresso.com/cocktails/img/pdt/woolworth.png?v=1791283300"
+ }
+]
