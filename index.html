@@ -19,12 +19,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=8">
+    <link rel="stylesheet" href="/style.css?v=9">
     <link rel="manifest" href="/manifest.json">
     <link rel="icon" href="/images/icon.png">
     <link rel="apple-touch-icon" href="/images/icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#f5c93b">
+    <meta name="theme-color" content="#fdeca6">
 </head>
 <body>
 
@@ -34,14 +34,15 @@
             <h1>What do you feel like drinking?</h1>
             <p>Choose a flavor, a kind of alcohol, or both. You get the five cocktails that fit best.</p>
             <!-- הכוס מתמלאת בשכבות לפי הטעמים שנבחרו -->
-            <svg class="glass" viewBox="0 0 200 270" role="img" aria-label="Glass filled with the flavors you chose">
+            <svg class="glass" id="glass" viewBox="0 0 200 270" role="img" aria-label="Empty glass">
                 <defs>
                     <clipPath id="bowl"><path d="M34 50 H166 L152 240 Q151 250 141 250 H59 Q49 250 48 240 Z"/></clipPath>
                 </defs>
-                <ellipse cx="104" cy="256" rx="76" ry="8" fill="#1c1912" opacity=".16"/>
+                <ellipse cx="104" cy="256" rx="76" ry="8" fill="var(--ink)" opacity=".14"/>
                 <path d="M26 42 H174 L159 244 Q157 260 141 260 H59 Q43 260 41 244 Z" fill="#fff" opacity=".5"/>
                 <g clip-path="url(#bowl)">
                     <g id="layers"></g>
+                    <rect id="waterLayer" x="30" y="80" width="140" height="170" fill="var(--sky)" opacity=".6" style="transform:translateY(200px)"/>
                     <g fill="#fff" opacity=".26">
                         <rect x="58" y="150" width="40" height="40" rx="7" transform="rotate(-14 78 170)"/>
                         <rect x="102" y="182" width="42" height="42" rx="7" transform="rotate(11 123 203)"/>
@@ -49,11 +50,11 @@
                     </g>
                     <path d="M34 50 H62 L68 250 H48 Z" fill="#fff" opacity=".28"/>
                 </g>
-                <path d="M26 42 H174 L159 244 Q157 260 141 260 H59 Q43 260 41 244 Z" fill="none" stroke="#1c1912" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M26 42 H174 L159 244 Q157 260 141 260 H59 Q43 260 41 244 Z" class="line"/>
                 <g transform="translate(160 44)">
-                    <circle r="31" fill="#e9a90f" stroke="#1c1912" stroke-width="4"/>
-                    <circle r="23" fill="#fff3b8"/>
-                    <path d="M0-21V21M-21 0H21M-15-15 15 15M15-15-15 15" stroke="#e9a90f" stroke-width="4"/>
+                    <circle r="31" fill="var(--peach)" stroke="var(--ink)" stroke-width="4"/>
+                    <circle r="23" fill="#fff"/>
+                    <path d="M0-21V21M-21 0H21M-15-15 15 15M15-15-15 15" stroke="var(--peach)" stroke-width="4"/>
                 </g>
             </svg>
         </div>
@@ -61,31 +62,16 @@
         <section class="mixer" aria-labelledby="mixerTitle">
             <div class="row-head">
                 <h2 id="mixerTitle" tabindex="-1">Pick a flavor</h2>
-                <button type="button" class="link" id="resetFlavors" hidden>Reset</button>
+                <button type="button" class="link" id="resetFlavors" hidden>Clear</button>
             </div>
             <div class="presets" id="presets" role="group" aria-label="Quick flavors"></div>
-            <p class="hint">Or rate each flavor from 1 to 10. A higher number counts more.</p>
+            <p class="hint">Or set how strong each flavor should be, from 1 (a hint) to 10 (intense). “Any” means you don’t mind. Strong at 0 is alcohol-free.</p>
             <div id="sliders"></div>
-            <div class="amounts">
-                <div role="group" aria-labelledby="servingsLabel">
-                    <span class="amounts-label" id="servingsLabel">How many servings?</span>
-                    <div class="stepper">
-                        <button type="button" id="fewer" aria-label="One serving less">−</button>
-                        <input type="number" id="servings" min="1" max="99" step="1" value="1" inputmode="numeric" aria-labelledby="servingsLabel">
-                        <button type="button" id="moreServings" aria-label="One serving more">+</button>
-                    </div>
-                </div>
-                <fieldset class="units">
-                    <legend class="amounts-label">Show amounts in</legend>
-                    <label><input type="radio" name="unit" value="ml" checked><span>ml</span></label>
-                    <label><input type="radio" name="unit" value="oz"><span>oz</span></label>
-                    <label><input type="radio" name="unit" value="parts"><span>Ratio</span></label>
-                </fieldset>
-            </div>
             <h2 class="spirit-title" id="spiritTitle">Kind of alcohol</h2>
-            <p class="hint">Pick one or more, or skip it and go by flavor alone.</p>
-            <div class="tiles" id="spirits" role="group" aria-labelledby="spiritTitle"><i class="bone" style="width:78px"></i><i class="bone" style="width:62px"></i><i class="bone" style="width:108px"></i><i class="bone" style="width:92px"></i><i class="bone" style="width:104px"></i><i class="bone" style="width:86px"></i><i class="bone" style="width:84px"></i></div>
+            <p class="hint">Pick one or more to see drinks made with it, or skip this and go by flavor alone.</p>
+            <div class="tiles" id="spirits" role="group" aria-labelledby="spiritTitle"><i class="bone"></i><i class="bone"></i><i class="bone"></i><i class="bone"></i><i class="bone"></i><i class="bone"></i><i class="bone"></i></div>
             <button type="button" class="button" id="findTop">Find my cocktails</button>
+            <p class="hint">Want to shop less? First <a href="#barTitle">add what you have at home</a>.</p>
         </section>
     </div>
 </header>
@@ -94,46 +80,70 @@
     <section class="bar" aria-labelledby="barTitle">
         <div class="row-head">
             <h2 id="barTitle" tabindex="-1">What else do you have?</h2>
-            <button type="button" class="link" id="clearBar" hidden>Clear all</button>
+            <button type="button" class="link" id="clearBar" hidden>Clear</button>
         </div>
         <div class="picked" id="picked"></div>
         <label class="field">
             <span class="sr">Find an ingredient</span>
             <input type="search" id="ingredientSearch" placeholder="Find an ingredient" autocomplete="off">
         </label>
-        <div id="categories"><div class="tiles" aria-hidden="true"><i class="bone" style="width:128px"></i><i class="bone" style="width:136px"></i><i class="bone" style="width:140px"></i><i class="bone" style="width:132px"></i><i class="bone" style="width:120px"></i><i class="bone" style="width:126px"></i></div></div>
-        <p class="hint">We assume you have ice, water, salt and pepper.</p>
+        <p class="sr" id="searchStatus" role="status"></p>
+        <div id="categories"><div class="tiles" aria-hidden="true"><i class="bone"></i><i class="bone"></i><i class="bone"></i><i class="bone"></i><i class="bone"></i><i class="bone"></i></div></div>
+        <p class="hint">We assume you have ice, water, salt and pepper. Garnishes are optional.</p>
     </section>
 
     <section class="results" id="results" aria-labelledby="resultsTitle">
         <div class="run">
             <fieldset class="focus two" id="modeBox">
                 <legend>Which drinks should we show?</legend>
-                <label><input type="radio" name="mode" value="plan" checked><span>All that fit <small>Even if you need to buy something</small></span></label>
-                <label><input type="radio" name="mode" value="own"><span>Only what I can make now <small>Nothing to buy</small></span></label>
+                <label class="choice"><input type="radio" name="mode" value="plan" checked><span>All that fit <small>Even if you need to buy something</small></span></label>
+                <label class="choice"><input type="radio" name="mode" value="own"><span>Only what I can make now <small>Nothing to buy</small></span></label>
             </fieldset>
             <fieldset class="focus">
                 <legend>Famous or unusual?</legend>
-                <label><input type="radio" name="familiarity" value="any" checked><span>Both <small>No filter</small></span></label>
-                <label><input type="radio" name="familiarity" value="known"><span>Famous <small>Like a Mojito or a Negroni</small></span></label>
-                <label><input type="radio" name="familiarity" value="rare"><span>Unusual <small>Drinks few people know</small></span></label>
+                <label class="choice"><input type="radio" name="familiarity" value="any" checked><span>Both <small>No filter</small></span></label>
+                <label class="choice"><input type="radio" name="familiarity" value="known"><span>Famous <small>Marked Classic or Popular</small></span></label>
+                <label class="choice"><input type="radio" name="familiarity" value="rare"><span>Unusual <small>Marked Uncommon or Rare Gem</small></span></label>
             </fieldset>
             <fieldset class="focus" id="focusBox" hidden>
                 <legend>What matters more?</legend>
-                <label><input type="radio" name="focus" value="ingredients"><span>Fewest ingredients to add</span></label>
-                <label><input type="radio" name="focus" value="balanced" checked><span>Both equally</span></label>
-                <label><input type="radio" name="focus" value="taste"><span>Closest taste</span></label>
+                <label class="choice"><input type="radio" name="focus" value="ingredients"><span>Fewest ingredients to add</span></label>
+                <label class="choice"><input type="radio" name="focus" value="balanced" checked><span>Both equally</span></label>
+                <label class="choice"><input type="radio" name="focus" value="taste"><span>Closest taste</span></label>
             </fieldset>
             <button type="button" class="button" id="find">Find my cocktails</button>
         </div>
         <div class="results-head">
             <div>
-                <h2 id="resultsTitle" aria-live="polite">Your five cocktails</h2>
+                <h2 id="resultsTitle" tabindex="-1">Your five cocktails</h2>
                 <p id="resultsNote" role="status"></p>
+                <a class="link" id="changeFilters" href="#modeBox" hidden>Change filters</a>
             </div>
+        </div>
+        <!-- מופיע כשהבחירות השתנו מאז החיפוש האחרון -->
+        <div class="stale-box" id="staleBox" hidden>
+            <p role="status">Your choices changed since this list was made.</p>
+            <button type="button" class="button" id="update">Update my cocktails</button>
+        </div>
+        <div class="amounts" id="amounts" hidden>
+            <div role="group" aria-labelledby="servingsLabel">
+                <span class="amounts-label" id="servingsLabel">How many servings?</span>
+                <div class="stepper">
+                    <button type="button" id="fewer" aria-label="One serving less">−</button>
+                    <input type="number" id="servings" min="1" max="99" step="1" value="1" inputmode="numeric" aria-labelledby="servingsLabel">
+                    <button type="button" id="moreServings" aria-label="One serving more">+</button>
+                </div>
+            </div>
+            <fieldset class="units">
+                <legend class="amounts-label">Show amounts in</legend>
+                <label class="choice"><input type="radio" name="unit" value="ml" checked><span>ml</span></label>
+                <label class="choice"><input type="radio" name="unit" value="oz"><span>oz</span></label>
+                <label class="choice"><input type="radio" name="unit" value="parts"><span>Ratio</span></label>
+            </fieldset>
         </div>
         <div class="grid" id="grid"></div>
         <button type="button" class="button more" id="showMore" hidden>Show the next 5</button>
+        <p class="more-status" id="moreStatus" role="status"></p>
         <div class="note" id="noteBox" hidden>
             <button type="button" class="button" id="askBartender">Ask the bartender</button>
             <p id="noteText" aria-live="polite">Get a short AI tip on which of these to make first.</p>
@@ -156,10 +166,10 @@
 <!-- סרגל קבוע: ביטול הבחירה האחרונה ואיפוס הכול, מכל מקום בעמוד -->
 <div class="actions" id="actions" role="region" aria-label="Your choices" hidden>
     <span id="pickCount"></span>
-    <button type="button" id="undo">Undo<span class="wide"> last</span></button>
-    <button type="button" id="resetAll">Reset<span class="wide"> all</span></button>
+    <button type="button" id="undo">Undo<span class="wide"> choice</span></button>
+    <button type="button" id="resetAll">Clear<span class="wide"> choices</span></button>
     <button type="button" id="openPlan">My plan <span id="planCount">0</span></button>
-    <button type="button" id="findBar">Find<span class="wide"> cocktails</span></button>
+    <button type="button" id="findBar">Find<span class="wide"> my cocktails</span></button>
 </div>
 
 <dialog id="welcome" aria-labelledby="welcomeTitle">
@@ -171,26 +181,39 @@
             </button>
         </div>
         <p>Your personal bartender: it finds cocktails that match your taste and what you already have at home.</p>
-        <ul>
-            <li><strong>Pick a flavor:</strong> tap a quick choice, or rate the flavors you care about from 1 to 10. A higher number counts more, and the rest stay on “Any”.</li>
-            <li><strong>Kind of alcohol:</strong> pick gin, vodka and so on to see only cocktails made with it. You can use it alone or together with flavors.</li>
-            <li><strong>What else do you have?</strong> Tick more ingredients to get drinks that need less shopping. Any brand works: triple sec, for example, is simply “Orange Liqueur”.</li>
-            <li><strong>Servings and units:</strong> choose how many servings you are making, up to 99, and every recipe is adjusted. Show amounts in ml, ounces or as a ratio.</li>
-            <li><strong>Which drinks should we show:</strong> everything that fits, or only what you can make right now with what you ticked.</li>
-            <li><strong>Badges:</strong> Classic and Popular drinks come from our own list of famous cocktails. The rest are Uncommon, or Rare Gem when they need an ingredient few recipes use.</li>
-            <li><strong>My plan:</strong> add drinks to get one shopping list for all of them.</li>
-            <li><strong>Find my cocktails:</strong> five drinks, best first. Fewer things to add and a closer taste rank higher.</li>
-        </ul>
+        <ol>
+            <li><strong>Pick a flavor,</strong> a kind of alcohol, or both.</li>
+            <li><strong>Tick what you have at home</strong> if you want to shop less.</li>
+            <li><strong>Press “Find my cocktails”</strong> to get five drinks with full recipes.</li>
+        </ol>
         <p class="disclaimer"><strong>Disclaimer:</strong> The use of this app, preparation of drinks, and consumption
             of alcohol are strictly at the user's own risk. Please drink responsibly (legal drinking age applies).
             The app developer bears no responsibility for any damage, injury, intoxication, or any other issue
             resulting from reliance on this app.</p>
-        <p class="disclaimer"><strong>Privacy:</strong> When you search, the app may record the flavors and ingredients
+        <details id="guide">
+            <summary>How everything works</summary>
+            <ul>
+            <li><strong>Pick a flavor:</strong> tap a quick choice, or set how strong each flavor should be, from 1 (a hint) to 10 (intense). Flavors you leave on “Any” are not checked. “Alcohol-free” works together with any flavor.</li>
+            <li><strong>Kind of alcohol:</strong> pick gin, vodka and so on to see cocktails made with it. You can use it alone or together with flavors.</li>
+            <li><strong>What else do you have?</strong> Tick more ingredients to get drinks that need less shopping. Any brand works: triple sec, for example, is simply “Orange Liqueur”.</li>
+            <li><strong>Servings and units:</strong> above the recipes, choose how many servings you are making, up to 99. Show amounts in ml, ounces or as a ratio.</li>
+            <li><strong>Which drinks should we show:</strong> everything that fits, or only what you can make right now with what you ticked.</li>
+            <li><strong>Badges:</strong> Classic and Popular drinks come from our own list of famous cocktails. The rest are Uncommon, or Rare Gem when they need an ingredient few recipes use.</li>
+            <li><strong>Swaps:</strong> tap any ingredient in a recipe to see what can replace it, or ask about something you have.</li>
+            <li><strong>My plan:</strong> add drinks to get one shopping list for all of them.</li>
+            <li><strong>Find my cocktails:</strong> five drinks, best first. Fewer things to add and a closer taste rank higher.</li>
+        </ul>
+        </details>
+        <details>
+            <summary>Privacy: what is recorded</summary>
+            <p>When you search, the app may record the flavors and ingredients
             you picked in PostHog, an analytics service, under a random ID that is dropped when you close the tab. It does
             not send your name or IP address there. “Ask the bartender” sends your flavors, the matching recipe and what
-            you still need for it to Groq, an AI service. If something breaks, a technical report without your choices or IP
-            address may go to Sentry, an error-tracking service. Your choices are also saved in this browser.</p>
-        <button type="button" class="button" id="closeWelcome">Got it, let's drink</button>
+            you still need for it to Groq, an AI service. Checking your own swap sends
+            Groq the recipe and the ingredient you typed. If something breaks, a technical report without your choices or IP
+            address may go to Sentry, an error-tracking service. Your choices are also saved in this browser. The fonts come from Google Fonts, so Google receives your IP address when the page loads.</p>
+        </details>
+        <div class="dialog-foot"><button type="button" class="button" id="closeWelcome">Got it, let's drink</button></div>
     </div>
 </dialog>
 
@@ -207,7 +230,11 @@
     </div>
 </dialog>
 
-<script src="/planner.js?v=8"></script>
-<script src="/script.js?v=8"></script>
+<!-- תחליפים למצרך: נפתח ליד המצרך שנלחץ, והתוכן נכתב ב-swaps.js -->
+<div class="swap-pop" id="swapPop" role="dialog" aria-labelledby="swapTitle" tabindex="-1" hidden></div>
+
+<script src="/planner.js?v=9"></script>
+<script src="/swaps.js?v=9"></script>
+<script src="/script.js?v=9"></script>
 </body>
 </html>

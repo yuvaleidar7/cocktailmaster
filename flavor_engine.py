@@ -40,7 +40,8 @@ class Ingredient:
 _TABLE = [
     # --- קישוטים ודברים שיש בכל בית ---
     (r"\b(peel|twist|wheel|spiral|zest)\b", "Citrus Peel", EXTRA, dict(staple=True)),
-    (r"^ice$|^ice cubes?$|caramel coloring|marshmallow", "Ice", EXTRA, dict(staple=True)),
+    (r"^ice$|^ice cubes?$|caramel coloring", "Ice", EXTRA, dict(staple=True)),
+    (r"marshmallow", "Marshmallow", EXTRA, dict(staple=True)),
     (r"soda water|club soda|carbonated water|sparkling water", "Soda Water", JUICE, {}),
     (r"orange flower water|rose water", "Orange Flower Water", EXTRA, {}),
     (r"tonic", "Tonic Water", JUICE, dict(sugar=.09, acid=.003, bitter=2.5)),
@@ -367,6 +368,8 @@ def everyday_version(items, preparation):
         new = [n for n in names if not re.search(rf"\b{re.escape(n)}\b", text, re.I)]
         text = re.sub(pattern, " and ".join(new or names[:1]), text, count=1, flags=re.I)
         text = re.sub(pattern, names[0], text, flags=re.I)
+    if len(result) > 2:
+        text = re.sub(r"\bboth (?:of the )?ingredients\b", "all the ingredients", text, flags=re.I)
     text = re.sub(r"Crush the bitters and add to ice", "Add the bitters to the ice", text)
     return result, _add_everyday_steps(_collapse_repeats(text), added, result)
 
@@ -388,7 +391,7 @@ def display_name(original, ingredient):
 
 
 _BRANDS = re.compile(
-    r"\b(cointreau|triple sec|grand marnier|(?:blue |orange )?cura[cç]ao|kahl[uú]a|tia maria|bailey'?s|chambord|galliano|"
+    r"\b(cointreau|triple sec|grand marnier|(?:blue |orange )?cura[cç]ao|kahl[uú]a|tia maria|bailey'?s|chambord|galliano|irish cream|raspberry liqueur|"
     r"sambuc+a|midori|firewater|goldschl[aä]e?ger|bombay sapphire|captain morgan'?s|disaronno|the irishman|advocaat|pisang ambon|finlandia|everclear|(?:peppermint|butterscotch|peach|strawberry|blueberry|apple) schnapps|(?:cherry|apricot|blackberry) brandy|kaluha|maker'?s mark|smirnoff|southern comfort|yukon jack|apfelkorn|passoa|peychaud(?:'|’)?s|mountain dew|sweet (?:and|&) sour|sour mix|malibu|frangelico|amaretto|(?:cherry )?heering|cr[eè]me de \w+|chartreuse|b[eé]n[eé]dictine|drambuie|"
     r"pernod|absinthe|ricard|ouzo|pastis|guinness|fresca|oreo|lillet|bacardi|coca-cola|coke|sprite|7-up|jack daniels|wild turkey|crown royal|jim beam|"
     r"scotch|bourbon|rye|cognac|cacha[cç]a|orgeat|absolut|dr\.? pepper|godiva|angostura|fernet|cynar|"
@@ -536,7 +539,23 @@ def _format_ml(ml):
     return f"{round(ml) if ml >= 10 else round(ml, 1):g} ml"
 
 
+def _tidy_amount(text):
+    """"1 twist of" -> "1 twist", "Garnish with" -> "for garnish": הכמות עומדת לבד, בלי המצרך אחריה"""
+    text = re.sub(r"\s+(?:of|with)$", "", text)
+    low = text.lower()
+    if low in ("coarse", "ground"):
+        return "to taste"
+    if low == "garnish":
+        return "for garnish"
+    return re.sub(r"^few\b", "a few", low) if text[:1].isalpha() else text
+
+
 def recipe_amount(measure, ingredient, name=""):
+    """הכמות כפי שמוצגת במתכון, אחרי ניקוי של שאריות משפט"""
+    return _tidy_amount(_recipe_amount(measure, ingredient, name))
+
+
+def _recipe_amount(measure, ingredient, name):
     """הכמות כפי שמוצגת במתכון: במ"ל לכל מה שמוזגים. '1 1/2 oz' -> '45 ml', '2 dashes' -> '2 ml (2 dashes)'"""
     text = _ascii_fractions(measure or "").strip(" ,")
     low = text.lower()
@@ -659,11 +678,33 @@ def flavor_profile(parts):
     return {axis: round(value, 1) for axis, value in profile.items()}, round(abv, 1)
 
 
+_COOLED = re.compile(r"\bice[ds]?\b|shak|stir|blend|frozen|on the rocks|chill", re.I)
+
+
+_NO_ICE = re.compile(r"\b(?:no|without)(?: any)? ice\b|do not stir", re.I)
+_HOT = re.compile(r"\b(?:hot|warm)\b(?: \w+)? (?:coffee|tea|chocolate)", re.I)  # במשקה חם "stir" ו-"chilled cream" הם לא קרח
+_ICED = re.compile(r"\bice[ds]?\b|shak|blend|frozen|on the rocks", re.I)
+_DISSOLVED = 0.6  # סוכר ואבקה מוסיפים לנוזל רק חלק מהנפח שלהם
+
+
+def served_abv(pours, preparation, batch):
+    """
+    אחוז האלכוהול בכוס. pours: [(Ingredient, מ"ל, האם אבקה)].
+    ב-flavor_profile יש תמיד מים מקרח שנמס, אבל שוט או ליקר ביתי נמזגים בלי קרח. הטעם נשאר לפי ההנחה ההיא, כי עליה כוונו הקבועים.
+    """
+    volume = sum(ml * _DISSOLVED if powder or ing.show == "Sugar" else ml for ing, ml, powder in pours)
+    text = _NO_ICE.sub("", preparation)
+    cooled = (_ICED if _HOT.search(text) else _COOLED).search(text)
+    if not batch and (any(ing.key == "Ice" for ing, _, _ in pours) or cooled):
+        volume = sum(ml for _, ml, _ in pours) * _DILUTION
+    return round(100 * sum(ing.abv * ml for ing, ml, _ in pours) / volume, 1) if volume else 0.0
+
+
 def flavor_tags(profile):
     """תוויות קצרות לכרטיס, מהטעם הדומיננטי ומטה"""
     limits = {"sweet": 4.5, "sour": 3.8, "bitter": 3.5, "strong": 6.5, "spicy": 3}
     tags = sorted((a for a in AXES if profile[a] >= limits[a]), key=lambda a: -profile[a])
-    return [AXIS_LABELS[a] for a in tags[:3]] or ["Light"]
+    return [AXIS_LABELS[a] for a in tags[:3]] or ["Mild"]
 
 
 def rating(value):

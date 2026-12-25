@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const Planner = require('./planner.js');
 
 const line = (name, kind, unit, amount, more = {}) =>
-    ({ name, kind, unit, amount, bar: [name], approx: false, text: '', piece_ml: 0, volume_ml: 0, ...more });
+    ({ name, kind, unit, amount, bar: [name], approx: false, text: '', piece_ml: 0, volume_ml: 0, whole: 0, hint: '', optional: false, ...more });
 const drink = (name, servings, items, more = {}) =>
     ({ name, version: 'original', servings, yield: 1, yield_unit: 'serving', items, ...more });
 const lemon = (unit, amount) => line('Lemon', 'citrus', unit, amount, { bar: ['Lemon Juice'], piece_ml: 45 });
@@ -127,7 +127,7 @@ test('in ratios, dashes, spoons and fruit keep their own units and are scaled', 
 
 test('a small share of a pitcher is readable', () => {
     const items = [line('Egg', 'egg', 'piece', 6), line('Salt', 'staple', 'tsp', 0.25), line('Cinnamon sticks', 'pack', 'stick', 1)];
-    assert.deepEqual(amounts(items, 1, 'ml', { yield: 8 }).lines, ['¾', 'a pinch', '¼ stick']);
+    assert.deepEqual(amounts(items, 1, 'ml', { yield: 8 }).lines, ['¾', 'a pinch', 'less than ¼ stick']);
     assert.deepEqual(amounts(items, 12, 'ml', { yield: 8 }).lines, ['9', '⅓ tsp', '1½ sticks']);
 });
 
@@ -216,4 +216,50 @@ test('a saved plan survives a reload, and damaged data does not break the page',
     const { plan, overrides } = Planner.parse(mixed);
     assert.deepEqual(plan.map(d => [d.name, d.servings]), [['Spritz', 1]]);
     assert.deepEqual(overrides, {});
+});
+
+test('yolks and whites come from the same eggs', () => {
+    const [egg] = Planner.aggregate([drink('Flip', 1, [line('Egg', 'egg', 'yolk', 6), line('Egg', 'egg', 'white', 6)])]);
+    assert.equal(Planner.formatRounded(egg), '6');
+    assert.equal(Planner.formatExact(egg), '6 yolks + 6 whites');
+});
+
+test('ice counts as something you have, like the note on the page says', () => {
+    const items = Planner.aggregate([drink('A', 1, [line('Ice', 'ice', 'as_needed', 0)])]);
+    assert.equal(Planner.split(items, new Set()).need.length, 0);
+});
+
+test('totals name batches, and one serving is singular', () => {
+    const one = drink('A', 1, [line('Gin', 'spirit', 'ml', 50)]);
+    const batch = { ...drink('B', 2, [line('Vodka', 'spirit', 'ml', 50)]), yield_unit: 'batch' };
+    assert.equal(Planner.totalLabel([one]), '1 serving');
+    assert.equal(Planner.totalLabel([one, batch]), '1 serving and 2 batches');
+    assert.equal(Planner.totalLabel([batch]), '2 batches');
+});
+
+test('optional and "or plain" reach the list, unless another drink needs the item', () => {
+    const vodka = line('Vanilla vodka', 'spirit', 'ml', 50, { hint: 'or plain', optional: true });
+    assert.match(Planner.buildText([drink('A', 1, [vodka])], new Set()), /Vanilla vodka \(optional, or plain\)/);
+    const both = Planner.aggregate([drink('A', 1, [vodka]), drink('B', 1, [{ ...vodka, optional: false }])]);
+    assert.equal(Planner.itemNote(both[0]), 'or plain');
+});
+
+test('exact amounts are never tiny decimals', () => {
+    const [salt] = Planner.aggregate([drink('A', 1, [line('Salt', 'staple', 'tsp', 0.03)])]);
+    assert.equal(Planner.formatExact(salt), 'a pinch');
+});
+
+test('a recipe that is already round keeps its original amounts', () => {
+    const bramble = [50, 25, 12.5, 15].map((ml, i) => line(`P${i}`, 'spirit', 'ml', ml));
+    const at = servings => Planner.recipeAmounts({ yield: 1, yield_unit: 'serving', items: bramble }, servings, 'ml').lines;
+    assert.deepEqual(at(1), ['50 ml', '25 ml', '15 ml', '15 ml']);
+    assert.deepEqual(at(2), ['100 ml', '50 ml', '25 ml', '30 ml']);
+});
+
+test('whole fruit, sugar cubes and ice are counted, and scale with the servings', () => {
+    const items = [line('Lime', 'citrus', 'ml', 28, { whole: 1, approx: true }), line('Sugar', 'pack', 'g', 4, { whole: 1 }),
+        line('Ice', 'ice', 'as_needed', 0, { text: '1 cup crushed' }), line('Ice', 'ice', 'as_needed', 0, { text: '4-5' })];
+    const at = (servings, unit) => Planner.recipeAmounts({ yield: 1, yield_unit: 'serving', items }, servings, unit).lines;
+    assert.deepEqual(at(1, 'oz'), ['1', '1 cube', '1 cup crushed', '4-5']);
+    assert.deepEqual(at(3, 'parts'), ['3', '3 cubes', '3 cups crushed', '12-15']);
 });

@@ -4,6 +4,7 @@
 
 לכל שורה: name (מה קונים), bar (אילו מצרכים בבר נחשבים כאילו כבר יש), kind (איך מעגלים, ראו planner.js),
 unit ו-amount, approx (הכמות היא הערכה), text (הכמות כפי שנכתבה במתכון) ו-piece_ml (כמה מ"ל יוצא מיחידה אחת).
+hint: תחליף שכתוב בשם ("or plain"), ו-optional: אפשר לוותר. whole: כמה יחידות שלמות לקחת, כשלא מודדים.
 נפחים תמיד במ"ל. מה שסופרים נשאר ביחידה שלו. שורה שלא הובנה מקבלת unit "unknown" ולא נעלמת.
 """
 import re
@@ -15,7 +16,7 @@ _WINES = {"Sparkling Wine", "Red Wine", "White Wine", "Dessert Wine", "Ginger Wi
 _KINDS = {
     "Beer": "beer", "Bitters": "bitters", "Egg": "egg", "Mint": "herb", "Fresh Herbs": "herb", "Wormwood": "herb",
     "Ice": "ice", "Water": "staple", "Salt": "staple", "Black Pepper": "staple", "Cream": "cream",
-    "Ice Cream": "tub", "Coffee": "pack", "Tea": "pack", "Jelly Powder": "pack", "Warm Spices": "pack", "Butter": "pack",
+    "Ice Cream": "tub", "Coffee": "pack", "Tea": "pack", "Jelly Powder": "pack", "Warm Spices": "spice", "Butter": "pack",
     "Fresh Fruit": "fruit", "Passion Fruit": "fruit", "Cucumber": "fruit", "Fresh Ginger": "root",
     "Olive": "jar", "Cherry": "jar", "Vanilla": "sauce", "Hot Sauce / Chili": "sauce",
     "Worcestershire or Soy Sauce": "sauce", "Orange Flower Water": "sauce",
@@ -33,7 +34,7 @@ _COUNT_UNITS = [
     (r"pods?\b", "pod"), (r"chunk", "chunk"), (r"packages?\b", "package"),
 ]
 _SOLID_UNITS = {"slice", "wedge", "peel", "stick", "pod", "chunk"}
-_SOLID_KINDS = {"citrus", "fruit", "berry", "root", "pack", "herb", "jar"}
+_SOLID_KINDS = {"citrus", "fruit", "berry", "root", "pack", "spice", "herb", "jar"}
 _AS_NEEDED = re.compile(r"garnish|\brim\b|to taste|if needed|\bover\b|\badd\b|a few|a little|coarse|crushed|ground|cubes|optional", re.I)
 _DESCRIBES = re.compile(r"^(?:fresh|strong|cold|black|chilled|hot|boiling|float|turkish|fill|top|up|it|with|to|of|a|"
                         r"splash|bacardi|apple|mikey|large|bottle|glass|full|\s)+$", re.I)
@@ -142,7 +143,7 @@ def _amount(name, measure, ingredient, kind):
         if ingredient.key == "Pineapple Juice" and kind == "fruit" and has_number:
             return "chunk", _quantity(low), True
         if "juice of" not in low and has_number and (
-                kind in ("egg", "fruit", "berry", "root", "jar", "pack", "staple")
+                kind in ("egg", "fruit", "berry", "root", "jar", "pack", "spice", "staple")
                 and ingredient.show != "Sugar" and ingredient.key not in ("Coffee", "Tea", "Water")
                 or "garnish" in low and kind == "citrus"):
             return "piece", _quantity(low), False
@@ -181,6 +182,17 @@ def line_text(measure):
     return (measure or "").lower()
 
 
+def _whole(name, measure, kind, unit):
+    """כמה פירות שלמים (או קוביות סוכר) לקחת, כשהמתכון סופר ולא מודד. 0 = מודדים. הקנייה עדיין לפי unit ו-amount."""
+    low = fe._ascii_fractions(measure or "").strip(" ,").lower()
+    counted = re.fullmatch(rf"({fe._NUM})(?:,? in wedges)?", low)
+    if not counted:
+        return 0
+    if re.search(r"sugar cube", name, re.I) or kind == "citrus" and unit == "ml" and "juice" not in name.lower():
+        return round(fe._number(counted[1]), 2)
+    return 0
+
+
 def shop_line(name, measure):
     """שורה אחת במתכון, מוכנה לחיבור"""
     ingredient = fe.identify(name)
@@ -194,6 +206,12 @@ def shop_line(name, measure):
             unit = "stick"
         elif name_to_buy == "Cardamom" and unit == "piece":
             unit = "pod"
+    if kind == "egg" and unit == "piece":
+        # חלמון וחלבון נספרים בנפרד, כי שניהם באים מאותה ביצה
+        part = re.search(r"yolk|white", name, re.I)
+        if part:
+            unit = part[0].lower()
+    hint = re.search(r"\((or .*?)\)", fe.display_name(name, ingredient)) if ingredient else None
     bar, piece_ml = [], 0
     if ingredient:
         key = _fruit_of(name, ingredient) or ingredient.key
@@ -206,7 +224,8 @@ def shop_line(name, measure):
         volume_ml = round(amount / ingredient.sugar, 2)
     return {"name": name_to_buy, "bar": bar, "kind": kind, "unit": unit,
             "amount": round(amount, 2), "approx": approx, "text": (measure or "").strip(), "piece_ml": piece_ml,
-            "volume_ml": volume_ml}
+            "volume_ml": volume_ml, "whole": _whole(name, measure, kind, unit), "hint": hint[1] if hint else "",
+            "optional": "optional" in f"{name} {measure or ''}".lower()}
 
 
 _MAKES = re.compile(r"\b(?:makes|serves)\s+(?:about\s+)?(\d+)\s*(?:small\s+)?(?:servings?|shots?|people|drinks?|\b(?=[.,]|$))", re.I)

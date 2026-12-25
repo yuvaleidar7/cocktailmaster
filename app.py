@@ -2,6 +2,7 @@
 import logging
 import mimetypes
 import os
+import re
 from itertools import chain
 from pathlib import Path
 from typing import Annotated, Literal
@@ -13,7 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from posthog import Posthog
-from pydantic import BaseModel, Field
+from pydantic import AfterValidator, BaseModel, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 current_dir = Path(__file__).parent
@@ -22,6 +23,7 @@ load_dotenv(dotenv_path=current_dir / ".env")
 import catalog  # noqa: E402
 import logic  # noqa: E402
 import security  # noqa: E402
+import substitutions  # noqa: E402
 
 log = logging.getLogger("cocktailmaster")
 SITE_URL = "https://cocktailmaster.onrender.com"
@@ -57,6 +59,7 @@ app.add_middleware(CORSMiddleware, allow_origins=[SITE_URL], allow_methods=["GET
 LIMITS = {
     "/api/search": [security.Limit(90, 60)],
     "/chat": [security.Limit(6, 60), security.Limit(40, 86_400)],
+    "/api/substitution-check": [security.Limit(8, 60), security.Limit(60, 86_400)],
 }
 # תקרה יומית לכל האתר יחד, כדי שגם הרבה כתובות שונות לא ירוקנו את המכסה
 AI_BUDGET = security.Limit(int(os.getenv("AI_DAILY_LIMIT", "500")), 86_400)
@@ -140,6 +143,11 @@ async def serve_planner():
     return FileResponse(current_dir / "planner.js")
 
 
+@app.get("/swaps.js")
+async def serve_swaps():
+    return FileResponse(current_dir / "swaps.js")
+
+
 @app.get("/style.css")
 async def serve_style():
     return FileResponse(current_dir / "style.css")
@@ -196,7 +204,7 @@ def track_search(data: SearchRequest, total: int, ready: int):
 
 @app.get("/api/ingredients")
 def ingredients_endpoint():
-    return {"categories": catalog.ingredient_menu(), "cocktail_count": len(catalog.COCKTAILS)}
+    return {"categories": catalog.ingredient_menu(), "rare": catalog.rare_ingredients(), "cocktail_count": len(catalog.COCKTAILS)}
 
 
 @app.post("/api/search")
@@ -222,6 +230,13 @@ class NoteResponse(StreamingResponse):
             self.note.close()
 
 
+def spend_ai_budget():
+    """רושם פנייה אחת ל-AI, או מחזיר 503 כשהמכסה היומית של האתר נגמרה"""
+    if wait := AI_BUDGET.retry_after():
+        log.warning("Daily AI budget reached")
+        raise HTTPException(503, "The bartender is not available right now.", {"Retry-After": str(wait)})
+
+
 @app.post("/chat")
 def chat_endpoint(data: SearchRequest):
     """הערת ברמן קצרה מה-AI על ארבע ההמלצות המובילות"""
@@ -229,9 +244,7 @@ def chat_endpoint(data: SearchRequest):
                            mode=data.mode, familiarity=data.familiarity)
     if not found["results"]:
         raise HTTPException(status_code=404, detail="No matching recipes found.")
-    if wait := AI_BUDGET.retry_after():
-        log.warning("Daily AI budget reached")
-        raise HTTPException(503, "The bartender is not available right now.", {"Retry-After": str(wait)})
+    spend_ai_budget()
     note = logic.stream_bartender_note(found["results"], data.flavors, data.focus)
     try:
         first = next(note)  # מחכים למילה הראשונה, כדי שכשל יחזור כשגיאה ולא כטקסט של הברמן
@@ -239,6 +252,43 @@ def chat_endpoint(data: SearchRequest):
         AI_BUDGET.refund()  # לא התקבלה תשובה, אז תקלה זמנית אצל הספק לא מרוקנת את המכסה היומית
         raise HTTPException(503, "The bartender is not available right now.") from None
     return NoteResponse(first, note)
+
+
+@app.get("/api/substitutions")
+def substitutions_endpoint():
+    """התחליפים הקבועים. נטענים פעם אחת, ולכן החלונית נפתחת מיד ובלי עלות"""
+    return {"swaps": substitutions.SWAPS, "tips": substitutions.TIPS}
+
+
+def ingredient_text(text):
+    """שורה אחת של טקסט רגיל, עם שתי אותיות לפחות"""
+    text = " ".join("".join(c if c.isprintable() else " " for c in text).split())
+    if len(re.findall(r"[^\W\d_]", text)) < 2:
+        raise ValueError("Not an ingredient")
+    return text
+
+
+class SubstitutionRequest(BaseModel):
+    cocktail: str = Field(max_length=120)
+    version: Literal["original", "everyday"] = "original"
+    ingredient: int = Field(ge=0, le=100)  # המקום ברשימת המצרכים של המתכון
+    have: Annotated[str, Field(max_length=60), AfterValidator(ingredient_text)]
+
+
+@app.post("/api/substitution-check")
+def substitution_check_endpoint(data: SubstitutionRequest):
+    """"יש לי X": ה-AI עונה אם זה מתאים, למה, ואיך לאזן. מהגולש מגיע רק שם המצרך, והמתכון מהקטלוג"""
+    drink = catalog.recipe(data.cocktail, data.version)
+    if drink is None or data.ingredient >= len(drink["ingredients"]):
+        raise HTTPException(404, "No such ingredient.")
+    item = drink["ingredients"][data.ingredient]
+    known = [f"{name} ({how})" for name, how in substitutions.swaps_for(item, drink["alcohol_free"])]
+    spend_ai_budget()
+    try:
+        return logic.check_substitution(drink, item, data.have, known)
+    except logic.BartenderUnavailable:
+        AI_BUDGET.refund()
+        raise HTTPException(503, "The bartender is not available right now.") from None
 
 
 if __name__ == "__main__":

@@ -215,7 +215,7 @@ def test_ai_gets_the_same_ranking_and_settings(focus):
 
 
 def test_ai_is_never_told_to_add_alcohol():
-    weak = {"name": "X", "tags": ["Light"], "match": None, "abv": 5, "version": "original", "versions": {}, "ingredients": [], "missing": [],
+    weak = {"name": "X", "tags": ["Mild"], "match": None, "abv": 5, "version": "original", "versions": {}, "ingredients": [], "missing": [],
             "flavor": {a: 1 for a in fe.AXES}}
     assert "fix" not in app_module.logic._drink_facts(weak, {"strong": 9})
 
