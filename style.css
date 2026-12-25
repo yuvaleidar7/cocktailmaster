@@ -142,11 +142,14 @@ details[open] summary::after { transform: translateY(5px) rotate(225deg); }
 .run legend { float: left; width: 100%; padding: 0; font: 400 22px/1.1 var(--display); margin-bottom: 14px; }
 .focus { border: 0; padding: 0; margin: 0 0 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .focus legend { grid-column: 1 / -1; }
-.focus.two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 0; }
-#modeHint { margin: 8px 0 18px; }
+.focus.two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 20px; }
+.focus small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); }
+.focus input:checked + span small { color: var(--ink); }
+.empty-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.empty-actions:empty { display: none; }
 .focus label { position: relative; }
 .focus input { position: absolute; opacity: 0; }
-.focus span { display: grid; place-items: center; height: 100%; min-height: 48px; padding: 8px; text-align: center; font-weight: 600; font-size: 15px; line-height: 1.25; background: var(--paper); border: 1.5px solid var(--edge); border-radius: var(--r-control); cursor: pointer; transition: background-color var(--fast), border-color var(--fast); }
+.focus span { display: grid; place-content: center; height: 100%; min-height: 48px; padding: 8px; text-align: center; font-weight: 600; font-size: 15px; line-height: 1.25; background: var(--paper); border: 1.5px solid var(--edge); border-radius: var(--r-control); cursor: pointer; transition: background-color var(--fast), border-color var(--fast); }
 .focus input:checked + span { background: var(--lemon); border-color: var(--ink); }
 .focus input:focus-visible + span { outline: 3px solid var(--strong); outline-offset: 2px; }
 #find, #findTop { width: 100%; font-size: 17px; min-height: 52px; }

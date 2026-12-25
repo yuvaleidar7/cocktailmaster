@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=7">
+    <link rel="stylesheet" href="/style.css?v=8">
     <link rel="manifest" href="/manifest.json">
     <link rel="icon" href="/images/icon.png">
     <link rel="apple-touch-icon" href="/images/icon.png">
@@ -108,16 +108,15 @@
     <section class="results" id="results" aria-labelledby="resultsTitle">
         <div class="run">
             <fieldset class="focus two" id="modeBox">
-                <legend>What are you planning?</legend>
-                <label><input type="radio" name="mode" value="plan" checked><span>Plan &amp; shop</span></label>
-                <label><input type="radio" name="mode" value="own"><span>Use what I have</span></label>
+                <legend>Which drinks should we show?</legend>
+                <label><input type="radio" name="mode" value="plan" checked><span>All that fit <small>Even if you need to buy something</small></span></label>
+                <label><input type="radio" name="mode" value="own"><span>Only what I can make now <small>Nothing to buy</small></span></label>
             </fieldset>
-            <p class="hint" id="modeHint"></p>
             <fieldset class="focus">
-                <legend>How well known?</legend>
-                <label><input type="radio" name="familiarity" value="any" checked><span>Any</span></label>
-                <label><input type="radio" name="familiarity" value="known"><span>Well known</span></label>
-                <label><input type="radio" name="familiarity" value="rare"><span>Off the beaten path</span></label>
+                <legend>Famous or unusual?</legend>
+                <label><input type="radio" name="familiarity" value="any" checked><span>Both <small>No filter</small></span></label>
+                <label><input type="radio" name="familiarity" value="known"><span>Famous <small>Like a Mojito or a Negroni</small></span></label>
+                <label><input type="radio" name="familiarity" value="rare"><span>Unusual <small>Drinks few people know</small></span></label>
             </fieldset>
             <fieldset class="focus" id="focusBox" hidden>
                 <legend>What matters more?</legend>
@@ -177,7 +176,7 @@
             <li><strong>Kind of alcohol:</strong> pick gin, vodka and so on to see only cocktails made with it. You can use it alone or together with flavors.</li>
             <li><strong>What else do you have?</strong> Tick more ingredients to get drinks that need less shopping. Any brand works: triple sec, for example, is simply “Orange Liqueur”.</li>
             <li><strong>Servings and units:</strong> choose how many servings you are making, up to 99, and every recipe is adjusted. Show amounts in ml, ounces or as a ratio.</li>
-            <li><strong>Plan &amp; shop or Use what I have:</strong> see everything that fits, or only drinks you can make right now.</li>
+            <li><strong>Which drinks should we show:</strong> everything that fits, or only what you can make right now with what you ticked.</li>
             <li><strong>Badges:</strong> Classic and Popular drinks come from our own list of famous cocktails. The rest are Uncommon, or Rare Gem when they need an ingredient few recipes use.</li>
             <li><strong>My plan:</strong> add drinks to get one shopping list for all of them.</li>
             <li><strong>Find my cocktails:</strong> five drinks, best first. Fewer things to add and a closer taste rank higher.</li>
@@ -208,7 +207,7 @@
     </div>
 </dialog>
 
-<script src="/planner.js?v=7"></script>
-<script src="/script.js?v=7"></script>
+<script src="/planner.js?v=8"></script>
+<script src="/script.js?v=8"></script>
 </body>
 </html>

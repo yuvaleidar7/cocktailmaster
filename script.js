@@ -541,12 +541,15 @@ const selectionKey = () => JSON.stringify([[...state.bar].sort(), AXES.map(({ id
 
 // כשאין תוצאות: במצב "מה שיש לי" הצעד הבא הוא לראות גם מה שדורש קנייה
 function noResults() {
+    let bothButton = '';
+    if (ranPicks?.familiarity === 'known') bothButton = '<button type="button" class="button light" data-both>Include unusual drinks</button>';
+    if (ranPicks?.familiarity === 'rare') bothButton = '<button type="button" class="button light" data-both>Include famous drinks</button>';
     if (ranPicks?.mode === 'own') {
         return `<div class="empty"><h3>Nothing you can make yet</h3><p>${esc(state.notice)}</p>
-            <button type="button" class="button" data-switch-mode>Show drinks to shop for</button></div>`;
+            <div class="empty-actions"><button type="button" class="button" data-switch-mode>Show drinks I need to shop for</button>${bothButton}</div></div>`;
     }
     return `<div class="empty"><h3>Nothing fits that combination</h3>
-        <p>Remove an ingredient, set a flavor back to “Any”, or choose “Any” under “How well known?”.</p></div>`;
+        <p>Remove an ingredient or set a flavor back to “Any”.</p><div class="empty-actions">${bothButton}</div></div>`;
 }
 
 // from: כשמוסיפים "5 הבאים" מציירים רק את החדשים, כדי שהתמונות הקיימות לא יהבהבו
@@ -583,8 +586,6 @@ function renderStatus() {
     for (const radio of document.querySelectorAll('[name=focus]')) radio.checked = radio.value === state.focus;
     for (const radio of document.querySelectorAll('[name=mode]')) radio.checked = radio.value === state.mode;
     for (const radio of document.querySelectorAll('[name=familiarity]')) radio.checked = radio.value === state.familiarity;
-    if (state.mode === 'own') $('modeHint').textContent = 'Only drinks you can make now with what you ticked.';
-    else $('modeHint').textContent = 'Every drink that fits. What you need to buy is marked “add”.';
 }
 
 const picksNow = () => ({ ingredients: [...state.bar], flavors: { ...state.flavors }, focus: state.focus,
@@ -955,6 +956,11 @@ function start() {
     $('grid').addEventListener('click', event => {
         const add = event.target.closest('[data-add]');
         if (add) addToPlan(add.closest('.card').dataset.index);
+        if (event.target.closest('[data-both]')) {
+            state.familiarity = 'any';
+            changed();
+            run();
+        }
         if (event.target.closest('[data-switch-mode]')) {
             state.mode = 'plan';
             changed();
