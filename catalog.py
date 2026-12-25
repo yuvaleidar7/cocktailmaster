@@ -5,6 +5,8 @@ from collections import Counter
 from pathlib import Path
 
 import flavor_engine as fe
+import popularity
+import shopping
 
 ROOT = Path(__file__).parent
 
@@ -36,11 +38,15 @@ def _prepare(drink):
         if optional and "optional" not in name.lower():
             name += " (optional)"
         items.append({"measure": fe.recipe_amount(item["measure"], ingredient, item["name"]), "name": name, "key": key})
+    plan = shopping.plan_data(drink)
+    for item, line in zip(items, plan["items"], strict=True):
+        item["shop"] = line  # הכמות לרשימת הקניות ולחישוב לפי מספר מנות
     profile, abv = fe.flavor_profile(parts)
     steps, notes = fe.split_notes(fe.preparation_steps(fe.text_to_ml(fe.plain_text(drink["preparation"]))))
     return {
         **drink, "ingredients": items, "preparation": steps, "notes": notes,
         "rare": sorted(needed.keys() & fe.SPECIAL),
+        "yield": plan["yield"], "yield_unit": plan["yield_unit"],
         "flavor": {axis: fe.rating(value) for axis, value in profile.items()}, "_taste": profile,
         # לפי המצרכים ולא לפי האחוז: גם כפית רום במשקה גדול היא אלכוהול
         "abv": abv, "alcohol_free": not any(ingredient.abv for ingredient, _ in parts),
@@ -59,6 +65,18 @@ def _with_versions(drink):
 
 
 COCKTAILS = [_with_versions(d) for d in json.loads((ROOT / "cocktails.json").read_text(encoding="utf-8"))]
+
+
+def _add_popularity(drinks):
+    """הדירוג תלוי בשכיחות המצרכים בכל הקטלוג, ולכן הוא מחושב אחרי שכל המשקאות נטענו"""
+    counts = Counter(key for drink in drinks for key in drink["_needed"])
+    for drink in drinks:
+        drink["popularity"] = popularity.tier(drink["name"], drink["_needed"], counts, len(drinks), fe.SPECIAL)
+        if "_everyday" in drink:
+            drink["_everyday"]["popularity"] = drink["popularity"]
+
+
+_add_popularity(COCKTAILS)
 
 # הערך הגבוה ביותר שקיים בכל ציר: אין טעם "להעניש" על משקה חמוץ ממה שיש בקטלוג
 _MAX = {axis: max(d["_taste"][axis] for d in COCKTAILS) for axis in fe.AXES}
@@ -149,10 +167,28 @@ def _notice(ignored, owned, using, filled):
     return " ".join(parts)
 
 
-def search(ingredients=(), flavors=None, offset=0, limit=PAGE, focus="balanced"):
+FAMILIARITY = {
+    "any": {popularity.CLASSIC, popularity.POPULAR, popularity.UNCOMMON, popularity.RARE_GEM},
+    "known": {popularity.CLASSIC, popularity.POPULAR},
+    "rare": {popularity.UNCOMMON, popularity.RARE_GEM},
+}
+
+
+def _own_notice(owned, total):
+    """במצב "מה שיש לי" לא משלימים לחמישה, אז מסבירים למה יש מעט"""
+    if not owned:
+        return "Tick what you have at home to see what you can make."
+    if not total:
+        return "Nothing here can be made with only what you ticked. Tick more, or switch to “Plan & shop”."
+    return ""
+
+
+def search(ingredients=(), flavors=None, offset=0, limit=PAGE, focus="balanced", mode="plan", familiarity="any"):
     """
     ingredients: שמות מרכיבים מהתפריט. flavors: {ציר: 1-10}, רק הטעמים שהמשתמש קבע (strong: 0 = בלי אלכוהול).
     focus: "balanced" (חצי-חצי), "ingredients" או "taste". משפיע רק כשנבחרו גם מצרכים וגם טעמים.
+    mode: "plan" מציע גם משקאות שחסר להם משהו. "own" מחזיר רק מה שאפשר להכין עכשיו, גם אם זה פחות מחמישה.
+    familiarity: "any", "known" (מוכרים) או "rare" (פחות מוכרים), לפי popularity.py.
     מצרך נדיר לא פוסל משקה אלא מוריד לו ציון, ולמשקה כזה יש גם גרסה יומיומית ב-"versions".
     מחזיר {"total", "ready", "notice", "spirits", "results"}, מהמתאים ביותר ומטה.
     כל בחירה מחזירה לפחות חמישה משקאות: כשאין מספיק, מוסיפים בסוף את הקרובים ביותר ("extra").
@@ -192,10 +228,14 @@ def search(ingredients=(), flavors=None, offset=0, limit=PAGE, focus="balanced")
 
     found = []
     for drink in COCKTAILS:
+        if drink["popularity"] not in FAMILIARITY[familiarity]:
+            continue
         recipes = {"original": drink}
         if "_everyday" in drink:
             recipes["everyday"] = drink["_everyday"]
         versions = {name: rate(recipe) for name, recipe in recipes.items() if fits(recipe)}
+        if mode == "own":
+            versions = {name: version for name, version in versions.items() if version["ready"]}
         if not versions:
             continue
         # הגרסה שמתאימה יותר קובעת את הדירוג ומוצגת ראשונה, והשנייה זמינה בלחיצה
@@ -214,7 +254,10 @@ def search(ingredients=(), flavors=None, offset=0, limit=PAGE, focus="balanced")
     for drink in found:
         for version in (drink, *drink["versions"].values()):
             version.pop("_exact", None)
+    notice = _notice(ignored, owned, len(using), bool(extra))
+    if mode == "own":
+        notice = " ".join(filter(None, [notice, _own_notice(owned, len(found))]))
     return {
         "total": len(found), "ready": sum(d["ready"] for d in found), "spirits": sorted(spirits),
-        "notice": _notice(ignored, owned, len(using), bool(extra)), "results": found[offset:offset + limit],
+        "notice": notice, "results": found[offset:offset + limit],
     }
