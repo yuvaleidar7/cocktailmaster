@@ -1,6 +1,8 @@
 """טסטים למנוע הטעמים, לקטלוג הממוזג ול-API."""
+import csv
 import json
 import re
+from difflib import SequenceMatcher
 
 import pytest
 from fastapi.testclient import TestClient
@@ -300,6 +302,20 @@ def test_iba_recipes_use_only_photos_with_a_known_source():
             assert credit["license"].startswith("CC") and "NC" not in credit["license"] and "ND" not in credit["license"]
             assert credit["license_url"].startswith("https://") and credit["changes"], drink["name"]
     assert not list((catalog.ROOT / "cocktail_images").glob("sq_*"))
+
+
+def test_iba_steps_are_in_our_own_words():
+    """המצרכים והכמויות הם של IBA, אבל הוראות ההכנה לא מועתקות מהאתר שלהם"""
+    def words(text):
+        return re.findall(r"[^\W_]+", text.lower())
+
+    with open(catalog.ROOT / "iba_cocktails_flavors_en.csv", encoding="utf-8-sig") as f:
+        original = {row["Cocktail Name"]: words(row["Preparation"]) for row in csv.DictReader(f)}
+    for drink in json.loads((catalog.ROOT / "cocktails.json").read_text(encoding="utf-8")):
+        if drink["source"] == "IBA":
+            ours, theirs = words(drink["preparation"]), original[drink["name"]]
+            same = SequenceMatcher(None, theirs, ours, autojunk=False).find_longest_match().size
+            assert ours != theirs and same < 10, drink["name"]
 
 
 @pytest.mark.parametrize("wanted, least", [
