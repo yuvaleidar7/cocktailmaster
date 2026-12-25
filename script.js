@@ -17,7 +17,6 @@ const PRESETS = [
     { label: 'Alcohol-free', flavors: { strong: 0 } },
 ];
 const DRY_PRESET = PRESETS.at(-1);
-const MIDDLE = 5;  // כל המחוונים נעים בין 0 ל-10, ולכן כולם מתחילים בדיוק באמצע
 const PAGE_SIZE = 5;
 const CHIPS_SHOWN = 10;
 const UNDO_STEPS = 50;
@@ -93,7 +92,8 @@ function loadSelection() {
         const saved = JSON.parse(localStorage.getItem(STORE_KEY)) || {};
         for (const { id } of AXES) {
             const value = saved.flavors?.[id];
-            if (Number.isFinite(value) && value >= 0 && value <= 10) state.flavors[id] = value;
+            // 0 נשמר רק ב-Strong (בלי אלכוהול). בשאר הטעמים 0 הוא "לא נבחר"
+            if (Number.isFinite(value) && value >= (id === 'strong' ? 0 : 1) && value <= 10) state.flavors[id] = value;
         }
         state.bar = new Set(Array.isArray(saved.bar) ? saved.bar : []);
         if (FOCUS.includes(saved.focus)) state.focus = saved.focus;
@@ -227,7 +227,7 @@ function buildMixer() {
     $('sliders').innerHTML = AXES.map(({ id, label }) => `
         <div class="slider off" id="row-${id}" style="--c:var(--${id})">
             <label for="flavor-${id}">${label}</label>
-            <span class="rail"><input type="range" id="flavor-${id}" min="0" max="10" step="1" value="${MIDDLE}"></span>
+            <span class="rail"><input type="range" id="flavor-${id}" min="0" max="10" step="1" value="0"></span>
             <span class="value"></span>
             <button type="button" class="reset" aria-label="Reset ${label} to any" title="Reset ${label}">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4.6 10a8 8 0 1 1-.4 4.5"/></svg></button>
@@ -239,10 +239,13 @@ function buildMixer() {
 
     for (const { id } of AXES) {
         const input = $(`flavor-${id}`);
-        const set = () => { state.flavors[id] = Number(input.value); changed(id); };
-        input.addEventListener('input', set);
-        // לחיצה על הידית בלי להזיז אותה גם מפעילה את הטעם
-        input.addEventListener('click', () => { if (state.flavors[id] !== Number(input.value)) set(); });
+        // גרירה חזרה ל-0 מבטלת את הבחירה. "בלי אלכוהול" נבחר רק בכפתור Alcohol-free
+        input.addEventListener('input', () => {
+            const value = Number(input.value);
+            if (value) state.flavors[id] = value;
+            else delete state.flavors[id];
+            changed(id);
+        });
         // בטלפון: אצבע שהתחילה על מחוון וגללה את הדף לא אמורה לשנות את הטעם
         let before;
         input.addEventListener('pointerdown', () => { before = { flavors: { ...state.flavors }, steps: history.length }; });
@@ -286,8 +289,8 @@ function renderMixer() {
         const on = value !== undefined;
         const row = $(`row-${id}`), input = $(`flavor-${id}`);
         row.classList.toggle('off', !on);
-        input.value = on ? value : MIDDLE;
-        input.style.setProperty('--fill', `${input.value * 10}%`);
+        input.value = value ?? 0;
+        input.style.setProperty('--fill', input.value / 10);
         input.setAttribute('aria-valuetext', on ? (value ? `${value} of 10, ${flavorWord(value)}` : 'None') : 'Any');
         row.querySelector('.value').textContent = on ? value || 'None' : 'Any';
         row.querySelector('.reset').setAttribute('aria-disabled', !on);

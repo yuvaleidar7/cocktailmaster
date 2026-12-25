@@ -143,12 +143,13 @@ button, summary, label, input { touch-action: manipulation; }
 #resetFlavors { margin-top: 10px; }
 /* הקו הקטן מסמן את האמצע, שממנו כל המחוונים מתחילים. הוא מאחורי המחוון ובולט מעליו ומתחתיו */
 .slider .rail { position: relative; display: grid; }
-.slider .rail::before { content: ""; position: absolute; left: 50%; top: 50%; width: 2px; height: 36px; transform: translate(-50%, -50%); border-radius: 1px; background: var(--ink); }
+/* קו קטן לכל יחידה, 0 עד 10. מרכז הידית נע בין 14px מהקצוות, ולכן גם הקווים */
+.slider .rail::before { content: ""; position: absolute; inset: auto 13px 5px; height: 6px; background: repeating-linear-gradient(to right, var(--edge) 0 2px, transparent 2px calc((100% - 2px) / 10)); }
 .slider .rail input { position: relative; }
-.slider input { --fill: 50%; --rail: var(--ink); width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; -webkit-appearance: none; appearance: none; }
-.slider.off input { --rail: var(--edge); --fill: 0% !important; }
-.slider input::-webkit-slider-runnable-track { height: 16px; border: 1.5px solid var(--rail); border-radius: 8px; background: linear-gradient(to right, var(--c) var(--fill), var(--paper) var(--fill)); }
-.slider input::-moz-range-track { box-sizing: border-box; height: 16px; border: 1.5px solid var(--rail); border-radius: 8px; background: linear-gradient(to right, var(--c) var(--fill), var(--paper) var(--fill)); }
+.slider input { --fill: 0; --stop: calc(14px + (100% - 28px) * var(--fill)); --rail: var(--ink); width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.slider.off input { --rail: var(--edge); }
+.slider input::-webkit-slider-runnable-track { height: 16px; border: 1.5px solid var(--rail); border-radius: 8px; background: linear-gradient(to right, var(--c) var(--stop), var(--paper) var(--stop)); }
+.slider input::-moz-range-track { box-sizing: border-box; height: 16px; border: 1.5px solid var(--rail); border-radius: 8px; background: linear-gradient(to right, var(--c) var(--stop), var(--paper) var(--stop)); }
 .slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -7.5px; border: 2.5px solid var(--rail); border-radius: 50%; background: var(--c); transition: transform var(--fast); }
 .slider input::-moz-range-thumb { box-sizing: border-box; width: 28px; height: 28px; border: 2.5px solid var(--rail); border-radius: 50%; background: var(--c); }
 .slider.off input::-webkit-slider-runnable-track { background: var(--soft); }
