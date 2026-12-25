@@ -11,12 +11,11 @@ const PRESETS = [
     { label: 'Extra sour', flavors: { sweet: 3, sour: 9 } },
     { label: 'Bitter', flavors: { bitter: 8 } },
     { label: 'Strong', flavors: { strong: 9 } },
-    { label: 'Strong, not sweet', flavors: { sweet: 1, strong: 8 } },
+    { label: 'Dry', flavors: { sweet: 1, strong: 8 } },
     { label: 'Dessert', flavors: { sweet: 9, sour: 1, bitter: 1 } },
     { label: 'Spicy', flavors: { spicy: 7 } },
     { label: 'Alcohol-free', flavors: { strong: 0 } },
 ];
-const DRY_PRESET = PRESETS.at(-1);
 const PAGE_SIZE = 5;
 const CHIPS_SHOWN = 10;
 const UNDO_STEPS = 50;
@@ -231,7 +230,7 @@ function buildMixer() {
             <span class="value"></span>
             <button type="button" class="reset" aria-label="Reset ${label} to any" title="Reset ${label}">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4.6 10a8 8 0 1 1-.4 4.5"/></svg></button>
-        </div>`).join('');
+        </div>${id === 'strong' ? '<label class="dry"><input type="checkbox" id="alcoholFree">Alcohol-free</label>' : ''}`).join('');
     $('presets').innerHTML = PRESETS.map((p, i) =>
         `<button type="button" class="chip" data-preset="${i}">${esc(p.label)}</button>`).join('');
     $('layers').innerHTML = AXES.map(({ id }) =>
@@ -239,7 +238,7 @@ function buildMixer() {
 
     for (const { id } of AXES) {
         const input = $(`flavor-${id}`);
-        // גרירה חזרה ל-0 מבטלת את הבחירה. "בלי אלכוהול" נבחר רק בכפתור Alcohol-free
+        // גרירה חזרה ל-0 מבטלת את הבחירה. "בלי אלכוהול" נבחר רק בסימון שליד Strong או בכפתור המהיר
         input.addEventListener('input', () => {
             const value = Number(input.value);
             if (value) state.flavors[id] = value;
@@ -261,15 +260,15 @@ function buildMixer() {
     $('presets').addEventListener('click', event => {
         const button = event.target.closest('[data-preset]');
         if (!button) return;
-        const active = button.getAttribute('aria-pressed') === 'true', preset = PRESETS[button.dataset.preset];
-        // "Alcohol-free" הוא מתג נפרד: אפשר לשלב אותו עם טעם, והחלפת טעם לא מבטלת אותו
-        const dry = state.flavors.strong === 0;
-        if (preset === DRY_PRESET) {
-            if (active) delete state.flavors.strong;
-            else state.flavors.strong = 0;
-        } else {
-            state.flavors = { ...(dry && preset.flavors.strong === undefined && { strong: 0 }), ...(!active && preset.flavors) };
-        }
+        // כל בחירה מהירה מחליפה את כל מה שנבחר לפניה, כולל "Alcohol-free". לחיצה חוזרת מבטלת אותה
+        const active = button.getAttribute('aria-pressed') === 'true';
+        state.flavors = active ? {} : { ...PRESETS[button.dataset.preset].flavors };
+        changed();
+    });
+    // הסימון שליד Strong משנה רק את האלכוהול, וכך משלבים "בלי אלכוהול" עם כל טעם
+    $('alcoholFree').addEventListener('change', event => {
+        if (event.target.checked) state.flavors.strong = 0;
+        else delete state.flavors.strong;
         changed();
     });
     // רק הטעמים מתאפסים. המצרכים, הסינון והקוקטיילים שעל המסך נשארים
@@ -303,10 +302,9 @@ function renderMixer() {
     // משקה בלי אלכוהול ובלי טעם שנבחר: הכוס מתמלאת מים, כדי שיהיה ברור שהבחירה נקלטה
     $('waterLayer').style.transform = state.flavors.strong === 0 && !poured.length ? 'none' : 'translateY(200px)';
     for (const button of $('presets').children) {
-        const preset = PRESETS[button.dataset.preset], dry = state.flavors.strong === 0;
-        button.setAttribute('aria-pressed', preset === DRY_PRESET ? dry
-            : sameFlavors(dry ? { strong: 0, ...preset.flavors } : preset.flavors, state.flavors));
+        button.setAttribute('aria-pressed', sameFlavors(PRESETS[button.dataset.preset].flavors, state.flavors));
     }
+    $('alcoholFree').checked = state.flavors.strong === 0;
     $('resetFlavors').setAttribute('aria-disabled', !Object.keys(state.flavors).length);
 }
 
