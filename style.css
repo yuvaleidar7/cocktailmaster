@@ -141,6 +141,8 @@ button, summary, label, input { touch-action: manipulation; }
 .slider .reset svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .slider .reset[aria-disabled=true] { color: var(--edge); cursor: default; }
 #resetFlavors { margin-top: 10px; }
+/* הסימון יושב מתחת למחוון של Strong ומיושר להתחלה שלו, כדי שכל המחוונים יישארו באותו אורך */
+.dry { display: flex; align-items: center; gap: 10px; width: fit-content; min-height: 44px; margin-left: 72px; font-size: var(--small); font-weight: 600; cursor: pointer; }
 /* הקו הקטן מסמן את האמצע, שממנו כל המחוונים מתחילים. הוא מאחורי המחוון ובולט מעליו ומתחתיו */
 .slider .rail { position: relative; display: grid; }
 /* קו קטן לכל יחידה, 0 עד 10. מרכז הידית נע בין 14px מהקצוות, ולכן גם הקווים */
@@ -344,9 +346,9 @@ body:has(dialog[open]) { overflow: hidden; }
 .stepper.small input { width: 46px; }
 .shop label { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 54px; padding-block: 6px; border-bottom: 1px solid var(--line); cursor: pointer; }
 /* תיבת סימון באותה שפה: ריקה ולבנה, או מלאה בפסטל עם וי כהה */
-.shop input { display: grid; place-content: center; width: 26px; height: 26px; margin: 0; border: var(--border); border-radius: 7px; background: var(--paper); cursor: pointer; -webkit-appearance: none; appearance: none; }
-.shop input:checked { background: var(--mint); border-color: var(--ink); }
-.shop input:checked::before { content: ""; width: 7px; height: 13px; margin-top: -3px; border: solid var(--ink); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+:is(.shop, .dry) input { display: grid; place-content: center; width: 26px; height: 26px; margin: 0; border: var(--border); border-radius: 7px; background: var(--paper); cursor: pointer; -webkit-appearance: none; appearance: none; }
+:is(.shop, .dry) input:checked { background: var(--mint); border-color: var(--ink); }
+:is(.shop, .dry) input:checked::before { content: ""; width: 7px; height: 13px; margin-top: -3px; border: solid var(--ink); border-width: 0 3px 3px 0; transform: rotate(45deg); }
 .shop b, .shop small { display: block; }
 .shop b { font-weight: 600; }
 .shop small { color: var(--muted); font-size: 14px; line-height: 1.35; }
@@ -390,6 +392,7 @@ footer .link { display: inline-flex; align-items: center; color: inherit; }
 }
 @media (max-width: 600px) {
     .slider { grid-template-columns: 52px minmax(0, 1fr) 38px 44px; gap: 6px; }
+    .dry { margin-left: 58px; }
     .note { flex-direction: column; align-items: stretch; }
     /* התמונה ברוחב הכרטיס, כדי שהמשקה ייראה בבירור */
     .card { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 16px; }
@@ -433,7 +436,7 @@ footer .link { display: inline-flex; align-items: center; color: inherit; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 /* מצב ניגודיות גבוהה של Windows מוחק צבעי רקע, אז הבחירה מסומנת בקו עבה */
 @media (forced-colors: active) {
-    :is(.chip, .tile, .versions button)[aria-pressed=true], .choice input:checked + span, .shop input:checked { outline: 3px solid Highlight; outline-offset: -3px; }
+    :is(.chip, .tile, .versions button)[aria-pressed=true], .choice input:checked + span, :is(.shop, .dry) input:checked { outline: 3px solid Highlight; outline-offset: -3px; }
     .taste b, .slider input::-webkit-slider-runnable-track { forced-color-adjust: none; }
 }
 
