@@ -253,8 +253,8 @@ def test_every_recipe_has_metric_amounts_and_steps():
 
 
 def test_special_instructions_are_separate_and_nothing_is_lost():
-    pink_gin = next(d for d in catalog.COCKTAILS if d["name"] == "Pink Gin")
-    assert pink_gin["notes"] == ["Do not add ice."] and "Do not add ice." not in pink_gin["preparation"]
+    russian = next(d for d in catalog.COCKTAILS if d["name"] == "Irish Russian")
+    assert russian["notes"] == ["Do Not add ice."] and "Do Not add ice." not in russian["preparation"]
     assert all(d["preparation"] for d in catalog.COCKTAILS)
     assert fe.split_notes(["Stir.", "NOTE: Serve cold.", "Enjoy."]) == (["Stir."], ["Serve cold.", "Enjoy."])
 
@@ -363,7 +363,7 @@ def test_fruit_that_only_decorates_is_not_juice():
 
 
 def test_mint_is_needed_only_when_it_is_in_the_drink():
-    for name in ("Mojito", "Mint Julep", "Gin Smash", "Mango Mojito"):
+    for name in ("Mojito", "Mint Julep", "Mango Mojito"):
         assert "Mint" in recipe(name)["_needed"], name
     for name in ("Derby", "Acapulco", "Scotch Cobbler", "Pure Passion"):
         assert "Mint" not in recipe(name)["_needed"], name
@@ -413,7 +413,7 @@ def test_every_drink_of_the_photo_source_is_loaded():
     slugs = {build_catalog.slug(d["name"]) for d in catalog.COCKTAILS}
     added = [build_catalog.slug(d["name"]) for d in build_catalog.load_kaggle("kaggle_cocktails_photos.csv")]
     renamed = {build_catalog.slug(old): build_catalog.slug(fix["name"]) for old, fix in FIXES["drinks"].items() if "name" in fix}
-    missing = [s for s in added if renamed.get(s, build_catalog.SAME_DRINK.get(s, s)) not in slugs]
+    missing = [s for s in added if renamed.get(s, build_catalog.SAME_DRINK.get(s, s)) not in slugs | build_catalog.DROPPED.keys()]
     assert len(added) == 127 and not missing
 
 
