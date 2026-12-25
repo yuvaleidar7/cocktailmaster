@@ -11,7 +11,7 @@ const PRESETS = [
     { label: 'Extra sour', flavors: { sweet: 3, sour: 9 } },
     { label: 'Bitter', flavors: { bitter: 8 } },
     { label: 'Strong', flavors: { strong: 9 } },
-    { label: 'Strong, not sweet', flavors: { sweet: 1, strong: 8 } },
+    { label: 'Dry', flavors: { sweet: 1, strong: 8 } },
     { label: 'Dessert', flavors: { sweet: 9, sour: 1, bitter: 1 } },
     { label: 'Spicy', flavors: { spicy: 7 } },
     { label: 'Alcohol-free', flavors: { strong: 0 } },
