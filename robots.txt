@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /chat
+
+Sitemap: https://cocktailmaster.onrender.com/sitemap.xml

@@ -220,6 +220,14 @@ def test_ai_is_never_told_to_add_alcohol():
     assert "fix" not in app_module.logic._drink_facts(weak, {"strong": 9})
 
 
+def test_ai_tips_say_which_way_they_change_the_taste():
+    drink = catalog.search(["Gin", "Lemon Juice"], {"sour": 7, "sweet": 6})["results"][0]
+    drink = {**drink, "flavor": {**drink["flavor"], "sweet": 2, "sour": 10}}
+    facts = app_module.logic._drink_facts(drink, {"sour": 7, "sweet": 6})
+    assert "(fix: to make it more sweet, use a little more sugar syrup)" in facts
+    assert "(fix: to make it less sour, use a little less citrus)" in facts
+
+
 def test_ai_knows_when_ingredients_are_unknown_or_drink_is_alcohol_free():
     results = catalog.search(flavors={"strong": 0})["results"]
     user = app_module.logic.bartender_messages(results, {"strong": 0})[1]["content"]
@@ -276,6 +284,22 @@ def test_home_recipes_have_a_credited_photo_and_no_rare_ingredients():
         assert not drink["rare"], drink["name"]
         assert drink["credit"]["author"] and drink["credit"]["page"].startswith("https://")
         assert drink["credit"]["license"].split()[1] in ("BY", "BY-SA", "CC0")
+
+
+def test_iba_recipes_use_only_photos_with_a_known_source():
+    """לתמונות של אתר ה-IBA אין רישיון, אז לכל משקה שלו יש תמונה חופשית עם קרדיט מלא"""
+    iba = [d for d in catalog.COCKTAILS if d["source"] == "IBA"]
+    assert iba
+    for drink in iba:
+        credit = drink["credit"]
+        assert drink["image"].startswith("ph_") and credit["title"] and credit["author"], drink["name"]
+        if credit["author"] == "TheCocktailDB":
+            assert credit["page"] == "https://www.thecocktaildb.com/", drink["name"]
+        else:
+            assert credit["page"].startswith("https://commons.wikimedia.org/wiki/File:"), drink["name"]
+            assert credit["license"].startswith("CC") and "NC" not in credit["license"] and "ND" not in credit["license"]
+            assert credit["license_url"].startswith("https://") and credit["changes"], drink["name"]
+    assert not list((catalog.ROOT / "cocktail_images").glob("sq_*"))
 
 
 @pytest.mark.parametrize("wanted, least", [
@@ -339,7 +363,7 @@ def test_fruit_that_only_decorates_is_not_juice():
 
 
 def test_mint_is_needed_only_when_it_is_in_the_drink():
-    for name in ("Mojito", "Mint Julep", "South Side", "Gin Smash", "Mango Mojito"):
+    for name in ("Mojito", "Mint Julep", "Gin Smash", "Mango Mojito"):
         assert "Mint" in recipe(name)["_needed"], name
     for name in ("Derby", "Acapulco", "Scotch Cobbler", "Pure Passion"):
         assert "Mint" not in recipe(name)["_needed"], name

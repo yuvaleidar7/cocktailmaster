@@ -20,6 +20,7 @@ const PAGE_SIZE = 5;
 const CHIPS_SHOWN = 10;
 const UNDO_STEPS = 50;
 const STORE_KEY = 'cocktailmaster-selection';
+const AGE_KEY = 'cocktailmaster-legal-age';
 
 const $ = id => document.getElementById(id);
 const esc = text => String(text).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -329,8 +330,10 @@ function describe(drink) {
 // הקרדיט לצלם, כפי שרישיון Creative Commons דורש
 function photoCredit(drink) {
     const c = drink.credit;
-    return c ? `<p class="credit">Photo of a similar drink: <a href="${esc(c.page)}">${esc(c.title)}</a> by ${esc(c.author)},
-        <a href="${esc(c.license_url)}">${esc(c.license)}</a>, cropped</p>` : '';
+    if (!c) return '';
+    const label = drink.source === 'Home bar' ? 'Photo of a similar drink' : 'Photo';
+    const license = c.license ? `, <a href="${esc(c.license_url)}">${esc(c.license)}</a>, ${esc(c.changes || 'cropped')}` : '';
+    return `<p class="credit">${label}: <a href="${esc(c.page)}">${esc(c.title)}</a> by ${esc(c.author)}${license}</p>`;
 }
 
 // כרטיס מלא: טעמים, מרכיבים במ"ל והוראות הכנה
@@ -448,7 +451,7 @@ async function search({ append = false, onWait } = {}) {
     try {
         const offset = append ? state.results.length : 0;
         const response = await post('/api/search', requestBody(picks, { offset, limit: PAGE_SIZE }), request.signal);
-        if (!response.ok) throw new Error(`Server answered ${response.status}`);
+        if (!response.ok) throw Object.assign(new Error(`Server answered ${response.status}`), { status: response.status });
         const data = await response.json();
         state.results = append ? [...state.results, ...data.results] : data.results;
         Object.assign(state, { total: data.total, ready: data.ready, notice: data.notice, spirits: data.spirits, error: '' });
@@ -458,7 +461,8 @@ async function search({ append = false, onWait } = {}) {
         return true;
     } catch (error) {
         if (error.name === 'AbortError') return null;
-        state.error = append ? 'Could not load more cocktails. Press “Show the next 5” to try again.'
+        state.error = error.status === 429 ? 'That was a lot of searches. Wait a minute, then try again.'
+            : append ? 'Could not load more cocktails. Press “Show the next 5” to try again.'
             : 'Could not load cocktails. Check your connection and press “Find my cocktails” again.';
         renderResults(append ? state.results.length : 0);
         return false;
@@ -485,7 +489,7 @@ async function askBartender() {
     $('noteText').textContent = 'Thinking it over…';
     try {
         const response = await post('/chat', requestBody(ranPicks), request.signal);
-        if (!response.ok) throw new Error();
+        if (!response.ok) throw Object.assign(new Error(), { status: response.status });
         const reader = response.body.getReader(), decoder = new TextDecoder();
         let text = '';
         for (;;) {
@@ -497,7 +501,8 @@ async function askBartender() {
         if (!text.trim()) throw new Error('Empty answer');
     } catch (error) {
         if (error.name === 'AbortError') return;
-        $('noteText').textContent = 'The bartender is not available right now. The recipes above still work.';
+        $('noteText').textContent = error.status === 429 ? 'You have asked the bartender a lot. Try again later. The recipes above still work.'
+            : 'The bartender is not available right now. The recipes above still work.';
     }
     $('askBartender').disabled = false;
 }
@@ -532,16 +537,24 @@ function setupDialogs() {
             if (event.target === dialog) dialog.close();
         });
     }
+    // בכניסה הראשונה צריך לאשר גיל. אחרי האישור החלון הוא "About" רגיל שאפשר לסגור בכל דרך
     const welcome = $('welcome');
-    $('closeWelcome').addEventListener('click', () => welcome.close());
-    $('closeX').addEventListener('click', () => welcome.close());
-    $('openAbout').addEventListener('click', () => welcome.showModal());
-    welcome.addEventListener('close', () => {
-        try { localStorage.setItem('hasSeenWelcomeCM2', 'true'); } catch { /* לא קריטי */ }
+    let confirmed = false;
+    try { confirmed = localStorage.getItem(AGE_KEY) === 'true'; } catch { /* שואלים שוב */ }
+    const showWelcome = () => {
+        $('closeX').hidden = !confirmed;
+        $('closeWelcome').textContent = confirmed ? 'Back to the cocktails' : 'I am of legal drinking age';
+        welcome.showModal();
+    };
+    $('closeWelcome').addEventListener('click', () => {
+        confirmed = true;
+        try { localStorage.setItem(AGE_KEY, 'true'); } catch { /* לא קריטי */ }
+        welcome.close();
     });
-    let seen = null;
-    try { seen = localStorage.getItem('hasSeenWelcomeCM2'); } catch { /* מציגים שוב */ }
-    if (!seen) welcome.showModal();
+    $('closeX').addEventListener('click', () => welcome.close());
+    $('openAbout').addEventListener('click', showWelcome);
+    welcome.addEventListener('close', () => { if (!confirmed) showWelcome(); });
+    if (!confirmed) showWelcome();
 }
 
 function start() {

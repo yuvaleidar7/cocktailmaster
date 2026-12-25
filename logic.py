@@ -2,11 +2,16 @@ import pickle
 import numpy as np
 import re
 import difflib
+import logging
 import os
+import threading
+import time
 from thefuzz import fuzz, process
 import groq  
 from rank_bm25 import BM25Okapi 
 import ast
+
+log = logging.getLogger("cocktailmaster")
 
 # ====================================================================
 # API Key Rotation Configuration
@@ -636,7 +641,9 @@ def _drink_facts(drink, targets):
         tip = _ADJUST[axis][0 if gap < 0 else 1]
         if axis == "bitter" and gap < 0 and targets.get("strong") == 0:
             tip = "a splash of tonic water"  # ביטרס מכיל אלכוהול
-        tips.append(f"{'less' if gap < 0 else 'more'} {axis} than wanted" + (f" (fix: {tip})" if tip else ""))
+        # הכיוון כתוב במפורש, אחרת המודל מציע סוכר למי שרוצה פחות מתוק
+        want = "more" if gap < 0 else "less"
+        tips.append(f"the guest wanted it {want} {axis}" + (f" (fix: to make it {want} {axis}, use {tip})" if tip else ""))
     if close:
         facts.append(f"Matches the wanted: {', '.join(close)}")
     if tips:
@@ -691,53 +698,58 @@ def bartender_messages(recipes, targets, focus="balanced"):
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 
+class BartenderUnavailable(Exception):
+    """אין תשובה מה-AI. הפרטים נרשמים בלוג, והגולש מקבל הודעה כללית"""
+
+
+LLM_SECONDS = 20  # זמן מקסימלי לתשובה שלמה
+_LLM_SLOTS = threading.BoundedSemaphore(5)  # כמה תשובות נכתבות במקביל, כדי שה-AI לא יתפוס את כל השרת
+
+
 def stream_bartender_note(recipes, targets, focus="balanced"):
     """הערה קצרה של הברמן על ההמלצה הראשונה. המתכון עצמו מוצג מהנתונים ולא נכתב על ידי המודל."""
-    yield from _stream_completion(bartender_messages(recipes, targets, focus), temperature=0.3)
+    # התשובה היא 2-3 משפטים. התקרה כוללת גם את החשיבה הפנימית של המודל
+    yield from _stream_completion(bartender_messages(recipes, targets, focus), temperature=0.3,
+                                  reasoning_effort="low", max_completion_tokens=800)
 
 
 def _stream_completion(messages, **options):
-    """מזרים תשובה מ-Groq ועובר למפתח הבא כשאחד נחסם"""
+    """מזרים תשובה מ-Groq ועובר למפתח הבא כשאחד נחסם. בלי אף תשובה נזרקת BartenderUnavailable."""
     global _CURRENT_KEY_IDX
 
-    keys_pool = [os.getenv("GROQ_API_KEY_1"), os.getenv("GROQ_API_KEY")]
-    keys_pool = [k for k in keys_pool if k] 
-    
+    keys_pool = [k for k in (os.getenv("GROQ_API_KEY_1"), os.getenv("GROQ_API_KEY")) if k]
     if not keys_pool:
-        yield "\n\n⚠️ Configuration Error: No API keys were found in the environment."
-        return
-
-    if _CURRENT_KEY_IDX >= len(keys_pool):
-        _CURRENT_KEY_IDX = 0
+        log.error("No Groq API key is configured")
+        raise BartenderUnavailable
+    if not _LLM_SLOTS.acquire(blocking=False):
+        log.warning("Too many AI answers at once")
+        raise BartenderUnavailable
 
     started = False  # אחרי שהתחיל להגיע טקסט לא מנסים שוב, כדי שהתשובה לא תופיע פעמיים
-    for attempt in range(len(keys_pool)):
-        try:
-            active_key = keys_pool[_CURRENT_KEY_IDX]
-            local_client = groq.Groq(api_key=active_key)
-
-            completion = local_client.chat.completions.create(
-                model="openai/gpt-oss-20b",
-                messages=messages,
-                stream=True,
-                **options,
-            )
-
-            for chunk in completion:
-                if chunk.choices[0].delta.content:
-                    started = True
-                    yield chunk.choices[0].delta.content
-            return
-
-        except groq.RateLimitError:
-            print(f"⚠️ API Key number {_CURRENT_KEY_IDX + 1} rate limited (429). Switching to the next key...")
-            _CURRENT_KEY_IDX = (_CURRENT_KEY_IDX + 1) % len(keys_pool)
-            
-        except Exception as e:
-            print(f"⚠️ Unexpected error with API Key {_CURRENT_KEY_IDX + 1}: {e}")
-            _CURRENT_KEY_IDX = (_CURRENT_KEY_IDX + 1) % len(keys_pool)
-
-        if started:
-            return
-
-    yield "\n\n⚠️ Error: All available API keys have reached their limits or failed. Please try again later."
+    deadline = time.monotonic() + LLM_SECONDS
+    try:
+        for _ in keys_pool:
+            index = _CURRENT_KEY_IDX % len(keys_pool)
+            left = deadline - time.monotonic()
+            if left <= 1:
+                break
+            try:
+                with groq.Groq(api_key=keys_pool[index], timeout=min(left, 10), max_retries=0) as client:
+                    with client.chat.completions.create(
+                            model="openai/gpt-oss-20b", messages=messages, stream=True, **options) as completion:
+                        for chunk in completion:
+                            if time.monotonic() > deadline:
+                                log.warning("AI answer was cut after %s seconds", LLM_SECONDS)
+                                break
+                            if chunk.choices and chunk.choices[0].delta.content:
+                                started = True
+                                yield chunk.choices[0].delta.content
+            except Exception as error:
+                # רק סוג השגיאה: הטקסט המלא עלול לכלול את הבקשה עצמה
+                log.warning("Groq key %s failed: %s %s", index + 1, type(error).__name__, getattr(error, "status_code", ""))
+                _CURRENT_KEY_IDX = (index + 1) % len(keys_pool)
+            if started:
+                return
+        raise BartenderUnavailable
+    finally:
+        _LLM_SLOTS.release()

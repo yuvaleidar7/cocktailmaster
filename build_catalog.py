@@ -9,6 +9,7 @@
 
 קובצי המקור לא משתנים. תיקונים למתכון מסוים רשומים ב-catalog_fixes.json, וכללים שחלים על כולם
 (קישוט פרי, איחוד שורות כפולות, מספר מנות) נמצאים בפונקציה tidy.
+לתמונות של אתר ה-IBA אין רישיון שימוש, ולכן למשקאות שלו יש תמונות חופשיות עם קרדיט, לפי iba_photos.json.
 תמונות של מאגרי Kaggle נשמרות מקומית ב-cocktail_images, כדי שהאפליקציה לא תהיה תלויה באתר חיצוני.
 הרצה:  python build_catalog.py     (דורש pillow, רק לבנייה)
 """
@@ -85,7 +86,6 @@ def load_iba():
                 "name": row["Cocktail Name"], "source": "IBA", "glass": "",
                 "ingredients": parse_iba(row["Ingredients"]),
                 "preparation": row["Preparation"].strip(),
-                "image": re.split(r"[\\/]", row["Image_Path"])[-1],
             }
 
 
@@ -200,6 +200,13 @@ DROPPED = {
     "killthecoldsmoothie": "photo is unclear",
     "portandstarboard": "photo is unclear",
     "koolaidslammer": "photo is unclear",
+    "cardinale": "no free photo of this exact drink",
+    "donsspecialdaiquiri": "no free photo of this exact drink",
+    "grandmargarita": "no free photo of this exact drink",
+    "planterspunch": "no free photo of this exact drink",
+    "rabodegalo": "no free photo of this exact drink",
+    "southside": "no free photo of this exact drink",
+    "threedotsandadash": "no free photo of this exact drink",
     "flaminglamborghini": "drinking from a burning glass is unsafe, and the photo is poor",
 }
 
@@ -322,63 +329,11 @@ def tidy(drink):
         add_note(drink, f"Makes about {round(total / _SERVING_ML)} servings.")
 
 
-def find_glass(picture):
-    """
-    מאתר את הכוס בתמונת IBA (רקע כהה, אורות בר מטושטשים למעלה): האזורים המוארים
-    שמתחילים בחלק התחתון של התמונה. מחזיר (שמאל, מעלה, ימין, מטה) כשברים 0-1.
-    """
-    width, height = 180, 270
-    small = picture.convert("RGB").resize((width, height))
-    pixels = small.load()
-    lit = {(x, y) for x in range(width) for y in range(int(height * .12), int(height * .95)) if max(pixels[x, y]) > 52}
-    glass, seen = set(), set()
-    for start in [p for p in lit if .32 < p[1] / height < .93 and .2 < p[0] / width < .8]:
-        if start in seen:
-            continue
-        region, stack = set(), [start]
-        seen.add(start)
-        while stack:
-            x, y = stack.pop()
-            region.add((x, y))
-            for dx in range(-3, 4):  # מגשר על פערים כהים בתוך זכוכית שקופה
-                for dy in range(-3, 4):
-                    near = (x + dx, y + dy)
-                    if near in lit and near not in seen:
-                        seen.add(near)
-                        stack.append(near)
-        if len(region) >= 12:  # רגל שקופה מפרידה בין גוף הכוס לבסיס: אוספים את כל החלקים
-            glass |= region
-    xs, ys = [p[0] for p in glass], [p[1] for p in glass]
-    return min(xs) / width, min(ys) / height, (max(xs) + 1) / width, (max(ys) + 1) / height
-
-
-def square_iba_image(drink):
-    """שומר גרסה ריבועית שבה הכוס שלמה וממלאת את המסגרת. תמונת המקור לא משתנה."""
-    from PIL import Image
-    source = IMAGES / drink["image"]
-    drink["image"] = f"sq_{source.stem}.webp"
-    if (IMAGES / drink["image"]).exists():
-        return
-    picture = Image.open(source).convert("RGB")
-    left, top, right, bottom = find_glass(picture)
-    w, h = picture.size
-    side = round(max((right - left) * w, (bottom - top) * h) * 1.16)
-    x0 = round((left + right) / 2 * w - side / 2)
-    y0 = round((top + bottom) / 2 * h - side / 2)
-    if side <= w:
-        x0 = min(max(x0, 0), w - side)
-    y0 = min(max(y0, 0), h - side)
-    frame = picture.crop((max(x0, 0), y0, min(x0 + side, w), y0 + side))
-    square = Image.new("RGB", (side, side))
-    offset = max(-x0, 0)
-    # כוס גבוהה מרוחב התמונה: ממשיכים את הרקע הכהה לצדדים
-    if offset:
-        square.paste(frame.crop((0, 0, 1, side)).resize((offset, side)), (0, 0))
-    gap = side - offset - frame.width
-    if gap > 0:
-        square.paste(frame.crop((frame.width - 1, 0, frame.width, side)).resize((gap, side)), (offset + frame.width, 0))
-    square.paste(frame, (offset, 0))
-    square.resize((640, 640), Image.LANCZOS).save(IMAGES / drink["image"], "WEBP", quality=82)
+def use_free_photo(drink, photos):
+    """תמונת המשקה והקרדיט שלה, מתוך iba_photos.json. משקה IBA בלי תמונה מתאימה שייך ל-DROPPED."""
+    if drink["name"] not in photos:
+        raise ValueError(f"no photo in iba_photos.json: {drink['name']}")
+    drink.update(photos[drink["name"]])
 
 
 def build():
@@ -403,9 +358,10 @@ def build():
     for problem in problems:
         print("Image failed -", problem)
 
+    photos = json.loads((ROOT / "iba_photos.json").read_text(encoding="utf-8"))
     for drink in catalog:
         if drink["source"] == "IBA":
-            square_iba_image(drink)
+            use_free_photo(drink, photos)
         drink.pop("image_url", None)
         if not (IMAGES / drink["image"]).exists():
             print("No image on disk -", drink["name"])

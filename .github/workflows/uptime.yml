@@ -1,0 +1,15 @@
+# GitHub שולח מייל כשהבדיקה נכשלת. פעם בשעה, כדי לא להחזיק את השרת החינמי ער כל הזמן.
+# בריפו ציבורי GitHub מכבה תזמונים אחרי 60 יום בלי פעילות. מפעילים מחדש בלשונית Actions.
+name: Uptime
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # אחרי חוסר פעילות השרת מתעורר בערך בדקה, ולכן מנסים כמה פעמים
+      - run: curl --fail --silent --show-error --max-time 90 --retry 4 --retry-delay 20 --retry-all-errors https://cocktailmaster.onrender.com/healthz
