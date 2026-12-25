@@ -1,6 +1,8 @@
 """טסטים למנוע הטעמים, לקטלוג הממוזג ול-API."""
+import csv
 import json
 import re
+from difflib import SequenceMatcher
 
 import pytest
 from fastapi.testclient import TestClient
@@ -302,6 +304,20 @@ def test_iba_recipes_use_only_photos_with_a_known_source():
     assert not list((catalog.ROOT / "cocktail_images").glob("sq_*"))
 
 
+def test_iba_steps_are_in_our_own_words():
+    """המצרכים והכמויות הם של IBA, אבל הוראות ההכנה לא מועתקות מהאתר שלהם"""
+    def words(text):
+        return re.findall(r"[^\W_]+", text.lower())
+
+    with open(catalog.ROOT / "iba_cocktails_flavors_en.csv", encoding="utf-8-sig") as f:
+        original = {row["Cocktail Name"]: words(row["Preparation"]) for row in csv.DictReader(f)}
+    for drink in json.loads((catalog.ROOT / "cocktails.json").read_text(encoding="utf-8")):
+        if drink["source"] == "IBA":
+            ours, theirs = words(drink["preparation"]), original[drink["name"]]
+            same = SequenceMatcher(None, theirs, ours, autojunk=False).find_longest_match().size
+            assert ours != theirs and same < 10, drink["name"]
+
+
 @pytest.mark.parametrize("wanted, least", [
     ({"sour": 7, "bitter": 7}, 85), ({"bitter": 6, "strong": 8, "spicy": 7}, 75), ({"sour": 8, "spicy": 7}, 85),
 ])
@@ -526,9 +542,9 @@ def test_hot_drinks_are_not_watered_down_by_ice(name, abv):
 def test_fizzy_drinks_are_never_shaken():
     fizzy = {"Ginger Ale / Ginger Beer", "Soda Water", "Lemon-Lime Soda", "Cola", "Tonic Water", "Sparkling Wine"}
     for drink in catalog.COCKTAILS:
-        if fizzy & drink["_needed"].keys() and drink["name"] != "Porn Star Martini":  # השמפניה מוגשת בצד
+        if fizzy & drink["_needed"].keys():
             steps = " ".join(drink["preparation"]).lower()
-            assert not re.search(r"shake (?:everything|all(?: the)? ingredients)(?! (?:with ice )?\(?except)", steps), drink["name"]
+            assert not re.search(r"shake (?:everything|all(?: the)? ingredients)(?! (?:with ice )?\(?(?:except|apart from))", steps), drink["name"]
 
 
 def test_similar_ingredients_keep_their_own_name():

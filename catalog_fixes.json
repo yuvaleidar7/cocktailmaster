@@ -56,14 +56,12 @@
   "Absolut Summertime": {"preparation": "Add the vodka and the sweet and sour to a shaker filled with ice. Cover and shake vigorously. Strain into an ice filled collins glass and top with the lemon-lime soda and the soda water. Garnish with lemon.", "why": "Fizzy drinks are not shaken"},
   "Judgment Day": {"measures": {"Allspice dram": "2 dashes"}, "why": "The source says two sprays; without a unit it became 60 ml"},
   "Imperial Blueberry Fizz": {"measures": {"Blueberries": "2 tbsp"}, "why": "The source says 17.8 g, about 2 tablespoons"},
-  "Mai-Tai": {"replace": {" * The Martinique": " NOTE: The Martinique", "an highball": "a highball"}, "glass": "Old-fashioned glass"},
-  "Black Russian": {"replace": {" strain ingredients into old fashioned glass filled with ice.": ""}},
+  "Mai-Tai": {"glass": "Old-fashioned glass"},
   "Bloody Mary": {"names": {"Pepper (Up to taste)": "Pepper"}},
   "Hemingway Special": {"names": {"Fresh Lime": "Lime juice"}},
-  "Paloma": {"names": {"Fresh lime": "Lime juice"}, "preparation": "Pour the tequila into a highball glass and add the lime juice. Add ice and a pinch of salt, then fill up with the grapefruit soda. Stir gently.", "glass": "Highball glass"},
-  "Suffering Bastard": {"replace": {"or in the original. S. Bastard mug": "or a mug"}},
-  "IBA Tiki": {"measures": {"Gengibre Slice": "1 slice"}, "preparation": "Muddle a thin slice of ginger in a cocktail shaker, then add all the other ingredients. Shake vigorously with ice. Strain into a chilled glass filled with crushed ice."},
-  "Penicillin": {"measures": {"fresh ginger": "2-3 slices"}, "replace": {"the Islay single malt whisky": "the smoky whiskey", "the single malt whisky": "the smoky whiskey"}},
+  "Paloma": {"names": {"Fresh lime": "Lime juice"}, "glass": "Highball glass"},
+  "IBA Tiki": {"measures": {"Gengibre Slice": "1 slice"}},
+  "Penicillin": {"measures": {"fresh ginger": "2-3 slices"}},
 
   "ACID": {"preparation": "Pour the dark rum into the glass first, then the whiskey. Serve with a glass of cola on the side.", "why": "Two spirits only; the rum is an ordinary 40% rum"},
   "Affair": {"replace": {"Pour schnapps": "Pour strawberry schnapps"}},
@@ -162,7 +160,6 @@
   "Orange Whip": {"measures": {"Cream": "30 ml"}, "replace": {"Pour ingredients over ice and stir": "Pour all the ingredients over ice and stir"}},
   "Orange Crush": {"measures": {"Vodka": "15 ml", "Triple sec": "15 ml", "Orange juice": "15 ml"}, "preparation": "Shake all the ingredients with ice and strain into a shot glass."},
   "Autodafé": {"preparation": "Pour the vodka and the lime juice into a tall glass with ice. Top up with the soda water and stir."},
-  "Zombie": {"preparation": "Put all the ingredients in a blender with 170 g of cracked ice. Blend for a few seconds. Serve in a tall glass. NOTE: Grapefruit cinnamon syrup is 2 parts of grapefruit juice mixed with 1 part of cinnamon syrup."},
   "Buccaneer": {"preparation": "Pour the beer into a large beer glass. Pour in the lemon rum and stir very gently."},
   "Citrus Coke": {"preparation": "Pour half of the cola into a glass with ice. Add the lemon rum and top up with the rest of the cola. Stir gently."},
   "Oreo Mudslide": {"add": {"Whipped cream": "for garnish"}, "replace": {" and a cherry": ""}},
@@ -311,10 +308,6 @@
   "Sherry Flip": {"glass": "Whiskey sour glass"},
   "Jack's Vanilla Coke": {"glass": "Highball glass", "preparation": "Put 4-5 ice cubes in a tall glass and pour in all the ingredients. Stir well, so that the vanilla does not stay at the bottom."},
   "Baby Eskimo": {"replace": {"Consume immediately and often. Nice and light, great for following a heavy drink.": "Serve immediately."}},
-  "Moscow Mule": {"replace": {"In an Mule Cup": "In a copper mug"}},
-  "Pina Colada": {"replace": {"in a electric blender": "in an electric blender"}},
-  "Pisco Punch": {"replace": {"Gentle mash": "Gently mash"}},
-  "Nutty Irishman": {"preparation": "Pour all the ingredients into a glass over ice and stir gently."},
-  "Kir": {"replace": {"Kir Royal – Use": "For a Kir Royale, use"}}
+  "Nutty Irishman": {"preparation": "Pour all the ingredients into a glass over ice and stir gently."}
  }
 }
