@@ -17,6 +17,7 @@ const PRESETS = [
     { label: 'Alcohol-free', flavors: { strong: 0 } },
 ];
 const DRY_PRESET = PRESETS.at(-1);
+const MIDDLE = 5;  // כל המחוונים נעים בין 0 ל-10, ולכן כולם מתחילים בדיוק באמצע
 const PAGE_SIZE = 5;
 const CHIPS_SHOWN = 10;
 const UNDO_STEPS = 50;
@@ -25,6 +26,9 @@ const AGE_KEY = 'cocktailmaster-legal-age';
 const UNIT_KEY = 'cocktailmaster-unit';
 
 const $ = id => document.getElementById(id);
+const unlessDisabled = action => event => {
+    if (event.currentTarget.getAttribute('aria-disabled') !== 'true') action();
+};
 const esc = text => String(text).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
 // סמל וצבע לכל מצרך: הסמלים מצוירים ב-icons.svg, והצבע הוא פסטל מ-style.css. מה שלא כאן מקבל את של הקבוצה
@@ -75,6 +79,8 @@ const PLAN_KEY = 'cocktailmaster-plan';
 const MODES = ['plan', 'own'];
 const FAMILIARITY = ['any', 'known', 'rare'];
 const FOCUS = ['balanced', 'ingredients', 'taste'];
+const SORT_NOTE = { match: 'Best match first.', fewest: 'Fewest ingredients first.', most: 'Most ingredients first.',
+    closest: 'Closest taste first.', farthest: 'Farthest taste first.' };
 const EMPTY = { results: [], total: 0, ready: 0, notice: '', spirits: [], error: '' };
 const state = { flavors: {}, bar: new Set(), focus: 'balanced', mode: 'plan', familiarity: 'any', servings: 1, unit: 'ml', ...EMPTY };
 // הבחירות שלפיהן מוצגות התוצאות: המפתח להשוואה והבחירות עצמן. null = עוד לא הייתה הרצה
@@ -221,8 +227,10 @@ function buildMixer() {
     $('sliders').innerHTML = AXES.map(({ id, label }) => `
         <div class="slider off" id="row-${id}" style="--c:var(--${id})">
             <label for="flavor-${id}">${label}</label>
-            <input type="range" id="flavor-${id}" min="${id === 'strong' ? 0 : 1}" max="10" step="1" value="5">
+            <span class="rail"><input type="range" id="flavor-${id}" min="0" max="10" step="1" value="${MIDDLE}"></span>
             <span class="value"></span>
+            <button type="button" class="reset" aria-label="Reset ${label} to any" title="Reset ${label}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4.6 10a8 8 0 1 1-.4 4.5"/></svg></button>
         </div>`).join('');
     $('presets').innerHTML = PRESETS.map((p, i) =>
         `<button type="button" class="chip" data-preset="${i}">${esc(p.label)}</button>`).join('');
@@ -245,9 +253,7 @@ function buildMixer() {
             lastStep = {};
             refresh();
         });
-        $(`row-${id}`).addEventListener('click', event => {
-            if (event.target.closest('.value button')) { delete state.flavors[id]; changed(); input.focus(); }
-        });
+        $(`row-${id}`).querySelector('.reset').addEventListener('click', unlessDisabled(() => { delete state.flavors[id]; changed(); }));
     }
     $('presets').addEventListener('click', event => {
         const button = event.target.closest('[data-preset]');
@@ -263,7 +269,8 @@ function buildMixer() {
         }
         changed();
     });
-    $('resetFlavors').addEventListener('click', () => { state.flavors = {}; changed(); $('mixerTitle').focus({ preventScroll: true }); });
+    // רק הטעמים מתאפסים. המצרכים, הסינון והקוקטיילים שעל המסך נשארים
+    $('resetFlavors').addEventListener('click', unlessDisabled(() => { state.flavors = {}; changed(); }));
 }
 
 function sameFlavors(a, b) {
@@ -279,15 +286,11 @@ function renderMixer() {
         const on = value !== undefined;
         const row = $(`row-${id}`), input = $(`flavor-${id}`);
         row.classList.toggle('off', !on);
-        input.min = id === 'strong' || value === 0 ? 0 : 1;  // 0 ב-Strong הוא "בלי אלכוהול"
-        input.value = on ? value : 5;
-        input.style.setProperty('--fill', `${(input.value - input.min) / (10 - input.min) * 100}%`);
+        input.value = on ? value : MIDDLE;
+        input.style.setProperty('--fill', `${input.value * 10}%`);
         input.setAttribute('aria-valuetext', on ? (value ? `${value} of 10, ${flavorWord(value)}` : 'None') : 'Any');
-        const shown = on
-            ? `<button type="button" aria-label="${label}: ${value || 'none'}. Set back to any">${value || 'None'}</button>`
-            : '<span class="any">Any</span>';
-        const box = row.querySelector('.value');
-        if (box.innerHTML !== shown) box.innerHTML = shown;
+        row.querySelector('.value').textContent = on ? value || 'None' : 'Any';
+        row.querySelector('.reset').setAttribute('aria-disabled', !on);
         const height = total ? liquid * (value || 0) / total : 0;
         bottom -= height;
         $(`layer-${id}`).style.transform = `translateY(${bottom}px) scaleY(${height})`;
@@ -301,7 +304,7 @@ function renderMixer() {
         button.setAttribute('aria-pressed', preset === DRY_PRESET ? dry
             : sameFlavors(dry ? { strong: 0, ...preset.flavors } : preset.flavors, state.flavors));
     }
-    $('resetFlavors').hidden = !Object.keys(state.flavors).length;
+    $('resetFlavors').setAttribute('aria-disabled', !Object.keys(state.flavors).length);
 }
 
 // ---------- מספר מנות ויחידות ----------
@@ -352,8 +355,9 @@ function renderAmounts() {
 
 // ---------- הבר שלי ----------
 function lookOf(name) {
-    const group = categories.find(c => c.items.some(item => item.name === name));
-    return LOOK[name] || CATEGORY_LOOK[group?.category] || ['fizz', 'lemon'];
+    const category = rare.find(item => item.name === name)?.category
+        || categories.find(c => c.items.some(item => item.name === name))?.category;
+    return LOOK[name] || CATEGORY_LOOK[category] || ['fizz', 'lemon'];
 }
 
 // מילים ארוכות נשברות במסך צר עם מקף ובמקום הגיוני
@@ -406,7 +410,9 @@ function findIngredients(typed, term) {
 
 function renderCategories() {
     // הקבוצה הראשונה היא סוגי האלכוהול, והיא מוצגת למעלה ליד הטעמים
-    const [spirits, ...others] = categories;
+    // מצרך נדיר שנבחר בחיפוש מצטרף לקבוצה שלו, כדי שיופיע מסומן גם ברשימה
+    const [spirits, ...others] = categories.map(({ category, items }) =>
+        ({ category, items: [...items, ...rare.filter(item => item.category === category && state.bar.has(item.name))] }));
     $('spirits').innerHTML = spirits.items.map(item => tile(item)).join('');
     const typed = $('ingredientSearch').value.trim(), term = plain(typed);
     if (typed) {
@@ -417,14 +423,17 @@ function renderCategories() {
     } else {
         $('searchStatus').textContent = '';
         const open = new Set([...document.querySelectorAll('#categories details[open]')].map(d => d.dataset.category));
+        const anyPicked = others.some(({ items }) => items.some(item => state.bar.has(item.name)));
         const first = !document.querySelector('#categories details') && !renderBar.drawn;
         $('categories').innerHTML = others.map(({ category, items }, index) => {
             const all = expanded.has(category);
             const shown = items.filter((item, i) => all || i < CHIPS_SHOWN || state.bar.has(item.name));
             const more = items.length - shown.length;
-            const isOpen = first || renderBar.reopen ? index === 0 : open.has(category);
+            const picked = items.filter(item => state.bar.has(item.name)).length;
+            // אחרי חיפוש נפתחות הקבוצות שיש בהן בחירות, אחרת מה שנבחר היה נשאר חבוי
+            const isOpen = first || renderBar.reopen ? (anyPicked ? picked > 0 : index === 0) : open.has(category);
             return `<details data-category="${esc(category)}" ${isOpen ? 'open' : ''}>
-                <summary>${esc(category)}</summary>
+                <summary>${esc(category)}${picked ? `<small>${picked} picked</small>` : ''}</summary>
                 <div class="tiles">${shown.map(item => tile(item)).join('')}
                 ${more > 0 ? `<button type="button" class="link" data-more="${esc(category)}">${more} more</button>` : ''}</div>
             </details>`;
@@ -499,6 +508,7 @@ function photo(drink, index) {
 
 function haveLine(drink) {
     const parts = [];
+    parts.push(`${drink.ingredients.length} ingredient${drink.ingredients.length === 1 ? '' : 's'}.`);
     if (drink.fit !== null) parts.push(`Taste: ${drink.fit}% match.`);
     if (drink.extra) parts.push('Does not use your ingredients.');
     if (drink.match !== null) parts.push(drink.missing.length
@@ -685,16 +695,26 @@ function renderStatus() {
     for (const radio of document.querySelectorAll('[name=focus]')) radio.checked = radio.value === state.focus;
     for (const radio of document.querySelectorAll('[name=mode]')) radio.checked = radio.value === state.mode;
     for (const radio of document.querySelectorAll('[name=familiarity]')) radio.checked = radio.value === state.familiarity;
+    renderSort();
     if (pending) return;  // בזמן חיפוש השורה הזאת מראה את ההתקדמות
     $('resultsNote').textContent = state.error ? (ran === null ? '' : state.error)
         : ran === null || !state.total && !stale ? ''
         : stale && !hasPicks() ? 'Nothing is selected now. Pick an ingredient or a flavor to search again.'
         : stale ? ''
-        : ['Best match first.', state.ready ? `You can already make ${state.ready}${
+        : [SORT_NOTE[ranPicks.sort], state.ready ? `You can already make ${state.ready}${
             state.spirits.length ? ` with ${state.spirits.join(' or ')}` : ''} without adding anything.` : '', state.notice].filter(Boolean).join(' ');
 }
 
-const picksNow = () => ({ ingredients: [...state.bar], flavors: { ...state.flavors }, focus: state.focus,
+// המיון שייך לרשימה שעל המסך ולא לבחירות, ולכן הוא נשמר ב-ranPicks ולא הופך את הרשימה ללא מעודכנת. חיפוש חדש מתחיל מההתאמה הטובה ביותר
+function renderSort() {
+    const byTaste = Boolean(Object.keys(ranPicks?.flavors || {}).length);
+    $('sortBox').hidden = state.total < 2;
+    for (const label of $('sortBox').querySelectorAll('[data-taste]')) label.hidden = !byTaste;
+    $('sortHint').hidden = byTaste;
+    if (!pending) for (const radio of document.querySelectorAll('[name=sort]')) radio.checked = radio.value === (ranPicks?.sort || 'match');
+}
+
+const picksNow = () => ({ sort: 'match', ingredients: [...state.bar], flavors: { ...state.flavors }, focus: state.focus,
     mode: state.mode, familiarity: state.familiarity });
 const requestBody = (picks, extra = {}) => JSON.stringify({ ...picks, session_id: sessionId(), ...extra });
 
@@ -703,9 +723,11 @@ const post = (url, body, signal) =>
 
 // מחזיר true כשהתוצאות הוצגו, false בשגיאה ו-null כשהחיפוש בוטל
 let pending = null;
-async function search({ append = false, onWait } = {}) {
+async function search({ append = false, sort = null, onWait } = {}) {
     // "5 הבאים" ממשיך את הרשימה שעל המסך, גם אם הבחירות השתנו מאז
-    const key = append ? ran : selectionKey(), picks = append ? ranPicks : picksNow();
+    // וגם מיון חדש מסדר את אותה רשימה
+    const key = append || sort ? ran : selectionKey();
+    const picks = append ? ranPicks : sort ? { ...ranPicks, sort } : picksNow();
     pending?.abort();
     const request = pending = new AbortController();
     $('grid').setAttribute('aria-busy', 'true');
@@ -715,7 +737,7 @@ async function search({ append = false, onWait } = {}) {
     if (append) $('showMore').setAttribute('aria-disabled', true);
     const waits = [setTimeout(() => {
         if (append) $('grid').insertAdjacentHTML('beforeend', SKELETON);
-        else {
+        else if (!sort) {
             $('grid').classList.remove('stale');
             $('grid').innerHTML = SKELETON.repeat(2);
             $('resultsTitle').textContent = 'Mixing your cocktails';
@@ -1136,10 +1158,6 @@ function setupDialogs() {
     if (!confirmed) showWelcome();
 }
 
-const unlessDisabled = action => event => {
-    if (event.currentTarget.getAttribute('aria-disabled') !== 'true') action();
-};
-
 function start() {
     loadSelection();
     current = snapshot();
@@ -1198,6 +1216,9 @@ function start() {
             state[radio.name] = radio.value;
             changed();
         });
+    }
+    for (const radio of document.querySelectorAll('[name=sort]')) {
+        radio.addEventListener('change', () => { resetNote(); search({ sort: radio.value }); });
     }
     $('find').addEventListener('click', run);
     $('findBar').addEventListener('click', run);

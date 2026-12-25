@@ -175,6 +175,7 @@ class SearchRequest(BaseModel):
     focus: Literal["balanced", "ingredients", "taste"] = "balanced"  # על מה לשים דגש בדירוג
     mode: Literal["plan", "own"] = "plan"  # own: רק מה שאפשר להכין בלי לקנות כלום
     familiarity: Literal["any", "known", "rare"] = "any"
+    sort: Literal["match", "fewest", "most", "closest", "farthest"] = "match"
     session_id: str = Field(default="anonymous_session", pattern=r"^[A-Za-z0-9_-]{1,64}$")
     track: bool = False  # הלקוח מסמן כשהבחירה התייצבה, כדי לא לתעד כל תזוזה של מחוון
 
@@ -210,7 +211,7 @@ def ingredients_endpoint():
 @app.post("/api/search")
 def search_endpoint(data: SearchRequest, background_tasks: BackgroundTasks):
     found = catalog.search(data.ingredients, data.flavors, data.offset, data.limit, data.focus,
-                           data.mode, data.familiarity)
+                           data.mode, data.familiarity, data.sort)
     if data.track:
         background_tasks.add_task(track_search, data, found["total"], found["ready"])
     return found
@@ -241,7 +242,7 @@ def spend_ai_budget():
 def chat_endpoint(data: SearchRequest):
     """הערת ברמן קצרה מה-AI על ארבע ההמלצות המובילות"""
     found = catalog.search(data.ingredients, data.flavors, limit=4, focus=data.focus,
-                           mode=data.mode, familiarity=data.familiarity)
+                           mode=data.mode, familiarity=data.familiarity, sort=data.sort)
     if not found["results"]:
         raise HTTPException(status_code=404, detail="No matching recipes found.")
     spend_ai_budget()
