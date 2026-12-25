@@ -7,6 +7,13 @@
   3. kaggle_cocktails_photos.csv   - עוד משקאות עם תמונות ברורות, שנבחרו ידנית מתוך
                                      https://www.kaggle.com/datasets/filipkin/cocktails-and-ingredients-dataset (MIT)
   4. home_recipes.json             - מתכונים ביתיים שלנו, לשילובי טעם שלא היה להם משקה מתאים
+  5. decent_recipes.json           - https://media.decentespresso.com/cocktails/pdt/ : הנוסח והתמונות ב-CC BY 4.0,
+                                     והמתכונים עצמם לפי The PDT Cocktail Book. התמונות הן איורי AI ולא צילומים.
+                                     יש כאן רק משקאות שלא היו בקטלוג, בשמות מצרכים כלליים, ובלי משקאות שדורשים
+                                     חליטה או תערובת של הבר עצמו, כי אין להן הוראות הכנה.
+  6. commons_recipes.json          - משקאות מוכרים שלא היו בקטלוג: המצרכים לפי הערך בוויקיפדיה, והתמונה צילום
+                                     מ-https://commons.wikimedia.org/wiki/Category:Cocktails עם הרישיון של כל קובץ.
+                                     כשאין בערך כמויות מדויקות, הכמויות הן לפי היחסים המקובלים למשקה.
 
 קובצי המקור לא משתנים. תיקונים למתכון מסוים רשומים ב-catalog_fixes.json, וכללים שחלים על כולם
 (קישוט פרי, איחוד שורות כפולות, מספר מנות) נמצאים בפונקציה tidy.
@@ -36,7 +43,7 @@ SAME_DRINK = {
     "tuxedococktail": "tuxedo", "pornstarmartini": "pornstarmartini", "vodkaandtonic": "vodkatonic",
     "longislandtea": "longislandicedtea", "cubalibra": "cubalibre",
     "corpsereviver": "corpsereviver2", "martinez2": "martinez", "martini": "drymartini",
-    "lemondrop": "lemondropmartini", "aperolspritz": "spritz",
+    "lemondrop": "lemondropmartini", "aperolspritz": "spritz", "fernetconcoca": "fernandito",
 }
 
 
@@ -158,6 +165,32 @@ ZOOM = {
     "zimadorizinger": (0.62, 0.66, 0.68),
     "peguclub": (0.5, 0.5, 0.78),
     "quickfk": (0.52, 0.52, 0.88),
+    # Wikimedia Commons
+    "aguadevalencia": (0.5, 0.45, 1),
+    "appletini": (0.5, 0.42, 1),
+    "barraquito": (0.5, 0.5, 1),
+    "bluehawaii": (0.5, 0.55, 1),
+    "bombardino": (0.5, 0.5, 1),
+    "caesar": (0.49, 0.5, 1),
+    "caipiroska": (0.5, 0.55, 1),
+    "kalimotxo": (0.5, 0.4, 1),
+    "capecodder": (0.5, 0.5, 1),
+    "carajillo": (0.5, 0.5, 1),
+    "chicago": (0.5, 0.55, 1),
+    "chilcano": (0.5, 0.45, 1),
+    "colademono": (0.6, 0.58, 0.85),
+    "coquito": (0.5, 0.5, 1),
+    "elpresidente": (0.5, 0.45, 1),
+    "goldencadillac": (0.5, 0.6, 1),
+    "hurricane": (0.45, 0.45, 1),
+    "lynchburglemonade": (0.5, 0.55, 1),
+    "negronisbagliato": (0.5, 0.5, 1),
+    "piscola": (0.55, 0.5, 1),
+    "queens": (0.5, 0.42, 1),
+    "rebujito": (0.45, 0.45, 1),
+    "swimmingpool": (0.5, 0.55, 1),
+    "terremoto": (0.45, 0.72, 0.9),
+    "tintodeverano": (0.5, 0.5, 1),
 }
 
 
@@ -171,6 +204,19 @@ def zoom_to_glass(picture, name):
     return picture.crop((left, top, left + side, top + side))
 
 
+def frame_glass(picture, size=640):
+    """איורי Decent מוקפים בהרבה לבן: חותכים ריבוע סביב הכוס, כדי שתהיה בגודל דומה לשאר התמונות"""
+    from PIL import Image
+    ink = picture.convert("L").point(lambda level: 255 if level < 225 else 0)
+    left, top, right, bottom = ink.getbbox() or (0, 0, *picture.size)
+    side = round(max(right - left, bottom - top) * 1.12)
+    x, y = (left + right - side) // 2, (top + bottom - side) // 2
+    square = Image.new("RGB", (side, side), "white")
+    square.paste(picture.crop((max(x, 0), max(y, 0), min(x + side, picture.width), min(y + side, picture.height))),
+                 (max(-x, 0), max(-y, 0)))
+    return square.resize((size, size), Image.LANCZOS)
+
+
 def fetch_image(drink):
     from PIL import Image
     target = IMAGES / drink["image"]
@@ -178,9 +224,13 @@ def fetch_image(drink):
         return None
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(drink["image_url"], timeout=30) as response:
+            request = urllib.request.Request(drink["image_url"], headers={"User-Agent": "catalog-builder/1.0 (python-urllib)"})
+            with urllib.request.urlopen(request, timeout=30) as response:
                 picture = Image.open(io.BytesIO(response.read())).convert("RGB")
-            zoom_to_glass(picture, drink["name"]).save(target, "WEBP", quality=82)
+            framed = frame_glass(picture) if drink["source"] == DECENT else zoom_to_glass(picture, drink["name"])
+            if drink["source"] == COMMONS:
+                framed.thumbnail((800, 800))
+            framed.save(target, "WEBP", quality=82)
             return None
         except Exception as error:
             problem = f"{drink['name']}: {error}"
@@ -252,6 +302,26 @@ DROPPED = {
     "casablanca": "photo does not match the recipe",
     "flaminglamborghini": "drinking from a burning glass is unsafe, and the photo is poor",
 }
+
+
+DECENT = "Decent Cocktails"
+
+
+def load_decent():
+    credit = {"author": DECENT, "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/",
+              "changes": "picture cropped, steps adapted", "book": "The PDT Cocktail Book by Jim Meehan"}
+    for drink in json.loads((ROOT / "decent_recipes.json").read_text(encoding="utf-8")):
+        page = drink.pop("page")
+        yield {"source": DECENT, **drink, "image": f"dc_{slug(drink['name'])}.webp",
+               "credit": {"title": drink["name"], "page": page, **credit}}
+
+
+COMMONS = "Wikimedia Commons"
+
+
+def load_commons():
+    for drink in json.loads((ROOT / "commons_recipes.json").read_text(encoding="utf-8")):
+        yield {"source": COMMONS, **drink, "image": f"ph_{slug(drink['name'])}.webp"}
 
 
 def load_home():
@@ -381,9 +451,10 @@ def use_free_photo(drink, photos):
 
 def build():
     catalog, by_slug = [], {}
-    for drink in [*load_iba(), *load_kaggle("kaggle_cocktails.csv"), *load_kaggle("kaggle_cocktails_photos.csv"), *load_home()]:
+    for drink in [*load_iba(), *load_kaggle("kaggle_cocktails.csv"), *load_kaggle("kaggle_cocktails_photos.csv"),
+                  *load_home(), *load_decent(), *load_commons()]:
         key = SAME_DRINK.get(slug(drink["name"]), slug(drink["name"]))
-        if key in DROPPED:
+        if key in DROPPED and drink["source"] != DECENT:  # ההסרה היא בגלל התמונה במקור האחר
             continue
         if key in by_slug:
             # הכוס רשומה רק במאגר השני, אז משלימים ממנו את מתכון ה-IBA

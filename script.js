@@ -531,9 +531,10 @@ function describe(drink) {
 function photoCredit(drink) {
     const c = drink.credit;
     if (!c) return '';
-    const label = drink.source === 'Home bar' ? 'Photo of a similar drink' : 'Photo';
+    // איורי AI מסומנים ככאלה, כדי שלא ייראו כצילום של המשקה
+    const label = c.book ? 'Recipe and AI-generated picture' : drink.source === 'Home bar' ? 'Photo of a similar drink' : 'Photo';
     const license = c.license ? `, <a href="${esc(c.license_url)}">${esc(c.license)}</a>, ${esc(c.changes || 'cropped')}` : '';
-    return `<p class="credit">${label}: <a href="${esc(c.page)}">${esc(c.title)}</a> by ${esc(c.author)}${license}</p>`;
+    return `<p class="credit">${label}: <a href="${esc(c.page)}">${esc(c.title)}</a> by ${esc(c.author)}${license}${c.book ? `. Based on ${esc(c.book)}` : ''}${c.recipe ? `. Recipe based on <a href="${esc(c.recipe)}">Wikipedia</a>` : ''}</p>`;
 }
 
 function fameBadge(drink) {

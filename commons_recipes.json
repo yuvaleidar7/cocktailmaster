@@ -1,0 +1,859 @@
+[
+ {
+  "name": "Agua de Valencia",
+  "glass": "Champagne saucer",
+  "ingredients": [
+   {
+    "measure": "700 ml",
+    "name": "Cava"
+   },
+   {
+    "measure": "250 ml",
+    "name": "Orange juice"
+   },
+   {
+    "measure": "25 ml",
+    "name": "Vodka"
+   },
+   {
+    "measure": "25 ml",
+    "name": "Gin"
+   },
+   {
+    "measure": "4 tbsp",
+    "name": "Sugar"
+   }
+  ],
+  "preparation": "In a pitcher, stir the orange juice, vodka, gin and sugar until the sugar dissolves. Chill well. Pour in the cold sparkling wine just before serving and stir gently.",
+  "credit": {
+   "title": "Copa de Agua de Valencia",
+   "author": "Manolo Gil Labrandero",
+   "page": "https://commons.wikimedia.org/wiki/File:Copa_de_Agua_de_Valencia.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "changes": "cropped",
+   "recipe": "https://es.wikipedia.org/wiki/Agua_de_Valencia"
+  },
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Copa_de_Agua_de_Valencia.jpg/960px-Copa_de_Agua_de_Valencia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "name": "Appletini",
+  "glass": "Cocktail glass",
+  "ingredients": [
+   {
+    "measure": "45 ml",
+    "name": "Vodka"
+   },
+   {
+    "measure": "15 ml",
+    "name": "Apple schnapps"
+   },
+   {
+    "measure": "15 ml",
+    "name": "Cointreau"
+   },
+   {
+    "measure": "1 slice for garnish",
+    "name": "Apple"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled cocktail glass. Garnish with an apple slice.",
+  "credit": {
+   "title": "Appletini cocktail",
+   "author": "Jon Sullivan",
+   "page": "https://commons.wikimedia.org/wiki/File:Appletini_cocktail.jpg",
+   "license": "Public domain",
+   "license_url": "https://commons.wikimedia.org/wiki/File:Appletini_cocktail.jpg",
+   "changes": "cropped",
+   "recipe": "https://en.wikipedia.org/wiki/Appletini"
+  },
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Appletini_cocktail.jpg/960px-Appletini_cocktail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "name": "Barraquito",
+  "glass": "Tall heatproof glass",
+  "ingredients": [
+   {
+    "measure": "30 ml",
+    "name": "Condensed milk"
+   },
+   {
+    "measure": "20 ml",
+    "name": "Licor 43"
+   },
+   {
+    "measure": "30 ml",
+    "name": "Espresso"
+   },
+   {
+    "measure": "60 ml",
+    "name": "Hot milk"
+   },
+   {
+    "measure": "1 strip",
+    "name": "Lemon peel"
+   },
+   {
+    "measure": "1 pinch for garnish",
+    "name": "Ground cinnamon"
+   }
+  ],
+  "preparation": "Pour the condensed milk into the glass. Slowly add the vanilla liqueur, then the hot espresso over the back of a spoon to keep the layers apart. Add the lemon peel. Froth the milk, spoon it on top and dust with cinnamon.",
+  "credit": {
+   "title": "Barraquito in El Médano",
+   "author": "Erik del Toro Streb",
+   "page": "https://commons.wikimedia.org/wiki/File:Barraquito_in_El_M%C3%A9dano.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "changes": "cropped",
+   "recipe": "https://en.wikipedia.org/wiki/Barraquito"
+  },
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Barraquito_in_El_M%C3%A9dano.jpg/960px-Barraquito_in_El_M%C3%A9dano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "name": "Blue Hawaii",
+  "glass": "Hurricane glass",
+  "ingredients": [
+   {
+    "measure": "20 ml",
+    "name": "White rum"
+   },
+   {
+    "measure": "20 ml",
+    "name": "Vodka"
+   },
+   {
+    "measure": "15 ml",
+    "name": "Blue curaçao"
+   },
+   {
+    "measure": "90 ml",
+    "name": "Pineapple juice"
+   },
+   {
+    "measure": "30 ml",
+    "name": "Sour mix"
+   },
+   {
+    "measure": "1 slice for garnish",
+    "name": "Pineapple"
+   }
+  ],
+  "preparation": "Shake everything with ice and pour into the glass together with the ice. Garnish with a pineapple slice.",
+  "credit": {
+   "title": "202408101026 IMG 0911",
+   "author": "ウィ貴公子",
+   "page": "https://commons.wikimedia.org/wiki/File:202408101026_IMG_0911.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "changes": "cropped",
+   "recipe": "https://en.wikipedia.org/wiki/Blue_Hawaii_(cocktail)"
+  },
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/202408101026_IMG_0911.jpg/960px-202408101026_IMG_0911.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "name": "Bombardino",
+  "glass": "Irish coffee cup",
+  "ingredients": [
+   {
+    "measure": "60 ml",
+    "name": "Advocaat"
+   },
+   {
+    "measure": "60 ml",
+    "name": "Brandy"
+   },
+   {
+    "measure": "2 tbsp for garnish",
+    "name": "Whipped cream"
+   },
+   {
+    "measure": "1 pinch for garnish",
+    "name": "Ground cinnamon"
+   }
+  ],
+  "preparation": "Warm the egg liqueur gently over low heat without boiling it. Stir in the brandy and pour into a heatproof glass. Top with whipped cream and dust with cinnamon.",
+  "credit": {
+   "title": "Bombardino",
+   "author": "Ondřej Žváček",
+   "page": "https://commons.wikimedia.org/wiki/File:Bombardino.jpg",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "changes": "cropped",
+   "recipe": "https://en.wikipedia.org/wiki/Bombardino"
+  },
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Bombardino.jpg/960px-Bombardino.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "name": "Caesar",
+  "glass": "Highball glass",
+  "ingredients": [
+   {
+    "measure": "180 ml",
+    "name": "Clamato juice"
+   },
+   {
+    "measure": "45 ml",
+    "name": "Vodka"
+   },
+   {
+    "measure": "2 dashes",
+    "name": "Hot sauce"
+   },
+   {
+    "measure": "4 dashes",
+    "name": "Worcestershire sauce"
+   },
+   {
+    "measure": "1 pinch",
+    "name": "Celery salt"
+   },
+   {
+    "measure": "1 pinch",
+    "name": "Black pepper"
+   },
+   {
+    "measure": "1 wedge for garnish",
+    "name": "Lime"
+   }
+  ],
+  "preparation": "Rub the rim of the glass with the lime wedge and dip it in celery salt. Fill with ice, add everything else and stir. Garnish with the lime wedge, and a celery stalk if you have one.",
+  "credit": {
+   "title": "Caesar Cocktail",
+   "author": "AirIntake at English Wikipedia",
+   "page": "https://commons.wikimedia.org/wiki/File:Caesar_Cocktail.JPG",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "changes": "cropped",
+   "recipe": "https://en.wikipedia.org/wiki/Caesar_(cocktail)"
+  },
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Caesar_Cocktail.JPG/960px-Caesar_Cocktail.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "name": "Caipiroska",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "60 ml",
+    "name": "Vodka"
+   },
+   {
+    "measure": "1/2",
+    "name": "Lime"
+   },
+   {
+    "measure": "2 tsp",
+    "name": "Brown sugar"
+   }
+  ],
+  "preparation": "Cut the lime into wedges and muddle them with the sugar in the glass. Fill with crushed ice, add the vodka and stir.",
+  "credit": {
+   "title": "Caipiroska",
+   "author": "Guitardemon666",
+   "page": "https://commons.wikimedia.org/wiki/File:Caipiroska.JPG",
+   "license": "Public domain",
+   "license_url": "https://commons.wikimedia.org/wiki/File:Caipiroska.JPG",
+   "changes": "cropped",
+   "recipe": "https://en.wikipedia.org/wiki/Caipiroska"
+  },
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Caipiroska.JPG/960px-Caipiroska.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "name": "Kalimotxo",
+  "glass": "Highball glass",
+  "ingredients": [
+   {
+    "measure": "120 ml",
+    "name": "Red wine"
+   },
+   {
+    "measure": "120 ml",
+    "name": "Cola"
+   }
+  ],
+  "preparation": "Fill the glass with plenty of ice. Pour in the wine and the cola and stir gently.",
+  "credit": {
+   "title": "Jote",
+   "author": "Antoine",
+   "page": "https://commons.wikimedia.org/wiki/File:Jote.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "changes": "cropped",
+   "recipe": "https://en.wikipedia.org/wiki/Kalimotxo"
+  },
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Jote.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+ },
+ {
+  "name": "Cape Codder",
+  "glass": "Highball glass",
+  "ingredients": [
+   {
+    "measure": "45 ml",
+    "name": "Vodka"
+   },
+   {
+    "measure": "120 ml",
+    "name": "Cranberry juice"
+   },
+   {
+    "measure": "1 wedge for garnish",
+    "name": "Lime"
+   }
+  ],
+  "preparation": "Fill the glass with ice, add the vodka and cranberry juice and stir. Garnish with a lime wedge.",
+  "credit": {
+   "title": "Happiness Is a Cold Drink (Cape Codder)",
+   "author": "Alyson Hurt (alykat)",
+   "page": "https://commons.wikimedia.org/wiki/File:Happiness_Is_a_Cold_Drink_(Cape_Codder).jpg",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "changes": "cropped",
+   "recipe": "https://en.wikipedia.org/wiki/Cape_Codder_(cocktail)"
+  },
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Happiness_Is_a_Cold_Drink_%28Cape_Codder%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+ },
+ {
+  "name": "Carajillo",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "60 ml",
+    "name": "Espresso"
+   },
+   {
+    "measure": "30 ml",
+    "name": "Licor 43"
+   }
+  ],
+  "preparation": "Pour the vanilla liqueur into a small glass. Slowly add the hot espresso over the back of a spoon to keep the layers apart. For the cold version, serve over ice.",
+  "credit": {
+   "title": "Café Carajillo2",
+   "author": "Shht!",
+   "page": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_Carajillo2.jpg",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "changes": "cropped",
+   "recipe": "https://es.wikipedia.org/wiki/Carajillo"
+  },
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Caf%C3%A9_Carajillo2.jpg/960px-Caf%C3%A9_Carajillo2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "name": "Chicago",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "60 ml",
+    "name": "Brandy"
+   },
+   {
+    "measure": "1 tsp",
+    "name": "Triple sec"
+   },
+   {
+    "measure": "1 dash",
+    "name": "Angostura bitters"
+   },
+   {
+    "measure": "30 ml",
+    "name": "Champagne (optional)"
+   },
+   {
+    "measure": "1 tsp for the rim",
+    "name": "Sugar"
+   }
+  ],
+  "preparation": "Dip the rim of the glass in sugar and fill the glass with ice. Stir the brandy, orange liqueur and bitters with ice and strain into the glass. Top with sparkling wine if you like.",
+  "credit": {
+   "title": "Chicago (cocktail)",
+   "author": "Arnaud 25",
+   "page": "https://commons.wikimedia.org/wiki/File:Chicago_(cocktail).jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "changes": "cropped",
+   "recipe": "https://en.wikipedia.org/wiki/Chicago_cocktail"
+  },
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Chicago_%28cocktail%29.jpg/960px-Chicago_%28cocktail%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "name": "Chilcano",
+  "glass": "Highball glass",
+  "ingredients": [
+   {
+    "measure": "60 ml",
+    "name": "Pisco"
+   },
+   {
+    "measure": "120 ml",
+    "name": "Ginger ale"
+   },
+   {
+    "measure": "15 ml",
+    "name": "Lime juice"
+   },
+   {
+    "measure": "4 drops",
+    "name": "Angostura bitters"
+   }
+  ],
+  "preparation": "Fill the glass with ice, add the pisco and lime juice, and top with the ginger ale. Add the bitters and stir gently.",
+  "credit": {
+   "title": "Chilcano de Pisco Superba 09012010",
+   "author": "Dtarazona",
+   "page": "https://commons.wikimedia.org/wiki/File:Chilcano_de_Pisco_Superba_09012010.JPG",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "changes": "cropped",
+   "recipe": "https://es.wikipedia.org/wiki/Chilcano_(bebida)"
+  },
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Chilcano_de_Pisco_Superba_09012010.JPG/960px-Chilcano_de_Pisco_Superba_09012010.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "name": "Cola de Mono",
+  "glass": "Wine glass",
+  "ingredients": [
+   {
+    "measure": "500 ml",
+    "name": "Milk"
+   },
+   {
+    "measure": "375 ml",
+    "name": "Aguardiente"
+   },
+   {
+    "measure": "100 ml",
+    "name": "Sugar"
+   },
+   {
+    "measure": "1 tbsp instant",
+    "name": "Coffee"
+   },
+   {
+    "measure": "1 tsp",
+    "name": "Vanilla extract"
+   },
+   {
+    "measure": "1 stick",
+    "name": "Cinnamon"
+   },
+   {
+    "measure": "2",
+    "name": "Cloves"
+   }
+  ],
+  "preparation": "Bring the milk to a gentle simmer with the sugar, cinnamon and cloves, stirring until the sugar dissolves. Take off the heat, stir in the coffee and vanilla and let it cool completely. Strain, add the rum and chill. Serve very cold.",
+  "credit": {
+   "title": "Cola de mono en Navidad",
+   "author": "B1mbo",
+   "page": "https://commons.wikimedia.org/wiki/File:Cola_de_mono_en_Navidad.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "changes": "cropped",
+   "recipe": "https://es.wikipedia.org/wiki/Cola_de_mono"
+  },
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Cola_de_mono_en_Navidad.jpg/960px-Cola_de_mono_en_Navidad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "name": "Coquito",
+  "glass": "Cocktail glass",
+  "ingredients": [
+   {
+    "measure": "400 ml",
+    "name": "Cream of coconut"
+   },
+   {
+    "measure": "350 ml",
+    "name": "Evaporated milk"
+   },
+   {
+    "measure": "400 ml",
+    "name": "Condensed milk"
+   },
+   {
+    "measure": "240 ml",
+    "name": "White rum"
+   },
+   {
+    "measure": "1 tsp",
+    "name": "Vanilla extract"
+   },
+   {
+    "measure": "1 tsp",
+    "name": "Ground cinnamon"
+   }
+  ],
+  "preparation": "Blend everything until smooth. Chill for at least four hours. Shake well, pour into small glasses without ice and dust with a little more cinnamon.",
+  "credit": {
+   "title": "Coquito in glass with spices on top",
+   "author": "Infrogmation",
+   "page": "https://commons.wikimedia.org/wiki/File:Coquito_in_glass_with_spices_on_top.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "changes": "cropped",
+   "recipe": "https://en.wikipedia.org/wiki/Coquito"
+  },
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Coquito_in_glass_with_spices_on_top.jpg/960px-Coquito_in_glass_with_spices_on_top.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "name": "El Presidente",
+  "glass": "Cocktail glass",
+  "ingredients": [
+   {
+    "measure": "45 ml",
+    "name": "White rum"
+   },
+   {
+    "measure": "45 ml",
+    "name": "Bianco vermouth"
+   },
+   {
+    "measure": "1 tsp",
+    "name": "Orange curaçao"
+   },
+   {
+    "measure": "1/2 tsp",
+    "name": "Grenadine"
+   },
+   {
+    "measure": "1 twist for garnish",
+    "name": "Orange peel"
+   }
+  ],
+  "preparation": "Stir everything with ice and strain into a chilled cocktail glass. Garnish with an orange twist.",
+  "credit": {
+   "title": "15-09-26-RalfR-WLC-0090",
+   "author": "Ralf Roletschek",
+   "page": "https://commons.wikimedia.org/wiki/File:15-09-26-RalfR-WLC-0090.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "changes": "cropped",
+   "recipe": "https://en.wikipedia.org/wiki/El_Presidente_(cocktail)"
+  },
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/15-09-26-RalfR-WLC-0090.jpg/960px-15-09-26-RalfR-WLC-0090.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "name": "Golden Cadillac",
+  "glass": "Champagne saucer",
+  "ingredients": [
+   {
+    "measure": "30 ml",
+    "name": "Galliano"
+   },
+   {
+    "measure": "30 ml",
+    "name": "White crème de cacao"
+   },
+   {
+    "measure": "30 ml",
+    "name": "Cream"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled glass.",
+  "credit": {
+   "title": "Golden Cadillac",
+   "author": "CocktailStevee",
+   "page": "https://commons.wikimedia.org/wiki/File:Golden_Cadillac.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "changes": "cropped",
+   "recipe": "https://de.wikipedia.org/wiki/Golden_Cadillac"
+  },
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Golden_Cadillac.jpg/960px-Golden_Cadillac.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "name": "Hurricane",
+  "glass": "Hurricane glass",
+  "ingredients": [
+   {
+    "measure": "45 ml",
+    "name": "Dark rum"
+   },
+   {
+    "measure": "45 ml",
+    "name": "White rum"
+   },
+   {
+    "measure": "30 ml",
+    "name": "Passion fruit syrup"
+   },
+   {
+    "measure": "30 ml",
+    "name": "Lemon juice"
+   }
+  ],
+  "preparation": "Shake everything with ice and pour into the glass over fresh ice. Garnish with an orange slice and a cherry if you like.",
+  "credit": {
+   "title": "Hurricane at Two Friends Bar in Key West, Florida",
+   "author": "Steven Miller",
+   "page": "https://commons.wikimedia.org/wiki/File:Hurricane_at_Two_Friends_Bar_in_Key_West,_Florida.jpg",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "changes": "cropped",
+   "recipe": "https://en.wikipedia.org/wiki/Hurricane_(cocktail)"
+  },
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Hurricane_at_Two_Friends_Bar_in_Key_West%2C_Florida.jpg/960px-Hurricane_at_Two_Friends_Bar_in_Key_West%2C_Florida.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "name": "Lynchburg Lemonade",
+  "glass": "Collins glass",
+  "ingredients": [
+   {
+    "measure": "1 1/4 oz",
+    "name": "Tennessee whiskey"
+   },
+   {
+    "measure": "3/4 oz",
+    "name": "Triple sec"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Sour mix"
+   },
+   {
+    "measure": "2 oz",
+    "name": "Lemon-lime soda"
+   },
+   {
+    "measure": "1 wedge for garnish",
+    "name": "Lemon"
+   }
+  ],
+  "preparation": "Shake the whiskey, orange liqueur and sour mix with ice and strain into an ice-filled glass. Top with the lemon-lime soda and stir. Garnish with a lemon wedge.",
+  "credit": {
+   "title": "Lynchburg Lemonade, Grindhouse Killer Burgers, Atlanta GA",
+   "author": "John Phelan",
+   "page": "https://commons.wikimedia.org/wiki/File:Lynchburg_Lemonade,_Grindhouse_Killer_Burgers,_Atlanta_GA.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "changes": "cropped",
+   "recipe": "https://en.wikipedia.org/wiki/Lynchburg_lemonade"
+  },
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Lynchburg_Lemonade%2C_Grindhouse_Killer_Burgers%2C_Atlanta_GA.jpg/960px-Lynchburg_Lemonade%2C_Grindhouse_Killer_Burgers%2C_Atlanta_GA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "name": "Negroni Sbagliato",
+  "glass": "Old-fashioned glass",
+  "ingredients": [
+   {
+    "measure": "30 ml",
+    "name": "Campari"
+   },
+   {
+    "measure": "30 ml",
+    "name": "Sweet vermouth"
+   },
+   {
+    "measure": "30 ml",
+    "name": "Sparkling wine"
+   },
+   {
+    "measure": "1 slice for garnish",
+    "name": "Orange"
+   }
+  ],
+  "preparation": "Fill the glass with ice, add everything and stir gently. Garnish with an orange slice.",
+  "credit": {
+   "title": "Negroni sbagliato",
+   "author": "Wine Dharma",
+   "page": "https://commons.wikimedia.org/wiki/File:Negroni_sbagliato.jpg",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "changes": "cropped",
+   "recipe": "https://it.wikipedia.org/wiki/Negroni_sbagliato"
+  },
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Negroni_sbagliato.jpg/960px-Negroni_sbagliato.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "name": "Piscola",
+  "glass": "Highball glass",
+  "ingredients": [
+   {
+    "measure": "60 ml",
+    "name": "Pisco"
+   },
+   {
+    "measure": "120 ml",
+    "name": "Cola"
+   },
+   {
+    "measure": "1 slice for garnish",
+    "name": "Lemon"
+   }
+  ],
+  "preparation": "Fill the glass with ice, add the pisco and top with the cola. Garnish with a lemon slice.",
+  "credit": {
+   "title": "Piscola",
+   "author": "Antoine",
+   "page": "https://commons.wikimedia.org/wiki/File:Piscola.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "changes": "cropped",
+   "recipe": "https://es.wikipedia.org/wiki/Piscola"
+  },
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Piscola.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+ },
+ {
+  "name": "Queens",
+  "glass": "Cocktail glass",
+  "ingredients": [
+   {
+    "measure": "45 ml",
+    "name": "Gin"
+   },
+   {
+    "measure": "22.5 ml",
+    "name": "Sweet vermouth"
+   },
+   {
+    "measure": "22.5 ml",
+    "name": "Dry vermouth"
+   },
+   {
+    "measure": "30 ml",
+    "name": "Pineapple juice"
+   }
+  ],
+  "preparation": "Shake everything with ice and strain into a chilled cocktail glass.",
+  "credit": {
+   "title": "Queens (cocktail)",
+   "author": "Arnaud 25",
+   "page": "https://commons.wikimedia.org/wiki/File:Queens_(cocktail).jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "changes": "cropped",
+   "recipe": "https://en.wikipedia.org/wiki/Queens_(cocktail)"
+  },
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Queens_%28cocktail%29.jpg/960px-Queens_%28cocktail%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "name": "Rebujito",
+  "glass": "Highball glass",
+  "ingredients": [
+   {
+    "measure": "60 ml",
+    "name": "Dry sherry"
+   },
+   {
+    "measure": "120 ml",
+    "name": "Lemon-lime soda"
+   },
+   {
+    "measure": "1 sprig for garnish",
+    "name": "Mint"
+   }
+  ],
+  "preparation": "Fill the glass with ice, add the sherry and top with the lemon-lime soda. Stir gently and garnish with mint.",
+  "credit": {
+   "title": "Course -1- Rebujito (cropped)",
+   "author": "City Foodsters",
+   "page": "https://commons.wikimedia.org/wiki/File:Course_-1-_Rebujito_(cropped).jpg",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "changes": "cropped",
+   "recipe": "https://en.wikipedia.org/wiki/Rebujito"
+  },
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Course_-1-_Rebujito_%28cropped%29.jpg/960px-Course_-1-_Rebujito_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "name": "Swimming Pool",
+  "glass": "Hurricane glass",
+  "ingredients": [
+   {
+    "measure": "40 ml",
+    "name": "White rum"
+   },
+   {
+    "measure": "20 ml",
+    "name": "Vodka"
+   },
+   {
+    "measure": "10 ml",
+    "name": "Blue curaçao"
+   },
+   {
+    "measure": "20 ml",
+    "name": "Coconut cream"
+   },
+   {
+    "measure": "10 ml",
+    "name": "Cream"
+   },
+   {
+    "measure": "40 ml",
+    "name": "Pineapple juice"
+   },
+   {
+    "measure": "1 slice for garnish",
+    "name": "Pineapple"
+   }
+  ],
+  "preparation": "Shake everything except the blue curaçao with ice. Strain into a glass filled with crushed ice and let the blue curaçao run in slowly. Garnish with a pineapple slice.",
+  "credit": {
+   "title": "Swimming Pool (Cocktail)",
+   "author": "Martin Asche",
+   "page": "https://commons.wikimedia.org/wiki/File:Swimming_Pool_(Cocktail).jpg",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "changes": "cropped",
+   "recipe": "https://de.wikipedia.org/wiki/Swimming_Pool_(Cocktail)"
+  },
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Swimming_Pool_%28Cocktail%29.jpg/960px-Swimming_Pool_%28Cocktail%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "name": "Terremoto",
+  "glass": "Highball glass",
+  "ingredients": [
+   {
+    "measure": "240 ml",
+    "name": "White wine"
+   },
+   {
+    "measure": "1 scoop",
+    "name": "Pineapple ice-cream"
+   },
+   {
+    "measure": "1 1/2 tsp",
+    "name": "Grenadine"
+   }
+  ],
+  "preparation": "Pour the cold, sweet young white wine into a large glass. Add the scoop of ice cream and drizzle the grenadine over it. Stir a little before drinking.",
+  "credit": {
+   "title": "Típico Terremoto (trago)",
+   "author": "Mariel.loyola",
+   "page": "https://commons.wikimedia.org/wiki/File:T%C3%ADpico_Terremoto_(trago).jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "changes": "cropped",
+   "recipe": "https://es.wikipedia.org/wiki/Terremoto_(bebida)"
+  },
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/T%C3%ADpico_Terremoto_%28trago%29.jpg/960px-T%C3%ADpico_Terremoto_%28trago%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ {
+  "name": "Tinto de Verano",
+  "glass": "Highball glass",
+  "ingredients": [
+   {
+    "measure": "120 ml",
+    "name": "Red wine"
+   },
+   {
+    "measure": "120 ml",
+    "name": "Lemon-lime soda"
+   },
+   {
+    "measure": "1 slice for garnish",
+    "name": "Lemon"
+   }
+  ],
+  "preparation": "Fill the glass with ice, add the wine and the soda and stir gently. Garnish with a lemon slice.",
+  "credit": {
+   "title": "Tinto de verano",
+   "author": "Arkangel from Granada, España",
+   "page": "https://commons.wikimedia.org/wiki/File:Tinto_de_verano.jpg",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "changes": "cropped",
+   "recipe": "https://en.wikipedia.org/wiki/Tinto_de_verano"
+  },
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Tinto_de_verano.jpg/960px-Tinto_de_verano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ }
+]
