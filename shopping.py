@@ -119,7 +119,8 @@ def _amount(name, measure, ingredient, kind):
     if ingredient.key == "Ice":
         return "as_needed", 0, True
 
-    solid = ingredient.key in ("Chocolate", "Fresh Fruit") or "instant" in low
+    # אותו כלל כמו ב-flavor_engine: סירופ שוקולד ומיץ אבטיח הם נוזלים
+    solid = ingredient.key in ("Chocolate", "Fresh Fruit") and not re.search(r"syrup|juice", name, re.I) or "instant" in low
     weight = re.search(rf"({fe._NUM})\s*(gr|lb|oz)\b", low)
     if weight and (weight.group(2) != "oz" or solid):
         return "g", fe._number(weight.group(1)) * {"gr": 1, "lb": 450, "oz": 28}[weight.group(2)], False

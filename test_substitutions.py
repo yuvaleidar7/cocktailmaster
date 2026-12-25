@@ -140,8 +140,9 @@ def test_answer_formats(client, ai, text, expected):
 
 
 @pytest.mark.parametrize("text", ["", "Sure, mango is great!", "VERDICT: MAYBE\nWHY: Hmm", "VERDICT: YES"])
-def test_unclear_answer_is_a_503_and_costs_nothing(client, ai, monkeypatch, text):
-    monkeypatch.setattr(app_module, "AI_BUDGET", security.Limit(1, 86_400))
+def test_unclear_answer_is_a_503_and_counts(client, ai, monkeypatch, text):
+    """הספק ענה והמכסה שלו נוצלה, גם אם אין מה להציג"""
+    monkeypatch.setattr(app_module, "AI_BUDGET", security.Limit(2, 86_400))
     ai(text)
     assert client.post(PATH, json=ask()).status_code == 503
     ai(GOOD)

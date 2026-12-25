@@ -204,9 +204,11 @@ const Planner = (() => {
         const clean = pours.filter(ml => Math.abs(ml - roundMl(ml)) < 0.01).length;
         if (clean * 2 > pours.length) return 1;
         if (error(1) <= GOOD_ERROR) return 1;
+        // בכמות גדולה 5 מ"ל זניחים, ולכן מותר פחות שינוי. אחרת 4 ו-5 מנות היו מקבלות אותן כמויות
+        const maxResize = MAX_RESIZE * Math.min(1, 60 / Math.max(...pours));
         let best = 1, bestCost = error(1);
         for (const ml of pours) {
-            const from = Math.ceil(ml * (1 - MAX_RESIZE) / STEP_ML), to = Math.floor(ml * (1 + MAX_RESIZE) / STEP_ML);
+            const from = Math.ceil(ml * (1 - maxResize) / STEP_ML), to = Math.floor(ml * (1 + maxResize) / STEP_ML);
             for (let steps = from; steps <= to; steps += 1) {
                 const scale = steps * STEP_ML / ml;
                 const cost = error(scale) + Math.abs(scale - 1) / 4;  // עדיף שינוי קטן
@@ -398,7 +400,7 @@ const Planner = (() => {
         if (kind === 'citrus' || kind === 'fruit') return String(wholeFruit(amounts, item));
         if (kind === 'egg') return String(Math.max(1, roundUp((amounts.piece || 0) + Math.max(amounts.yolk || 0, amounts.white || 0))));
         if (PACKS[kind]) return packs(amounts, PACKS[kind]);
-        let ml = amounts.ml || 0;
+        let ml = (amounts.ml || 0) + (amounts.g || 0);  // מחית פרי נשקלת, וגרם אחד הוא בערך מ"ל
         for (const [unit, small] of Object.entries(SMALL_ML)) ml += (amounts[unit] || 0) * small;
         ml += (amounts.tsp || 0) * 5;
         return formatBottles(pickBottles(ml, BOTTLE_SIZES[kind] || BOTTLE_SIZES.other));

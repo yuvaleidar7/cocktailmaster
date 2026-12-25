@@ -449,6 +449,26 @@ footer .link { display: inline-flex; align-items: center; color: inherit; }
 .bone, .skeleton .photo { animation: breathe 1.4s ease-in-out infinite alternate; }
 @keyframes breathe { to { opacity: .45; } }
 
+/* הטעמים נבנים ב-script.js. המקום שמור מראש, כדי שהדף לא יקפוץ */
+#sliders { min-height: 284px; }
+#presets { min-height: 96px; align-content: flex-start; }
+@media (max-width: 490px), (min-width: 901px) and (max-width: 1000px) { #presets { min-height: 148px; } }
+@media (max-width: 365px) { #presets { min-height: 200px; } }
+
+/* ---------- הדפסה: רק המתכונים, או רק רשימת הקניות כשהיא פתוחה ---------- */
+@media print {
+    .actions, .hero, .bar, .run, .amounts, .note, .more, .more-status, .stale-box, #changeFilters, .add-plan, footer, .swap-pop, .close { display: none !important; }
+    .dialog-head, .dialog-foot { position: static; }
+    .photo { position: relative; top: 0; }  /* התגית ממוקמת לפי התמונה */
+    .shop li, .photo { break-inside: avoid; }
+    #planner .button, #planner .link { display: none; }
+    .layout { display: block; }
+    * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    body:has(dialog[open]) { overflow: visible; }
+    body:has(#planner[open]) > :not(#planner) { display: none !important; }
+    #planner[open] { position: absolute; inset: 0 auto auto 0; width: 100%; max-width: none; max-height: none; margin: 0; overflow: visible; }
+}
+
 /* ---------- דף שגיאה ---------- */
 .error-page { min-height: 100dvh; display: grid; align-content: center; background: var(--lemon); }
 .error-page h1 { font-size: clamp(36px, 6vw, 60px); }
