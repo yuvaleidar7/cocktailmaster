@@ -170,7 +170,8 @@ def rare_ingredients():
         for item in drink["ingredients"]:
             if item["key"] in fe.SPECIAL:
                 names.setdefault(item["key"], set()).add(item["name"].lower())
-    return [{"name": key, "aliases": sorted(names[key] | set(RARE_WORDS.get(key, "").split(", ")) - {""})} for key in sorted(names)]
+    categories = {ingredient.key: ingredient.category for _, ingredient in fe._COMPILED}
+    return [{"name": key, "category": categories[key], "aliases": sorted(names[key] | set(RARE_WORDS.get(key, "").split(", ")) - {""})} for key in sorted(names)]
 
 
 def _match(drink, owned):
@@ -258,12 +259,23 @@ def _own_notice(owned, total, hidden):
     return ""
 
 
-def search(ingredients=(), flavors=None, offset=0, limit=PAGE, focus="balanced", mode="plan", familiarity="any"):
+# סידור התוצאות לפי בקשת המשתמש. מספר המצרכים הוא מה שכתוב בכרטיס, ובשוויון נשמר סדר ההתאמה
+SORTS = {
+    "match": None,
+    "fewest": lambda d: len(d["ingredients"]),
+    "most": lambda d: -len(d["ingredients"]),
+    "closest": lambda d: -(d["fit"] or 0),
+    "farthest": lambda d: d["fit"] or 0,
+}
+
+
+def search(ingredients=(), flavors=None, offset=0, limit=PAGE, focus="balanced", mode="plan", familiarity="any", sort="match"):
     """
     ingredients: שמות מרכיבים מהתפריט. flavors: {ציר: 1-10}, רק הטעמים שהמשתמש קבע (strong: 0 = בלי אלכוהול).
     focus: "balanced" (חצי-חצי), "ingredients" או "taste". משפיע רק כשנבחרו גם מצרכים וגם טעמים.
     mode: "plan" מציע גם משקאות שחסר להם משהו. "own" מחזיר רק מה שאפשר להכין עכשיו, גם אם זה פחות מחמישה.
     familiarity: "any", "known" (מוכרים) או "rare" (פחות מוכרים), לפי popularity.py.
+    sort: מפתח מ-SORTS. משנה רק את הסדר, לא אילו משקאות מופיעים. ה-"extra" תמיד נשארים אחרונים.
     מצרך נדיר לא פוסל משקה אלא מוריד לו ציון, ולמשקה כזה יש גם גרסה יומיומית ב-"versions".
     מחזיר {"total", "ready", "notice", "spirits", "results"}, מהמתאים ביותר ומטה.
     כל בחירה מחזירה לפחות חמישה משקאות: כשאין מספיק, מוסיפים בסוף את הקרובים ביותר ("extra").
@@ -333,6 +345,9 @@ def search(ingredients=(), flavors=None, offset=0, limit=PAGE, focus="balanced",
         left_out = fitting - len(using)
     if not dry:  # משקאות בלי אלכוהול יש מעט, אז שם מציעים את כולם
         extra = extra[:max(0, PAGE - len(using))]
+    if SORTS[sort]:
+        using.sort(key=SORTS[sort])
+        extra.sort(key=SORTS[sort])
     found = using + extra
     for drink in found:
         for version in (drink, *drink["versions"].values()):
