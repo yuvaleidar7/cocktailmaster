@@ -1,7 +1,8 @@
 # build_catalog.py
 """
 בונה את cocktails.json, הקטלוג שהאפליקציה טוענת, מכמה מקורות:
-  1. iba_cocktails_flavors_en.csv  - המתכונים הרשמיים של IBA (גוברים בכפילות)
+  1. iba_cocktails_flavors_en.csv  - המצרכים והכמויות הרשמיים של IBA (גוברים בכפילות).
+                                     הוראות ההכנה הן בניסוח שלנו, מתוך iba_preparations.json, ולא הטקסט של אתר IBA.
   2. kaggle_cocktails.csv          - https://www.kaggle.com/datasets/aadyasingh55/cocktails (Apache 2.0)
   3. kaggle_cocktails_photos.csv   - עוד משקאות עם תמונות ברורות, שנבחרו ידנית מתוך
                                      https://www.kaggle.com/datasets/filipkin/cocktails-and-ingredients-dataset (MIT)
@@ -87,12 +88,18 @@ def parse_iba(blob):
 
 
 def load_iba():
+    steps = json.loads((ROOT / "iba_preparations.json").read_text(encoding="utf-8"))
     with open(ROOT / "iba_cocktails_flavors_en.csv", encoding="utf-8-sig") as f:
         for row in csv.DictReader(f):
+            name = row["Cocktail Name"]
+            if slug(name) in DROPPED:
+                continue
+            if name not in steps:
+                raise ValueError(f"no steps in iba_preparations.json: {name}")
             yield {
-                "name": row["Cocktail Name"], "source": "IBA", "glass": "",
+                "name": name, "source": "IBA", "glass": "",
                 "ingredients": parse_iba(row["Ingredients"]),
-                "preparation": row["Preparation"].strip(),
+                "preparation": steps[name],
             }
 
 
