@@ -21,8 +21,9 @@ const Planner = (() => {
     };
     // כמה מכיל כל מה שלא נמכר בבקבוק
     const PACKS = {
-        pack: { one: 'pack', many: 'packs', g: 500, tsp: 40, piece: 20, stick: 10, pod: 30, ml: 2000 },
-        berry: { one: 'pack', many: 'packs', g: 250, ml: 250, piece: 20, slice: 60 },
+        pack: { one: 'pack', many: 'packs', package: 1, g: 500, tsp: 40, piece: 20, stick: 10, pod: 30, ml: 2000 },
+        spice: { one: 'pack', many: 'packs', g: 50, piece: 200, stick: 10, pod: 30, tsp: 15, ml: 75 },
+        berry: { one: 'pack', many: 'packs', g: 250, ml: 400, piece: 20, slice: 60 },
         herb: { one: 'bunch', many: 'bunches', sprig: 10, leaf: 40 },
         jar: { one: 'jar', many: 'jars', piece: 30, ml: 200, slice: 30 },
         root: { one: 'piece', many: 'pieces', piece: 1, slice: 20, chunk: 5, ml: 60 },
@@ -34,6 +35,7 @@ const Planner = (() => {
     const PINEAPPLE_ML = 800;  // ב-flavor_engine היחידה של אננס היא קובייה אחת ולא פרי שלם
     const MAX_SERVINGS = 99;  // ברירת המחדל היא תמיד מנה אחת, והמשתמש יכול לבחור 2-99
     const PLAN_VERSION = 1;
+    const PLAIN_COUNT = new Set(['piece', 'yolk', 'white']);  // "2" ולא "2 yolks": במתכון המילה כבר בשם
     const PLURALS = { dash: 'dashes', pinch: 'pinches', leaf: 'leaves' };
 
     // ---------- מספרים וטקסט ----------
@@ -59,7 +61,7 @@ const Planner = (() => {
         if (unit === 'ml') return formatMl(amount);
         if (unit === 'g') return `${number(amount)} g`;
         if (unit === 'tsp') return `${number(amount)} tsp`;
-        if (unit === 'piece') return number(amount);
+        if (PLAIN_COUNT.has(unit)) return number(amount);
         if (amount <= 1) return `${number(amount)} ${unit}`;
         return `${number(amount)} ${PLURALS[unit] || `${unit}s`}`;
     }
@@ -76,6 +78,23 @@ const Planner = (() => {
         return clampServings(servings) / recipe.yield;
     }
 
+    // "1 cup crushed" פי 3 -> "3 cups crushed". טקסט בלי מספר בתחילתו לא משתנה
+    function scaleText(text, factor) {
+        if (Math.abs(factor - 1) < 1e-9) return text;
+        const value = part => {
+            const [top, bottom = 1] = part.split('/');
+            return top / bottom * factor;
+        };
+        let count = 0;
+        const scaled = text.replace(/^(about )?(\d+(?:\.\d+|\/\d+)?)(?:-(\d+))?(?![\d.])/, (_, about = '', from, to) => {
+            count = value(to || from);
+            const range = to ? `${fraction(value(from))}-${fraction(count)}` : fraction(count);
+            return about + range;
+        });
+        if (count > 1) return scaled.replace(/\b(cup|cube)\b/, '$1s').replace(/\bglass\b/, 'glasses');
+        return scaled;
+    }
+
     // שורות באותו סדר כמו במתכון. מה שאין לו מספר נשאר בנוסח המקורי
     function scaleRecipe(recipe, servings) {
         const factor = scaleFactor(recipe, servings);
@@ -83,7 +102,7 @@ const Planner = (() => {
             const line = { name: item.name, amount: item.amount * factor, unit: item.unit, approx: item.approx };
             if (item.unit === 'as_needed' || item.unit === 'unknown') {
                 line.amount = 0;
-                line.text = item.text || 'as needed';
+                line.text = scaleText(item.text || 'as needed', factor);
             } else {
                 line.text = formatAmount(item.unit, line.amount);
                 if (item.approx) line.text = `about ${line.text}`;
@@ -116,29 +135,37 @@ const Planner = (() => {
         return `${whole}${best[1]}`;
     }
 
+    // לפי מה שכתוב ולא לפי המספר המדויק: 1.05 מוצג כ-"1", ולכן "1 part"
+    const isPlural = text => !/^(?:0|1|[⅛¼⅓½⅔¾])$/.test(text);
+
     function formatOz(ml) {
         if (ml >= OZ_ML / 4 - 0.01) return `${fraction(ml / OZ_ML)} oz`;
         return formatSpoon(ml);
     }
 
     function formatSpoon(ml) {
-        if (ml >= TSP_ML / 8) return `${fraction(Math.max(ml / TSP_ML, 0.25))} tsp`;
+        if (ml >= TSP_ML * 0.19) return `${fraction(Math.max(ml / TSP_ML, 0.25))} tsp`;
+        if (ml >= TSP_ML / 10) return '⅛ tsp';
         return 'a dash';
     }
 
     function formatParts(ml, partMl) {
         const text = fraction(ml / partMl);
-        if (ml / partMl > 1.1) return `${text} parts`;
-        return `${text} part`;
+        return `${text} ${isPlural(text) ? 'parts' : 'part'}`;
     }
 
     // "½" ולא "0.5". כמות זעירה ממתכון של קנקן היא קמצוץ
     function formatCount(unit, amount) {
         if (unit === 'g') return formatAmount(unit, amount);
-        if (unit === 'tsp' && amount < 0.1) return 'a pinch';
-        const text = fraction(Math.max(amount, 0.25));
-        if (unit === 'piece') return text;
-        if (amount <= 1) return `${text} ${unit}`;
+        if (unit === 'tsp') {
+            if (amount < 0.1) return 'a pinch';
+            if (amount < 0.19) return '⅛ tsp';
+            return `${fraction(Math.max(amount, 0.25))} tsp`;
+        }
+        // פחות מרבע חבילה או קליפה: אומרים שזה פחות, ולא מעגלים כלפי מעלה
+        const text = amount < 0.2 ? 'less than ¼' : fraction(Math.max(amount, 0.25));
+        if (PLAIN_COUNT.has(unit)) return text;
+        if (!isPlural(text) || amount < 0.2) return `${text} ${unit}`;
         return `${text} ${PLURALS[unit] || `${unit}s`}`;
     }
 
@@ -173,6 +200,9 @@ const Planner = (() => {
             return Math.max(...changes) / Math.min(...changes) - 1;
         };
         if (pours.length < 2) return 1;
+        // רוב הכמויות כבר עגולות: משאירים את המשקה כמו במקור, ורק הכמות החריגה מתעגלת
+        const clean = pours.filter(ml => Math.abs(ml - roundMl(ml)) < 0.01).length;
+        if (clean * 2 > pours.length) return 1;
         if (error(1) <= GOOD_ERROR) return 1;
         let best = 1, bestCost = error(1);
         for (const ml of pours) {
@@ -201,18 +231,28 @@ const Planner = (() => {
      * lines: טקסט לכל מצרך, באותו סדר כמו במתכון. part: כמה מ"ל הוא חלק אחד, למספר המנות שנבחר (0 = אין).
      * ליקר ביתי מוצג תמיד כהכנה שלמה, כי אין לו מספר מנות.
      */
+    // פרי שלם וקוביות סוכר סופרים: "Lime: 1" ולא "about 28 ml"
+    function countWhole(item, amount) {
+        const text = amount < 0.2 ? 'less than ¼' : fraction(amount);
+        if (item.kind === 'citrus') return text;
+        return `${text} ${isPlural(text) ? 'cubes' : 'cube'}`;
+    }
+
     function recipeAmounts(recipe, servings, unit) {
         let count = servings;
         if (recipe.yield_unit === 'batch') count = 1;
         const factor = scaleFactor(recipe, count);
         let base = 0;
         if (unit === 'parts') {
-            base = partSize(recipe.items.map(item => ({ ml: pourMl(item), approx: item.approx })));
+            base = partSize(recipe.items.filter(item => !item.whole).map(item => ({ ml: pourMl(item), approx: item.approx })));
         }
-        const exact = recipe.items.filter(item => !item.approx).map(item => pourMl(item) * factor);
+        const exact = recipe.items.filter(item => !item.approx && !item.whole).map(item => pourMl(item) * factor);
         const resize = resizeForRounding(exact);
         const lines = scaleRecipe(recipe, count).map((line, index) => {
             const item = recipe.items[index], ml = pourMl(item);
+            if (item.whole) return countWhole(item, item.whole * factor);
+            const plain = /^(about )?([\d.]+) ml$/.exec(item.text);  // כמות משוערת שאין לה מספר במתכון, כמו סוכר בלאסי
+            if (!ml && !line.amount && plain) return (plain[1] || '') + (unit === 'oz' ? formatOz : formatPour)(plain[2] * factor);
             if (!ml && !line.amount) return line.text;
             let text;
             if (ml * factor >= MIN_PART_ML) text = formatPour(ml * factor * resize);
@@ -220,10 +260,11 @@ const Planner = (() => {
             else text = formatCount(line.unit, line.amount);
             if (ml && unit === 'oz') text = formatOz(ml * factor);
             else if (base && ml >= MIN_PART_ML && ml >= base / 4) text = formatParts(ml, base);
-            if (item.approx) text = `about ${text}`;
+            if (item.approx && !text.startsWith('less than')) text = `about ${text}`;
             return text;
         });
-        return { lines, part: roundMl(base * factor * resize) };
+        const size = base * factor * resize;
+        return { lines, part: size >= MIN_PART_ML ? roundMl(size) : Math.round(size * 2) / 2 };
     }
 
     // ---------- חיבור כל המשקאות ----------
@@ -235,10 +276,12 @@ const Planner = (() => {
                 const key = item.name.toLowerCase();
                 if (!byName.has(key)) {
                     byName.set(key, { name: item.name, kind: item.kind, bar: item.bar, piece_ml: item.piece_ml,
-                        amounts: {}, approx: false, asNeeded: false, check: [], drinks: [] });
+                        amounts: {}, approx: false, asNeeded: false, optional: true, hint: '', check: [], drinks: [] });
                 }
                 const total = byName.get(key);
                 if (!total.drinks.includes(drink.name)) total.drinks.push(drink.name);
+                total.optional = total.optional && Boolean(item.optional);  // מספיק משקה אחד שצריך את זה
+                total.hint = total.hint || item.hint || '';
                 if (item.unit === 'unknown') {
                     total.check.push({ drink: drink.name, text: item.text });
                 } else if (item.unit === 'as_needed') {
@@ -255,7 +298,7 @@ const Planner = (() => {
     // overrides: { שם: true/false }, מה שהמשתמש סימן בתכנון. גובר על הבר, ולא משנה אותו
     function isOwned(item, bar, overrides) {
         if (Object.hasOwn(overrides, item.name)) return overrides[item.name];
-        if (item.kind === 'staple') return true;  // מים, מלח ופלפל: יש בכל בית
+        if (item.kind === 'staple' || item.kind === 'ice') return true;  // מים, מלח, פלפל וקרח: מניחים שיש בכל בית
         return item.bar.some(name => bar.has(name));
     }
 
@@ -271,7 +314,11 @@ const Planner = (() => {
     // ---------- כמות מדויקת ----------
     function formatExact(item) {
         const parts = Object.entries(item.amounts).map(([unit, amount]) => {
-            if (unit !== 'ml') return formatAmount(unit, amount);
+            if (unit === 'yolk' || unit === 'white') {
+                const count = formatCount(unit, amount);
+                return `${count} ${unit}${amount >= 0.2 && isPlural(count) ? 's' : ''}`;
+            }
+            if (unit !== 'ml') return formatCount(unit, amount);
             const ml = formatMl(roundUp(amount / STEP_ML) * STEP_ML);  // בקנייה מעגלים למעלה, שלא יחסר
             if (item.kind === 'citrus') return `${ml} juice`;
             return ml;
@@ -281,7 +328,7 @@ const Planner = (() => {
             return 'check the amount';
         }
         let text = parts.join(' + ');
-        if (item.approx) text = `about ${text}`;
+        if (item.approx && !text.startsWith('less than')) text = `about ${text}`;
         return text;
     }
 
@@ -349,7 +396,7 @@ const Planner = (() => {
         if (kind === 'staple') return formatExact(item);
         if (kind === 'ice') return '1 bag';
         if (kind === 'citrus' || kind === 'fruit') return String(wholeFruit(amounts, item));
-        if (kind === 'egg') return String(Math.max(1, roundUp(amounts.piece || 0)));
+        if (kind === 'egg') return String(Math.max(1, roundUp((amounts.piece || 0) + Math.max(amounts.yolk || 0, amounts.white || 0))));
         if (PACKS[kind]) return packs(amounts, PACKS[kind]);
         let ml = amounts.ml || 0;
         for (const [unit, small] of Object.entries(SMALL_ML)) ml += (amounts[unit] || 0) * small;
@@ -370,6 +417,26 @@ const Planner = (() => {
         }, 0);
     }
 
+    // "2 servings and 1 batch"
+    function totalLabel(plan) {
+        const servings = totalServings(plan);
+        const batches = plan.reduce((sum, drink) => (drink.yield_unit === 'batch' ? sum + drink.servings : sum), 0);
+        const parts = [];
+        if (servings) parts.push(`${servings} serving${servings === 1 ? '' : 's'}`);
+        if (batches) parts.push(`${batches} batch${batches === 1 ? '' : 'es'}`);
+        return parts.join(' and ');
+    }
+
+    // "optional, or plain": מה שכדאי לדעת לפני שקונים
+    function itemNote(item) {
+        return [item.optional && 'optional', item.hint].filter(Boolean).join(', ');
+    }
+
+    const itemName = item => {
+        const note = itemNote(item);
+        return note ? `${item.name} (${note})` : item.name;
+    };
+
     function drinkName(drink) {
         if (drink.version === 'everyday') return `${drink.name} (everyday version)`;
         return drink.name;
@@ -387,14 +454,14 @@ const Planner = (() => {
     // טקסט נקי ל-WhatsApp ולפתקים: בלי Markdown ובלי טבלאות
     function buildText(plan, bar, overrides = {}, mode = 'exact') {
         const items = aggregate(plan), { need, have } = split(items, bar, overrides);
-        const lines = ['Cocktail shopping list', '', `Cocktails (${totalServings(plan)} servings):`];
+        const lines = ['Cocktail shopping list', '', `Cocktails (${totalLabel(plan)}):`];
         for (const drink of plan) lines.push(`- ${drinkLine(drink)}`);
         lines.push('', 'Need to buy:');
-        for (const item of need) lines.push(`- ${item.name}: ${formatItem(item, mode)}`);
+        for (const item of need) lines.push(`- ${itemName(item)}: ${formatItem(item, mode)}`);
         if (!need.length) lines.push('- Nothing, you have it all');
         if (have.length) {
             lines.push('', 'Already have:');
-            for (const item of have) lines.push(`- ${item.name}: ${formatExact(item)}`);
+            for (const item of have) lines.push(`- ${itemName(item)}: ${formatExact(item)}`);
         }
         const unclear = items.filter(item => item.check.length);
         if (unclear.length) {
@@ -411,11 +478,13 @@ const Planner = (() => {
         if (!isObject(item) || typeof item.name !== 'string' || !item.name) return null;
         if (typeof item.unit !== 'string' || typeof item.kind !== 'string') return null;
         if (!Number.isFinite(item.amount) || item.amount < 0 || !Array.isArray(item.bar)) return null;
-        let pieceMl = 0, volumeMl = 0, text = '';
+        let pieceMl = 0, volumeMl = 0, whole = 0, text = '', hint = '';
+        if (Number.isFinite(item.whole) && item.whole > 0) whole = item.whole;
+        if (typeof item.hint === 'string') hint = item.hint;
         if (Number.isFinite(item.volume_ml) && item.volume_ml > 0) volumeMl = item.volume_ml;
         if (Number.isFinite(item.piece_ml) && item.piece_ml > 0) pieceMl = item.piece_ml;
         if (typeof item.text === 'string') text = item.text;
-        return { name: item.name, unit: item.unit, kind: item.kind, amount: item.amount, piece_ml: pieceMl, volume_ml: volumeMl, text,
+        return { name: item.name, unit: item.unit, kind: item.kind, amount: item.amount, piece_ml: pieceMl, volume_ml: volumeMl, whole, text, hint, optional: Boolean(item.optional),
             approx: Boolean(item.approx), bar: item.bar.filter(name => typeof name === 'string') };
     }
 
@@ -455,7 +524,7 @@ const Planner = (() => {
         return { plan: saved.plan.map(cleanDrink).filter(Boolean), overrides };
     }
 
-    return { BOTTLE_SIZES, PACKS, MAX_SERVINGS, UNITS, clampServings, scaleRecipe, recipeAmounts, formatMl, roundMl, aggregate, split, formatExact, formatRounded,
+    return { BOTTLE_SIZES, PACKS, MAX_SERVINGS, UNITS, clampServings, scaleRecipe, recipeAmounts, formatMl, roundMl, aggregate, isOwned, split, itemNote, totalLabel, formatExact, formatRounded,
         formatItem, pickBottles, formatBottles, totalServings, drinkName, drinkLine, buildText, serialize, parse };
 })();
 

@@ -64,8 +64,8 @@ def test_volumes_become_ml(measure, ml):
     ("Angostura bitters", "2 dashes", ("Bitters", "dash", 2)),
     ("Mint leaves", "6-8 pcs", ("Mint", "leaf", 7)),
     ("Mint sprigs", "4", ("Mint", "sprig", 4)),
-    ("Egg white", "1", ("Egg", "piece", 1)),
-    ("Egg white", "30ml", ("Egg", "piece", 1)),
+    ("Egg white", "1", ("Egg", "white", 1)),
+    ("Egg white", "30ml", ("Egg", "white", 1)),
     ("Lemon", "1 slice for garnish", ("Lemon", "slice", 1)),
     ("Lemon peel", "1 twist of", ("Lemon", "peel", 1)),
     ("Lime", "Juice of 1/2", ("Lime", "ml", 14)),
@@ -232,3 +232,49 @@ def test_the_whole_catalog_works_in_planner_js():
     result = run_node("-e", script, input=json.dumps(plan))
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout) == {"kept": len(RAW), "bad": False}
+
+
+def test_ticking_another_bottle_never_hides_a_drink_you_can_make():
+    bar = [*BAR, "Vodka", "Coffee Liqueur"]
+    before = {d["name"] for d in api(ingredients=bar, mode="own", limit=60)["results"]}
+    after = api(ingredients=[*bar, "Tequila"], mode="own", limit=60)["results"]
+    assert before <= {d["name"] for d in after}
+
+
+def test_empty_own_list_says_when_the_group_is_the_reason():
+    bar = ["Vodka", "Coffee Liqueur", "Milk"]
+    empty = [f for f in ("known", "rare") if not api(ingredients=bar, mode="own", familiarity=f)["total"]]
+    assert empty and all("You can make" in api(ingredients=bar, mode="own", familiarity=f)["notice"] for f in empty)
+
+
+@pytest.mark.parametrize("word, name", [("bacardi", "White Rum"), ("jameson", "Whiskey"), ("arak", "Anise Liqueur"), ("sprite", "Lemon-Lime Soda")])
+def test_brands_lead_to_the_ingredient(word, name):
+    items = [i for c in catalog.ingredient_menu() for i in c["items"]]
+    assert name in [i["name"] for i in items if word in i["aliases"]]
+    assert set(catalog.SEARCH_WORDS) <= {i["name"] for i in items}
+
+
+def test_marshmallows_are_not_ice_and_optional_is_kept():
+    assert shopping.shop_line("Marshmallows", "a few")["name"] == "Marshmallows"
+    assert shopping.shop_line("Egg white (optional)", "1")["optional"]
+
+
+def test_ready_everyday_version_with_the_ticked_spirit_comes_first():
+    """הגרסה שמוצגת קובעת אם יש בה את האלכוהול שנבחר, ולא המתכון המקורי"""
+    for drink in catalog.COCKTAILS:
+        everyday = drink.get("_everyday")
+        if not everyday or everyday["_spirits"] == drink["_spirits"] or not everyday["_spirits"]:
+            continue
+        found = catalog.search(ingredients=sorted(everyday["_needed"]), limit=500)["results"]
+        place = next(i for i, d in enumerate(found) if d["name"] == drink["name"])
+        assert all(d["ready"] for d in found[:place]), drink["name"]
+
+
+def test_own_mode_does_not_credit_every_drink_to_the_spirit():
+    assert catalog.search(ingredients=["Gin", "Lemon Juice", "Sugar / Sugar Syrup"], mode="own")["spirits"] == []
+
+
+def test_undiluted_and_hot_drinks_are_not_watered_down():
+    drinks = {d["name"]: d for d in catalog.COCKTAILS}
+    assert drinks["Whisky Mac"]["abv"] > 28
+    assert drinks["Gin Fizz"]["abv"] < 20
