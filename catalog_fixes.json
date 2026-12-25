@@ -52,7 +52,6 @@
   "Suffering Bastard": {"replace": {"or in the original. S. Bastard mug": "or a mug"}},
   "IBA Tiki": {"measures": {"Gengibre Slice": "1 slice"}, "preparation": "Muddle a thin slice of ginger in a cocktail shaker, then add all the other ingredients. Shake vigorously with ice. Strain into a chilled glass filled with crushed ice."},
   "Penicillin": {"measures": {"fresh ginger": "2-3 slices"}, "replace": {"the Islay single malt whisky": "the smoky whiskey", "the single malt whisky": "the smoky whiskey"}},
-  "Grand Margarita": {"add": {"Salt": "for the rim"}, "replace": {"good quality sea salt": "salt"}},
 
   "ACID": {"preparation": "Pour the dark rum into the glass first, then the whiskey. Serve with a glass of cola on the side.", "why": "Two spirits only; the rum is an ordinary 40% rum"},
   "Affair": {"replace": {"Pour schnapps": "Pour strawberry schnapps"}},

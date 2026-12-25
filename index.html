@@ -3,12 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Cocktailmaster 2.0</title>
-    <meta name="description" content="Set the flavor you want, tick what is in your bar, and get cocktails that fit both.">
+    <title>Cocktailmaster: cocktails that fit your taste and your home bar</title>
+    <meta name="description" content="Pick the flavors you like and the bottles you have. Get five cocktails that fit, with full recipes in ml.">
+    <link rel="canonical" href="https://cocktailmaster.onrender.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Cocktailmaster">
+    <meta property="og:url" content="https://cocktailmaster.onrender.com/">
+    <meta property="og:title" content="Cocktailmaster: cocktails that fit your taste and your home bar">
+    <meta property="og:description" content="Pick the flavors you like and the bottles you have. Get five cocktails that fit, with full recipes in ml.">
+    <meta property="og:image" content="https://cocktailmaster.onrender.com/images/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A layered cocktail next to the words: What do you feel like drinking?">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=4">
+    <link rel="stylesheet" href="/style.css?v=5">
     <link rel="manifest" href="/manifest.json">
     <link rel="icon" href="/images/icon.png">
     <link rel="apple-touch-icon" href="/images/icon.png">
@@ -91,7 +102,7 @@
         <div class="results-head">
             <div>
                 <h2 id="resultsTitle" aria-live="polite">Your five cocktails</h2>
-                <p id="resultsNote"></p>
+                <p id="resultsNote" role="status"></p>
             </div>
         </div>
         <div class="grid" id="grid"></div>
@@ -104,10 +115,11 @@
 </main>
 
 <footer class="wrap">
-    <p>Recipes come from the International Bartenders Association and two Kaggle datasets, with photos from
-        TheCocktailDB. Flavor and alcohol levels are estimates. Please drink responsibly.</p>
+    <p>Recipes come from the International Bartenders Association and two Kaggle datasets, plus a few home-bar recipes, with photos from
+        TheCocktailDB, Wikimedia Commons and photographers credited on their recipe. Flavor and alcohol levels are estimates. Please drink responsibly.</p>
     <div class="footer-links">
         <button type="button" class="link" id="openAbout">About this app</button>
+        <a class="link" href="https://iba-world.com/cocktails/all-cocktails/">IBA cocktails</a>
         <a class="link" href="https://www.kaggle.com/datasets/aadyasingh55/cocktails">Cocktails dataset</a>
         <a class="link" href="https://www.kaggle.com/datasets/filipkin/cocktails-and-ingredients-dataset">Cocktails and Ingredients dataset</a>
         <a class="link" href="https://www.thecocktaildb.com">TheCocktailDB</a>
@@ -141,10 +153,15 @@
             of alcohol are strictly at the user's own risk. Please drink responsibly (legal drinking age applies).
             The app developer bears no responsibility for any damage, injury, intoxication, or any other issue
             resulting from reliance on this app.</p>
+        <p class="disclaimer"><strong>Privacy:</strong> When you search, the app may record the flavors and ingredients
+            you picked in PostHog, an analytics service, under a random ID that is dropped when you close the tab. It does
+            not send your name or IP address there. “Ask the bartender” sends your flavors, the matching recipe and what
+            you still need for it to Groq, an AI service. If something breaks, a technical report without your choices or IP
+            address may go to Sentry, an error-tracking service. Your choices are also saved in this browser.</p>
         <button type="button" class="button" id="closeWelcome">Got it, let's drink</button>
     </div>
 </dialog>
 
-<script src="/script.js?v=4"></script>
+<script src="/script.js?v=6"></script>
 </body>
 </html>

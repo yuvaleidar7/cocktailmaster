@@ -127,6 +127,11 @@ _ALCOHOLIC = {ingredient.key for _, ingredient in fe._COMPILED if ingredient.abv
 _KNOWN = {ingredient.key for _, ingredient in fe._COMPILED}
 
 
+def known_ingredients(names):
+    """רק השמות שקיימים בתפריט, בלי כל טקסט אחר שנשלח לשרת"""
+    return sorted(set(names) & _KNOWN)
+
+
 def _names(keys):
     keys = sorted(keys)
     return keys[0] if len(keys) == 1 else f"{', '.join(keys[:-1])} and {keys[-1]}"
