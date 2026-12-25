@@ -256,6 +256,12 @@ test('a recipe that is already round keeps its original amounts', () => {
     assert.deepEqual(at(2), ['100 ml', '50 ml', '25 ml', '30 ml']);
 });
 
+test('one more serving always means more to pour', () => {
+    const items = [45, 22.5, 2.5].map((ml, i) => line(`P${i}`, 'spirit', 'ml', ml));
+    const rum = servings => parseFloat(Planner.recipeAmounts({ yield: 1, yield_unit: 'serving', items }, servings, 'ml').lines[0]);
+    for (let servings = 1; servings < 20; servings += 1) assert.ok(rum(servings + 1) > rum(servings), `${servings} servings`);
+});
+
 test('whole fruit, sugar cubes and ice are counted, and scale with the servings', () => {
     const items = [line('Lime', 'citrus', 'ml', 28, { whole: 1, approx: true }), line('Sugar', 'pack', 'g', 4, { whole: 1 }),
         line('Ice', 'ice', 'as_needed', 0, { text: '1 cup crushed' }), line('Ice', 'ice', 'as_needed', 0, { text: '4-5' })];

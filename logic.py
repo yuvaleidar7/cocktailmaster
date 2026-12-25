@@ -613,20 +613,21 @@ _ADJUST = {
 
 def _drink_facts(drink, targets):
     """העובדות על משקה אחד. הקוד מחשב אותן, כדי שהמודל רק ינסח ולא יסיק לבד."""
-    amounts = {}
+    # בלי כמויות: הן כתובות בכרטיס לפי מספר המנות שנבחר, ובמתכון המקורי הן לפעמים לקנקן שלם
+    names = {}
     for item in drink["ingredients"]:
-        if item["key"]:
-            amounts.setdefault(item["key"], []).append(f"{item['measure']} {item['name']}".strip())
+        if item["key"] and item["name"] not in names.setdefault(item["key"], []):
+            names[item["key"]].append(item["name"])
     facts = [f"Name: {drink['name']}", f"Tastes: {', '.join(drink['tags']).lower()}"]
     if drink.get("alcohol_free"):
         facts.append("Alcohol: none, this is an alcohol-free drink")
     if drink.get("extra"):
         facts.append("None of the guest's own ingredients are used in it. It is only the closest idea")
     if drink["match"] is None:
-        needs = ", ".join(text for texts in amounts.values() for text in texts)
+        needs = ", ".join(text for texts in names.values() for text in texts)
         facts.append(f"Guest's ingredients: unknown. The recipe needs: {needs}")
     else:
-        add = ", ".join(text for key in drink["missing"] for text in amounts[key])
+        add = ", ".join(text for key in drink["missing"] for text in names[key])
         facts.append(f"Must add: {add}" if add else "Must add: nothing, the guest has everything")
     if drink["version"] == "everyday":
         rare = ", ".join(drink.get("original_rare") or ["a rare ingredient"]).lower()
@@ -674,7 +675,7 @@ def bartender_messages(recipes, targets, focus="balanced"):
     elif pick["missing"]:
         if pick.get("extra"):
             steps.append("Say honestly that it does not use the ingredients they ticked.")
-        steps.append("Name every ingredient under 'Must add' with its amount.")
+        steps.append("Name every ingredient under 'Must add'.")
     else:
         steps.append("Say they already have everything for it.")
     if pick["match"] is not None and tastes:
@@ -703,6 +704,10 @@ class BartenderUnavailable(Exception):
     """אין תשובה מה-AI. הפרטים נרשמים בלוג, והגולש מקבל הודעה כללית"""
 
 
+class AnswerUnusable(BartenderUnavailable):
+    """הספק ענה, אבל אי אפשר להציג את התשובה. הפנייה נספרת במכסה, ולא שולחים אותה שוב"""
+
+
 LLM_SECONDS = 20  # זמן מקסימלי לתשובה שלמה
 _LLM_SLOTS = threading.BoundedSemaphore(5)  # כמה תשובות נכתבות במקביל, כדי שה-AI לא יתפוס את כל השרת
 
@@ -720,6 +725,9 @@ def substitution_messages(drink, item, have, known=()):
     הטקסט של הגולש הוא רק have. הוא נשלח כמחרוזת JSON ומוגדר כשם של מצרך, כדי שהמודל לא יקרא אותו כהוראה.
     """
     recipe = "\n".join(f"- {i['measure']} {i['name']}".rstrip() for i in drink["ingredients"])
+    makes = ""
+    if drink.get("yield", 1) > 1:
+        makes = f" (makes {drink['yield']} servings, so compare amounts with this recipe, for example 'the same amount' or 'half')"
     language = "English"
     if re.search("[א-ת]", have):
         language = "Hebrew"
@@ -739,7 +747,7 @@ def substitution_messages(drink, item, have, known=()):
         "If it names no ingredient, still use the three lines: VERDICT: NO, and in WHY say that you need the name of one ingredient.\n"
         "- In BALANCE say only what changes, and do not repeat the rest of the recipe. Give liquids in ml.\n"
         f"- Write WHY and BALANCE in simple {language}. Keep the labels and YES or NO in English. No markdown.")
-    user = (f"DRINK: {drink['name']} (tastes {', '.join(drink['tags']).lower()})\nRECIPE\n{recipe}\n\n"
+    user = (f"DRINK: {drink['name']} (tastes {', '.join(drink['tags']).lower()})\nRECIPE{makes}\n{recipe}\n\n"
             f"INGREDIENT TO REPLACE: {item['measure']} {item['name']}\n"
             f"KNOWN GOOD SWAPS: {'; '.join(known) or 'none'}\n"
             f"GUEST HAS: {json.dumps(have, ensure_ascii=False)}")
@@ -754,7 +762,7 @@ def _parse_substitution(text):
     verdict = re.match(r"(YES|NO)\b", lines.get("VERDICT", ""), re.I)
     if not verdict or not lines.get("WHY"):
         log.warning("AI swap answer had an unexpected format")
-        raise BartenderUnavailable
+        raise AnswerUnusable
     return {"fits": verdict[1].upper() == "YES", "why": lines["WHY"][:300], "balance": lines.get("BALANCE", "")[:300]}
 
 
@@ -803,6 +811,10 @@ def _stream_completion(messages, whole=False, **options):
                 # רק סוג השגיאה: הטקסט המלא עלול לכלול את הבקשה עצמה
                 log.warning("Groq key %s failed: %s %s", index + 1, type(error).__name__, getattr(error, "status_code", ""))
                 _CURRENT_KEY_IDX = (index + 1) % len(keys_pool)
+            else:
+                if not started or whole and not finished:
+                    log.warning("AI answer was empty or cut")
+                    raise AnswerUnusable
             if started:
                 if whole and not finished:
                     log.warning("AI answer was cut in the middle")

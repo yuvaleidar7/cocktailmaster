@@ -278,3 +278,9 @@ def test_undiluted_and_hot_drinks_are_not_watered_down():
     drinks = {d["name"]: d for d in catalog.COCKTAILS}
     assert drinks["Whisky Mac"]["abv"] > 28
     assert drinks["Gin Fizz"]["abv"] < 20
+
+
+@pytest.mark.parametrize("name", ["Watermelon juice", "Chocolate syrup"])
+def test_liquids_are_never_weighed(name):
+    line = shopping.shop_line(name, "1 oz")
+    assert (line["unit"], line["amount"]) == ("ml", 30)

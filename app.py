@@ -35,6 +35,10 @@ def clean_error_report(event, hint):
         return None
     for private in ("headers", "cookies", "data", "query_string", "env"):
         event.get("request", {}).pop(private, None)
+    # שורות הגישה של uvicorn מצורפות לדיווח, ויש בהן את כתובת ה-IP של הגולש
+    crumbs = event.get("breadcrumbs")
+    if crumbs:
+        crumbs["values"] = [c for c in crumbs["values"] if c.get("category") != "uvicorn.access"]
     return event
 
 
@@ -203,9 +207,13 @@ def track_search(data: SearchRequest, total: int, ready: int):
         log.warning("PostHog event was not sent: %s", type(error).__name__)
 
 
+# התפריט לא משתנה עד ההפעלה הבאה. בנייה מחדש בכל כניסה לאתר האטה את השרת לכולם
+MENU = {"categories": catalog.ingredient_menu(), "rare": catalog.rare_ingredients(), "cocktail_count": len(catalog.COCKTAILS)}
+
+
 @app.get("/api/ingredients")
 def ingredients_endpoint():
-    return {"categories": catalog.ingredient_menu(), "rare": catalog.rare_ingredients(), "cocktail_count": len(catalog.COCKTAILS)}
+    return MENU
 
 
 @app.post("/api/search")
@@ -238,6 +246,13 @@ def spend_ai_budget():
         raise HTTPException(503, "The bartender is not available right now.", {"Retry-After": str(wait)})
 
 
+def no_ai_answer(error):
+    """503 לגולש. תקלה אצל הספק לא מרוקנת את המכסה היומית, אבל תשובה שהתקבלה ואי אפשר להציג אותה כן נספרת"""
+    if not isinstance(error, logic.AnswerUnusable):
+        AI_BUDGET.refund()
+    return HTTPException(503, "The bartender is not available right now.")
+
+
 @app.post("/chat")
 def chat_endpoint(data: SearchRequest):
     """הערת ברמן קצרה מה-AI על ארבע ההמלצות המובילות"""
@@ -249,9 +264,8 @@ def chat_endpoint(data: SearchRequest):
     note = logic.stream_bartender_note(found["results"], data.flavors, data.focus)
     try:
         first = next(note)  # מחכים למילה הראשונה, כדי שכשל יחזור כשגיאה ולא כטקסט של הברמן
-    except (StopIteration, logic.BartenderUnavailable):
-        AI_BUDGET.refund()  # לא התקבלה תשובה, אז תקלה זמנית אצל הספק לא מרוקנת את המכסה היומית
-        raise HTTPException(503, "The bartender is not available right now.") from None
+    except (StopIteration, logic.BartenderUnavailable) as error:
+        raise no_ai_answer(error) from None
     return NoteResponse(first, note)
 
 
@@ -287,9 +301,8 @@ def substitution_check_endpoint(data: SubstitutionRequest):
     spend_ai_budget()
     try:
         return logic.check_substitution(drink, item, data.have, known)
-    except logic.BartenderUnavailable:
-        AI_BUDGET.refund()
-        raise HTTPException(503, "The bartender is not available right now.") from None
+    except logic.BartenderUnavailable as error:
+        raise no_ai_answer(error) from None
 
 
 if __name__ == "__main__":

@@ -44,6 +44,18 @@
   "\\bsuperfine\\b": ""
  },
  "drinks": {
+  "Atlantic Sun": {"replace": {"Shake all the ingredients, top the drink with soda.": "Shake all the ingredients except the soda water with ice and strain into a glass. Top with the soda water."}, "why": "Fizzy drinks are not shaken"},
+  "#3 Cup": {"replace": {"then add the other ingredients. Shake everything with ice": "then add the other ingredients except the ginger beer. Shake with ice", "chilled Collins glass filled with ice.": "chilled Collins glass filled with ice. Top with the ginger beer."}, "why": "Fizzy drinks are not shaken"},
+  "El Burro": {"replace": {"then add the other ingredients. Shake everything with ice": "then add the other ingredients except the ginger beer. Shake with ice", "chilled Collins glass filled with ice.": "chilled Collins glass filled with ice. Top with the ginger beer."}, "why": "Fizzy drinks are not shaken"},
+  "French Maid": {"replace": {"then add the other ingredients. Shake everything with ice": "then add the other ingredients except the ginger beer. Shake with ice", "chilled Collins glass filled with ice.": "chilled Collins glass filled with ice. Top with the ginger beer."}, "why": "Fizzy drinks are not shaken"},
+  "Mezcal Mule": {"replace": {"then add the other ingredients. Shake everything with ice": "then add the other ingredients except the ginger beer. Shake with ice", "chilled rocks glass filled with ice.": "chilled rocks glass filled with ice. Top with the ginger beer."}, "why": "Fizzy drinks are not shaken"},
+  "Sage Old Buck": {"replace": {"then add the other ingredients. Shake everything with ice": "then add the other ingredients except the ginger beer. Shake with ice", "chilled Collins glass filled with ice.": "chilled Collins glass filled with ice. Top with the ginger beer."}, "why": "Fizzy drinks are not shaken"},
+  "El Diablo": {"replace": {"Shake everything with ice": "Shake everything except the ginger beer with ice", "chilled rocks glass filled with ice.": "chilled rocks glass filled with ice. Top with the ginger beer."}, "why": "Fizzy drinks are not shaken"},
+  "Harvest Sling": {"replace": {"Shake everything with ice": "Shake everything except the ginger beer with ice", "chilled Collins glass filled with ice.": "chilled Collins glass filled with ice. Top with the ginger beer."}, "why": "Fizzy drinks are not shaken"},
+  "National Aquarium": {"preparation": "Pour all ingredients except the lemon-lime soda into a shaker of ice. Shake well. Serve on the rocks and top with the soda.", "why": "Fizzy drinks are not shaken"},
+  "Absolut Summertime": {"preparation": "Add the vodka and the sweet and sour to a shaker filled with ice. Cover and shake vigorously. Strain into an ice filled collins glass and top with the lemon-lime soda and the soda water. Garnish with lemon.", "why": "Fizzy drinks are not shaken"},
+  "Judgment Day": {"measures": {"Allspice dram": "2 dashes"}, "why": "The source says two sprays; without a unit it became 60 ml"},
+  "Imperial Blueberry Fizz": {"measures": {"Blueberries": "2 tbsp"}, "why": "The source says 17.8 g, about 2 tablespoons"},
   "Mai-Tai": {"replace": {" * The Martinique": " NOTE: The Martinique", "an highball": "a highball"}, "glass": "Old-fashioned glass"},
   "Black Russian": {"replace": {" strain ingredients into old fashioned glass filled with ice.": ""}},
   "Bloody Mary": {"names": {"Pepper (Up to taste)": "Pepper"}},

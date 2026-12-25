@@ -1,6 +1,7 @@
 """בדיקות להגנות של השרת. לא פונות לשום שירות חיצוני."""
 import asyncio
 import gc
+import logging
 import re
 from pathlib import Path
 from types import SimpleNamespace
@@ -280,6 +281,9 @@ def test_long_ai_answer_is_cut(fake_groq, monkeypatch):
 
 
 # ---------- פרטיות ושיתוף ----------
+ACCESS_LINE = '203.0.113.7:0 - "GET /boom HTTP/1.1" 500'  # מחוץ לפונקציה, כי הדיווח כולל את שורות הקוד שלידה
+
+
 def test_error_reports_have_no_address():
     """עובר דרך ה-SDK האמיתי של Sentry, עם שליחה מזויפת"""
     import sentry_sdk
@@ -298,6 +302,9 @@ def test_error_reports_have_no_address():
 
             @site.get("/boom")
             def boom():
+                access = logging.getLogger("uvicorn.access")  # TestClient לא כותב את שורת הגישה, אז כותבים אותה כאן
+                access.setLevel(logging.INFO)
+                access.info(ACCESS_LINE)
                 raise RuntimeError("broken")
 
             @site.get("/busy")

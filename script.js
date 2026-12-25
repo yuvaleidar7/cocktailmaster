@@ -560,7 +560,7 @@ function amountsNote(drink, part) {
     if (drink.yield > 1) parts.push(`The original recipe makes ${drink.yield}.`);
     if (part) parts.push(`1 part = ${Planner.formatMl(part)}.`);
     else if (state.unit === 'parts') parts.push('This drink has no ratio, so amounts are in ml.');
-    if (state.servings !== drink.yield && drink.preparation.some(step => /\d\s*(?:ml|g|tsp|tbsp)\b/i.test(step))) {
+    if (state.servings !== drink.yield && drink.preparation.some(step => /\d\s*(?:ml|g|tsp|tbsp|dash(?:es)?|drops?|cups?)\b/i.test(step))) {
         parts.push(`Amounts inside the steps are for ${servingsWord(drink.yield)}.`);
     }
     return parts.join(' ');
@@ -755,7 +755,9 @@ async function search({ append = false, sort = null, onWait } = {}) {
     }, 4000)];
     try {
         const offset = append ? state.results.length : 0;
-        const response = await post('/api/search', requestBody(picks, { offset, limit: PAGE_SIZE }), request.signal);
+        // מיון לא מקצר רשימה שכבר נפתחה, עד 60: המקסימום של השרת לבקשה
+        const limit = sort ? Math.min(60, Math.max(PAGE_SIZE, state.results.length)) : PAGE_SIZE;
+        const response = await post('/api/search', requestBody(picks, { offset, limit }), request.signal);
         if (!response.ok) throw Object.assign(new Error(`Server answered ${response.status}`), { status: response.status });
         const data = await response.json();
         state.results = append ? [...state.results, ...data.results] : data.results;
@@ -784,6 +786,8 @@ async function search({ append = false, sort = null, onWait } = {}) {
 }
 
 // ---------- הערת הברמן (AI) ----------
+// הודעה לקוראי מסך, במקום אחד קבוע בדף
+const say = text => { $('said').textContent = text; };
 const NOTE_HINT = 'Get a short AI tip on which of these to make first.';
 let noteRequest;
 
@@ -798,6 +802,7 @@ async function askBartender() {
     const request = noteRequest = new AbortController();
     $('askBartender').setAttribute('aria-disabled', true);
     $('noteText').textContent = 'Thinking it over…';
+    say('Thinking it over…');
     try {
         const response = await post('/chat', requestBody(ranPicks), request.signal);
         if (!response.ok) throw Object.assign(new Error(), { status: response.status });
@@ -810,10 +815,12 @@ async function askBartender() {
             $('noteText').textContent = text.trim() || 'Thinking it over…';
         }
         if (!text.trim()) throw new Error('Empty answer');
+        say(text.trim());  // פעם אחת כשהתשובה שלמה, ולא בכל מילה שמגיעה
     } catch (error) {
         if (error.name === 'AbortError') return;
         $('noteText').textContent = error.status === 429 ? 'You have asked the bartender a lot. Try again later. The recipes above still work.'
             : 'The bartender is not available right now. The recipes above still work.';
+        say($('noteText').textContent);
     }
     $('askBartender').setAttribute('aria-disabled', false);
 }
@@ -903,6 +910,7 @@ function addToPlan(index) {
     }
     planned.cleared = null;
     planChanged();
+    say(`${drink.name}: ${servingsLabel(drink, inPlan(drink.name, version).servings)} in your plan`);
 }
 
 function planDrinkHtml(drink, index) {
