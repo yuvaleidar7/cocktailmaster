@@ -195,11 +195,9 @@ body:has(#actions[hidden]) .glass { bottom: -1px; }
 .slider .rail { position: relative; display: grid; container-type: inline-size; }
 /* קו קטן לכל יחידה, 0 עד 10. מרכז הידית נע בין 16px מהקצוות, ולכן גם הקווים */
 .scale { position: absolute; inset: 38px 16px auto; height: 13px; color: var(--muted); font: 600 12px/13px var(--text); pointer-events: none; }
-.scale i { position: absolute; left: calc(100% * var(--at)); translate: -50%; font-style: normal; }
-.scale i:nth-child(1) { left: -13px; translate: none; }
-.scale i:nth-child(2) { --at: 2 / 12; }
-.scale i:nth-child(3) { --at: 7 / 12; }
-.scale i:nth-child(4) { --at: 1; }
+.scale i { position: absolute; left: calc(100% * (var(--n) + 2) / 12); translate: -50%; font-style: normal; }
+.scale i:first-child { left: -13px; translate: none; }
+.scale i:last-child { translate: -32%; letter-spacing: -.04em; }  /* מתרחק מה-9 בטלפון */
 /*
  * script.js קובע את --fill בבת אחת. --shown רץ אחריו, והידית זזה יחד עם המילוי.
  * בזמן גרירה או מקלדת אין השהיה, כדי שהמחוון יישאר צמוד לאצבע.
@@ -218,6 +216,10 @@ body:has(#actions[hidden]) .glass { bottom: -1px; }
 .slider input::-moz-range-thumb { box-sizing: border-box; width: 32px; height: 32px; border: 2.5px solid var(--rail); border-radius: 50%; background: var(--c); translate: calc((var(--shown) - var(--fill)) * var(--travel)); transition: scale 160ms var(--ease-out); }
 .slider.off input::-webkit-slider-thumb { background: var(--page); }
 .slider.off input::-moz-range-thumb { background: var(--page); }
+/* טבעת המיקוד סביב הידית ולא סביב כל המחוון, כדי שלא תחתוך את המספרים */
+.slider input:focus-visible { outline: none; }
+.slider input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--page), 0 0 0 5px var(--ink); }
+.slider input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px var(--page), 0 0 0 5px var(--ink); }
 .slider input:active::-webkit-slider-thumb { scale: 1.12; }
 .slider input:active::-moz-range-thumb { scale: 1.12; }
 
@@ -673,6 +675,7 @@ footer .link { display: inline-flex; align-items: center; color: var(--page); }
     #welcome:has(#closeX[hidden]) .disclaimer { margin: 14px 0; }
     #welcome:has(#closeX[hidden]) .dialog-foot { padding-block: 8px 16px; }
 }
+@media (max-width: 370px) { .scale { font-size: 11px; } }
 @media (max-width: 350px) {
     #welcome:has(#closeX[hidden]) h2 { font-size: 36px; }
     .card { --shot: 92px; }
@@ -702,6 +705,7 @@ footer .link { display: inline-flex; align-items: center; color: var(--page); }
 @media (prefers-reduced-motion: reduce) { details::details-content { transition: none !important; } }
 /* מצב ניגודיות גבוהה של Windows מוחק צבעי רקע, אז הבחירה מסומנת בקו עבה */
 @media (forced-colors: active) {
+    .slider input:focus-visible { outline: 3px solid Highlight; }  /* כאן אין צללים, אז חוזרת מסגרת */
     :is(.chip, .tile, .versions button)[aria-pressed=true], .choice input:checked + span, .shop input:checked { outline: 3px solid Highlight; outline-offset: -3px; }
     .taste b, .slider input::-webkit-slider-runnable-track { forced-color-adjust: none; }
     .taste u, .taste p::before { forced-color-adjust: none; background: CanvasText; }

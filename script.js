@@ -223,13 +223,15 @@ function flavorWord(value) {
 
 // המחוון: "Any", רווח של צעד אחד, ואז 0 עד 10. הרווח מפריד בין "לא משנה לי" ל"בלי הטעם הזה"
 const ANY = -2, SPAN = 10 - ANY;
+// כל המספרים כתובים מתחת למחוון, כדי שיראו שכל צעד הוא 1
+const SCALE = `<i>Any</i>${Array.from({ length: 11 }, (_, n) => `<i style="--n:${n}">${n}</i>`).join('')}`;
 
 function buildMixer() {
     $('sliders').innerHTML = AXES.map(({ id, label }) => `
         <div class="slider off" id="row-${id}" style="--c:var(--${id})">
             <label for="flavor-${id}">${label}</label>
             <span class="rail"><input type="range" id="flavor-${id}" min="${ANY}" max="10" step="1" value="${ANY}">
-                <span class="scale" aria-hidden="true"><i>Any</i><i>0</i><i>5</i><i>10</i></span></span>
+                <span class="scale" aria-hidden="true">${SCALE}</span></span>
             <span class="value"></span>
             <button type="button" class="reset" aria-label="Reset ${label} to any" title="Reset ${label}">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4.6 10a8 8 0 1 1-.4 4.5"/></svg></button>
