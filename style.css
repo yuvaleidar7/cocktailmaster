@@ -49,7 +49,6 @@
     --mint: #cfd4c8;
     --cocoa: #cfd4c8;
     --icon: #c4ccc0;
-    --water: #aebbae;
     /* צורה */
     --r-control: 12px;
     --r-tag: 6px;
@@ -163,7 +162,7 @@ button, summary, label, input { touch-action: manipulation; }
 body:has(#actions[hidden]) .glass { bottom: -1px; }
 .glass .line { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
 /* לכל השכבות אותו זמן ובלי השהיה, אחרת נפתחים רווחים בין הצבעים */
-#layers rect, #waterLayer { transition: transform 400ms var(--ease-out); }
+#layers rect { transition: transform 400ms var(--ease-out); }
 
 .mixer { padding-bottom: 20px; }
 .mixer .hint { margin: 0 0 10px; }
@@ -179,7 +178,7 @@ body:has(#actions[hidden]) .glass { bottom: -1px; }
 .chip[data-preset="2"] { --pour: linear-gradient(var(--bitter) 0 0); }
 .chip[data-preset="3"] { --pour: linear-gradient(var(--strong) 0 0); }
 .chip[data-preset="4"] { --pour: linear-gradient(90deg, var(--sweet) 11%, var(--strong) 0); }
-.chip[data-preset="5"] { --pour: linear-gradient(90deg, var(--sweet) 82%, var(--sour) 0 91%, var(--bitter) 0); }
+.chip[data-preset="5"] { --pour: linear-gradient(var(--sweet) 0 0); }
 .chip[data-preset="6"] { --pour: linear-gradient(var(--spicy) 0 0); }
 .chip[data-preset="7"] { --pour: linear-gradient(var(--lemon) 0 0); }
 
@@ -193,7 +192,6 @@ body:has(#actions[hidden]) .glass { bottom: -1px; }
 .slider .reset[aria-disabled=true] { cursor: default; }
 .slider .reset[aria-disabled=true]:not(:focus-visible) { opacity: 0; pointer-events: none; }
 /* הסימון יושב מתחת למחוון של Strong ומיושר להתחלה שלו */
-.dry { display: flex; align-items: center; gap: 10px; width: fit-content; min-height: 44px; margin-left: 74px; font-size: var(--small); font-weight: 600; cursor: pointer; }
 .slider .rail { position: relative; display: grid; container-type: inline-size; }
 /* קו קטן לכל יחידה, 0 עד 10. מרכז הידית נע בין 16px מהקצוות, ולכן גם הקווים */
 .scale { position: absolute; inset: 38px 16px auto; height: 13px; color: var(--muted); font: 600 12px/13px var(--text); pointer-events: none; }
@@ -518,9 +516,9 @@ dialog { scrollbar-width: thin; scrollbar-color: var(--edge) transparent; }
 .stepper.small input { width: 46px; }
 .shop label { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 54px; padding-block: 6px; border-bottom: 1px solid var(--line); cursor: pointer; }
 /* תיבת סימון באותה שפה כמו המצרכים: ירוק מלא עם וי בקרם */
-:is(.shop, .dry) input { display: grid; place-content: center; width: 26px; height: 26px; margin: 0; border: var(--border); border-radius: 7px; background: var(--page); cursor: pointer; -webkit-appearance: none; appearance: none; transition: var(--tint); }
-:is(.shop, .dry) input:checked { background: var(--green); border-color: var(--green); }
-:is(.shop, .dry) input:checked::before { content: ""; width: 7px; height: 13px; margin-top: -3px; border: solid var(--page); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.shop input { display: grid; place-content: center; width: 26px; height: 26px; margin: 0; border: var(--border); border-radius: 7px; background: var(--page); cursor: pointer; -webkit-appearance: none; appearance: none; transition: var(--tint); }
+.shop input:checked { background: var(--green); border-color: var(--green); }
+.shop input:checked::before { content: ""; width: 7px; height: 13px; margin-top: -3px; border: solid var(--page); border-width: 0 3px 3px 0; transform: rotate(45deg); }
 .shop b, .shop small { display: block; }
 .shop b { font-weight: 600; }
 .shop small { color: var(--muted); font-size: 14px; line-height: 1.35; }
@@ -593,7 +591,6 @@ footer .link { display: inline-flex; align-items: center; color: var(--page); }
     .slider input { height: 40px; }
     .slider .value { grid-area: value; order: 0; }
     .slider .reset { grid-area: reset; justify-self: start; align-self: center; margin-block: -4px; }
-    .dry { margin: 0 0 4px; }
     .counter { border-top: 0; padding: 26px 0 32px; }
     .counter-grid, .foot-grid { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
     #spirits { margin-top: 0; }
@@ -695,7 +692,7 @@ footer .link { display: inline-flex; align-items: center; color: var(--page); }
 /* תנועה מופחתת: בלי תזוזה, ונשארים רק חילופי צבע ודהייה */
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    #layers rect, #waterLayer, .glass, .slider input, summary::after, .chip, .swap-pop, .actions { transition: none; }
+    #layers rect, .glass, .slider input, summary::after, .chip, .swap-pop, .actions { transition: none; }
     .bone, .skeleton .photo, .tile:focus:not(:focus-visible), #welcome .gate-fill { animation: none !important; }
     .button, .chip, .tile, .picked button, .close, .actions button, .versions button, .choice span, .swap-close, .swap-ask button { transform: none !important; }
     dialog, dialog[open] { transform: none; }
@@ -705,7 +702,7 @@ footer .link { display: inline-flex; align-items: center; color: var(--page); }
 @media (prefers-reduced-motion: reduce) { details::details-content { transition: none !important; } }
 /* מצב ניגודיות גבוהה של Windows מוחק צבעי רקע, אז הבחירה מסומנת בקו עבה */
 @media (forced-colors: active) {
-    :is(.chip, .tile, .versions button)[aria-pressed=true], .choice input:checked + span, :is(.shop, .dry) input:checked { outline: 3px solid Highlight; outline-offset: -3px; }
+    :is(.chip, .tile, .versions button)[aria-pressed=true], .choice input:checked + span, .shop input:checked { outline: 3px solid Highlight; outline-offset: -3px; }
     .taste b, .slider input::-webkit-slider-runnable-track { forced-color-adjust: none; }
     .taste u, .taste p::before { forced-color-adjust: none; background: CanvasText; }
 }

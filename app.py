@@ -168,7 +168,7 @@ Axis = Literal["sweet", "sour", "bitter", "strong", "spicy"]
 
 class SearchRequest(BaseModel):
     ingredients: list[Annotated[str, Field(max_length=80)]] = Field(default=[], max_length=200)
-    # רק הטעמים שהמשתמש קבע, 1-10 (strong: 0 = ללא אלכוהול)
+    # רק הטעמים שהמשתמש קבע, 0-10 (strong: 0 = ללא אלכוהול)
     flavors: dict[Axis, Annotated[float, Field(ge=0, le=10, allow_inf_nan=False)]] = {}
     offset: int = Field(default=0, ge=0, le=1000)
     limit: int = Field(default=catalog.PAGE, ge=1, le=60)

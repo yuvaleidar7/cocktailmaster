@@ -635,7 +635,7 @@ def _drink_facts(drink, targets):
     for axis, wanted in targets.items():
         if axis == "strong" and wanted == 0:
             continue  # "ללא אלכוהול" הוא סינון, לא טעם
-        gap = drink["flavor"][axis] - max(1, wanted)
+        gap = drink["flavor"][axis] - wanted
         if abs(gap) <= 1:
             close.append(axis)
             continue

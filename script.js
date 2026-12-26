@@ -12,7 +12,7 @@ const PRESETS = [
     { label: 'Bitter', flavors: { bitter: 8 } },
     { label: 'Strong', flavors: { strong: 9 } },
     { label: 'Dry', flavors: { sweet: 1, strong: 8 } },
-    { label: 'Dessert', flavors: { sweet: 9, sour: 1, bitter: 1 } },
+    { label: 'Dessert', flavors: { sweet: 9, sour: 0, bitter: 0 } },
     { label: 'Spicy', flavors: { spicy: 7 } },
     { label: 'Alcohol-free', flavors: { strong: 0 } },
 ];
@@ -233,7 +233,7 @@ function buildMixer() {
             <span class="value"></span>
             <button type="button" class="reset" aria-label="Reset ${label} to any" title="Reset ${label}">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4.6 10a8 8 0 1 1-.4 4.5"/></svg></button>
-        </div>${id === 'strong' ? '<label class="dry"><input type="checkbox" id="alcoholFree">Alcohol-free</label>' : ''}`).join('');
+        </div>`).join('');
     $('presets').innerHTML = PRESETS.map((p, i) =>
         `<button type="button" class="chip" data-preset="${i}">${esc(p.label)}</button>`).join('');
     $('layers').innerHTML = AXES.map(({ id }) =>
@@ -271,12 +271,6 @@ function buildMixer() {
         state.flavors = active ? {} : { ...PRESETS[button.dataset.preset].flavors };
         changed();
     });
-    // הסימון שליד Strong משנה רק את האלכוהול, וכך משלבים "בלי אלכוהול" עם כל טעם
-    $('alcoholFree').addEventListener('change', event => {
-        if (event.target.checked) state.flavors.strong = 0;
-        else delete state.flavors.strong;
-        changed();
-    });
     // רק הטעמים מתאפסים. המצרכים, הסינון והקוקטיילים שעל המסך נשארים
     $('resetFlavors').addEventListener('click', unlessDisabled(() => { state.flavors = {}; changed(); }));
 }
@@ -305,12 +299,9 @@ function renderMixer() {
     }
     const poured = AXES.filter(({ id }) => state.flavors[id]).map(({ id, label }) => `${label.toLowerCase()} ${state.flavors[id]}`);
     $('glass').setAttribute('aria-label', poured.length ? `Glass filled with ${poured.join(', ')}` : 'Empty glass');
-    // משקה בלי אלכוהול ובלי טעם שנבחר: הכוס מתמלאת מים, כדי שיהיה ברור שהבחירה נקלטה
-    $('waterLayer').style.transform = state.flavors.strong === 0 && !poured.length ? 'none' : 'translateY(200px)';
     for (const button of $('presets').children) {
         button.setAttribute('aria-pressed', sameFlavors(PRESETS[button.dataset.preset].flavors, state.flavors));
     }
-    $('alcoholFree').checked = state.flavors.strong === 0;
     $('resetFlavors').setAttribute('aria-disabled', !Object.keys(state.flavors).length);
 }
 
@@ -495,7 +486,7 @@ function buildBar() {
 // ---------- תוצאות ----------
 function tasteBars(drink) {
     return `<div class="taste">${AXES.map(({ id, label }) => {
-        const value = id === 'strong' && drink.alcohol_free ? 0 : drink.flavor[id], target = ranPicks?.flavors[id];
+        const value = drink.flavor[id], target = ranPicks?.flavors[id];
         const wanted = target === undefined ? '' : `<u style="left:${target * 10}%"></u>`;
         const title = `${label} ${value} of 10` + (target === undefined ? '' : `, you asked for ${target}`);
         return `<div style="--c:var(--${id})" title="${title}"><span>${label}</span>` +
