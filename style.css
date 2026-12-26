@@ -749,7 +749,7 @@ footer .link { display: inline-flex; align-items: center; color: var(--page); }
     .layout { display: block; }
     * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
     body:has(dialog[open]) { overflow: visible; }
-    html:has(dialog[open]) { background: var(--page); }  /* בלי הרקע הכהה שסביב החלון, הוא רק מבזבז דיו */
+    html { background: var(--page) !important; }  /* בלי הרקע הכהה שסביב החלון, הוא רק מבזבז דיו */
     dialog[open]::backdrop { background: none; }
     body:has(#planner[open]) > :not(#planner) { display: none !important; }
     #planner[open] { position: absolute; inset: 0 auto auto 0; width: 100%; max-width: none; max-height: none; margin: 0; overflow: visible; }
