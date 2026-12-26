@@ -91,8 +91,7 @@ function loadSelection() {
         const saved = JSON.parse(localStorage.getItem(STORE_KEY)) || {};
         for (const { id } of AXES) {
             const value = saved.flavors?.[id];
-            // 0 נשמר רק ב-Strong (בלי אלכוהול). בשאר הטעמים 0 הוא "לא נבחר"
-            if (Number.isFinite(value) && value >= (id === 'strong' ? 0 : 1) && value <= 10) state.flavors[id] = value;
+            if (Number.isFinite(value) && value >= 0 && value <= 10) state.flavors[id] = value;
         }
         state.bar = new Set(Array.isArray(saved.bar) ? saved.bar : []);
         if (FOCUS.includes(saved.focus)) state.focus = saved.focus;
@@ -222,11 +221,15 @@ function flavorWord(value) {
     return value <= 8 ? 'Bold' : 'Intense';
 }
 
+// המחוון: "Any", רווח של צעד אחד, ואז 0 עד 10. הרווח מפריד בין "לא משנה לי" ל"בלי הטעם הזה"
+const ANY = -2, SPAN = 10 - ANY;
+
 function buildMixer() {
     $('sliders').innerHTML = AXES.map(({ id, label }) => `
         <div class="slider off" id="row-${id}" style="--c:var(--${id})">
             <label for="flavor-${id}">${label}</label>
-            <span class="rail"><input type="range" id="flavor-${id}" min="0" max="10" step="1" value="0"></span>
+            <span class="rail"><input type="range" id="flavor-${id}" min="${ANY}" max="10" step="1" value="${ANY}">
+                <span class="scale" aria-hidden="true"><i>Any</i><i>0</i><i>5</i><i>10</i></span></span>
             <span class="value"></span>
             <button type="button" class="reset" aria-label="Reset ${label} to any" title="Reset ${label}">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4.6 10a8 8 0 1 1-.4 4.5"/></svg></button>
@@ -238,17 +241,20 @@ function buildMixer() {
 
     for (const { id } of AXES) {
         const input = $(`flavor-${id}`);
-        // גרירה חזרה ל-0 מבטלת את הבחירה. "בלי אלכוהול" נבחר רק בסימון שליד Strong או בכפתור המהיר
+        let before, dragging = false;
         input.addEventListener('input', () => {
-            const value = Number(input.value);
-            if (value) state.flavors[id] = value;
+            let value = Number(input.value);
+            // הרווח שבין Any ל-0: בגרירה הוא שייך ל-Any, ובמקלדת מדלגים מעליו לצד השני
+            if (value < 0) value = !dragging && value > ANY && state.flavors[id] === undefined ? 0 : ANY;
+            if (value >= 0) state.flavors[id] = value;
             else delete state.flavors[id];
             changed(id);
         });
         // בטלפון: אצבע שהתחילה על מחוון וגללה את הדף לא אמורה לשנות את הטעם
-        let before;
-        input.addEventListener('pointerdown', () => { before = { flavors: { ...state.flavors }, steps: history.length }; });
+        input.addEventListener('pointerdown', () => { dragging = true; before = { flavors: { ...state.flavors }, steps: history.length }; });
+        input.addEventListener('pointerup', () => { dragging = false; });
         input.addEventListener('pointercancel', () => {
+            dragging = false;
             state.flavors = before.flavors;
             history.length = Math.min(history.length, before.steps);
             current = snapshot();
@@ -288,10 +294,10 @@ function renderMixer() {
         const on = value !== undefined;
         const row = $(`row-${id}`), input = $(`flavor-${id}`);
         row.classList.toggle('off', !on);
-        input.value = value ?? 0;
-        input.style.setProperty('--fill', input.value / 10);
-        input.setAttribute('aria-valuetext', on ? (value ? `${value} of 10, ${flavorWord(value)}` : 'None') : 'Any');
-        row.querySelector('.value').textContent = on ? value || 'None' : 'Any';
+        input.value = value ?? ANY;
+        input.style.setProperty('--fill', (input.value - ANY) / SPAN);
+        input.setAttribute('aria-valuetext', on ? `${value} of 10, ${id === 'strong' && !value ? 'Alcohol-free' : flavorWord(value)}` : 'Any');
+        row.querySelector('.value').textContent = value ?? 'Any';
         row.querySelector('.reset').setAttribute('aria-disabled', !on);
         const height = total ? liquid * (value || 0) / total : 0;
         bottom -= height;
