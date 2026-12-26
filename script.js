@@ -600,10 +600,11 @@ function amountsHtml(drink) {
     return `<p class="hint">${esc(amountsNote(drink, part))}</p>${full}<ul>${items}</ul>`;
 }
 
-// כרטיס מלא: טעמים, מרכיבים והוראות הכנה
+// כרטיס מלא: טעמים, מרכיבים והוראות הכנה. ההכנה סגורה עד לחיצה, כדי שכל המשקה ייכנס במסך אחד
 function card(result, index) {
     const version = result.picked || result.version;
     const drink = result.versions[version] || result;
+    const steps = drink.preparation.length;
     const names = { everyday: 'Everyday version', original: 'Original recipe' };
     const switcher = Object.keys(result.versions).length < 2 ? '' : `<div class="versions" role="group" aria-label="Recipe version">${
         ['everyday', 'original'].map(v =>
@@ -625,10 +626,12 @@ function card(result, index) {
             ${switcher}${changed}
             <h4>Ingredients</h4>
             <div data-amounts>${amountsHtml(drink)}</div>
-            <h4>Preparation</h4>
-            <ol>${drink.preparation.map(step => `<li>${esc(step)}</li>`).join('')}</ol>
-            ${drink.notes.length ? `<div class="notes"><h4>Special instructions</h4>${
-                drink.notes.map(note => `<p>${esc(note)}</p>`).join('')}</div>` : ''}
+            <details class="prep">
+                <summary><h4>Preparation</h4><span class="hint">${steps} step${steps === 1 ? '' : 's'}</span></summary>
+                <ol>${drink.preparation.map(step => `<li>${esc(step)}</li>`).join('')}</ol>
+                ${drink.notes.length ? `<div class="notes"><h4>Special instructions</h4>${
+                    drink.notes.map(note => `<p>${esc(note)}</p>`).join('')}</div>` : ''}
+            </details>
             ${photoCredit(drink)}
         </div>
     </article>`;
@@ -1196,9 +1199,10 @@ function start() {
         if (!button) return;
         const article = button.closest('.card'), index = Number(article.dataset.index);
         state.results[index].picked = button.dataset.version;
-        const image = article.querySelector('img');
+        const image = article.querySelector('img'), open = article.querySelector('.prep').open;
         article.outerHTML = card(state.results[index], index);
         renderPlanButtons();
+        $('grid').querySelector(`.card[data-index="${index}"] .prep`).open = open;  // מי שפתח את ההכנה ממשיך לראות אותה
         $('grid').querySelector(`.card[data-index="${index}"] img`).replaceWith(image);  // אותה תמונה, בלי טעינה מחדש
         $('grid').querySelector(`.card[data-index="${index}"] [data-version="${button.dataset.version}"]`).focus({ preventScroll: true });
     });
