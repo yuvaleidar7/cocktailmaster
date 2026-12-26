@@ -54,13 +54,17 @@ def _prepare(drink):
     profile, _ = fe.flavor_profile(parts)
     abv = fe.served_abv(pours, drink["preparation"], plan["yield_unit"] == "batch")
     steps, notes = fe.split_notes(fe.preparation_steps(fe.text_to_ml(fe.plain_text(drink["preparation"]))))
+    # לפי המצרכים ולא לפי האחוז: גם כפית רום במשקה גדול היא אלכוהול, ולכן הדירוג שלה הוא לפחות 1
+    alcohol_free = not any(ingredient.abv for ingredient, _ in parts)
+    flavor = {axis: fe.rating(value) for axis, value in profile.items()}
+    if not alcohol_free:
+        flavor["strong"] = max(1, flavor["strong"])
     return {
         **drink, "ingredients": items, "preparation": steps, "notes": notes,
         "rare": sorted(needed.keys() & fe.SPECIAL),
         "yield": plan["yield"], "yield_unit": plan["yield_unit"],
-        "flavor": {axis: fe.rating(value) for axis, value in profile.items()}, "_taste": profile,
-        # לפי המצרכים ולא לפי האחוז: גם כפית רום במשקה גדול היא אלכוהול
-        "abv": abv, "alcohol_free": not any(ingredient.abv for ingredient, _ in parts),
+        "flavor": flavor, "_taste": profile,
+        "abv": abv, "alcohol_free": alcohol_free,
         "tags": fe.flavor_tags(profile), "family": substitutions.drink_family(needed, profile, abv), "_needed": needed,
         "_spirits": {key for key, ing in needed.items() if ing.category == fe.SPIRIT},
     }
@@ -271,7 +275,7 @@ SORTS = {
 
 def search(ingredients=(), flavors=None, offset=0, limit=PAGE, focus="balanced", mode="plan", familiarity="any", sort="match"):
     """
-    ingredients: שמות מרכיבים מהתפריט. flavors: {ציר: 1-10}, רק הטעמים שהמשתמש קבע (strong: 0 = בלי אלכוהול).
+    ingredients: שמות מרכיבים מהתפריט. flavors: {ציר: 0-10}, רק הטעמים שהמשתמש קבע (strong: 0 = בלי אלכוהול).
     focus: "balanced" (חצי-חצי), "ingredients" או "taste". משפיע רק כשנבחרו גם מצרכים וגם טעמים.
     mode: "plan" מציע גם משקאות שחסר להם משהו. "own" מחזיר רק מה שאפשר להכין עכשיו, גם אם זה פחות מחמישה.
     familiarity: "any", "known" (מוכרים) או "rare" (פחות מוכרים), לפי popularity.py.

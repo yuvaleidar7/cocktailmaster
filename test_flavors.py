@@ -46,7 +46,8 @@ def test_catalog_is_complete():
     for drink in catalog.COCKTAILS:
         assert (catalog.ROOT / "cocktail_images" / drink["image"]).is_file(), drink["name"]
         assert drink["ingredients"] and drink["preparation"], drink["name"]
-        assert all(v in range(1, 11) for v in drink["flavor"].values()), drink["name"]
+        assert all(v in range(0, 11) for v in drink["flavor"].values()), drink["name"]
+        assert (drink["flavor"]["strong"] == 0) == drink["alcohol_free"], drink["name"]  # 0 מבטיח "בלי אלכוהול"
 
 
 def test_every_source_ingredient_is_recognised():

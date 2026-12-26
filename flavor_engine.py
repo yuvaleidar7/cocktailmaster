@@ -750,8 +750,8 @@ def flavor_tags(profile):
 
 
 def rating(value):
-    """הציון שמוצג למשתמש: מספר שלם 1-10, כש-1 הוא "כמעט ולא מורגש\""""
-    return max(1, min(10, round(value)))
+    """הציון שמוצג למשתמש: מספר שלם 0-10, כש-0 הוא "אין מהטעם הזה\""""
+    return max(0, min(10, round(value)))
 
 
 _UNCHOSEN_WEIGHT = 0.5  # פחות מהמשקל הקטן ביותר של טעם שנבחר (1)
@@ -769,11 +769,11 @@ def flavor_fit(profile, targets):
         return None
     total = weights = 0
     for axis in AXES:
-        value = max(1, profile[axis])
+        value = profile[axis]
         if axis in targets:
             if axis == "strong" and targets[axis] == 0:
                 continue
-            weight, gap = max(5, targets[axis]), value - max(1, targets[axis])
+            weight, gap = max(5, targets[axis]), value - targets[axis]
         else:
             weight, gap = _UNCHOSEN_WEIGHT, max(0, value - _UNCHOSEN_LIMIT)
         total += weight * gap ** 2
