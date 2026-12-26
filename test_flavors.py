@@ -533,3 +533,32 @@ def test_rare_ingredients_name_a_group_from_the_menu():
     """מצרך נדיר שנבחר בחיפוש מוצג מסומן בתוך הקבוצה שלו"""
     groups = {group["category"] for group in catalog.ingredient_menu()}
     assert all(item["category"] in groups for item in catalog.rare_ingredients())
+
+
+@pytest.mark.parametrize("name, abv", [("Bombardino", 28.5), ("Carajillo", 10.3), ("Danbooka", 10.0), ("Moscow Mule", 8.6)])
+def test_hot_drinks_are_not_watered_down_by_ice(name, abv):
+    assert catalog.recipe(name)["abv"] == pytest.approx(abv, abs=.2)  # Moscow Mule: ספל עם קרח, ולכן כן מדולל
+
+
+def test_fizzy_drinks_are_never_shaken():
+    fizzy = {"Ginger Ale / Ginger Beer", "Soda Water", "Lemon-Lime Soda", "Cola", "Tonic Water", "Sparkling Wine"}
+    for drink in catalog.COCKTAILS:
+        if fizzy & drink["_needed"].keys():
+            steps = " ".join(drink["preparation"]).lower()
+            assert not re.search(r"shake (?:everything|all(?: the)? ingredients)(?! (?:with ice )?\(?(?:except|apart from))", steps), drink["name"]
+
+
+def test_similar_ingredients_keep_their_own_name():
+    names = [i["name"] for i in catalog.recipe("Seelbach Cocktail")["ingredients"]]
+    assert len(names) == len(set(names))
+    assert any("Lillet" in i["name"] for i in catalog.recipe("Vesper")["ingredients"])
+
+
+def test_everyday_version_skips_optional_rare_items():
+    drink = catalog.recipe("White Birch Fizz", "everyday")
+    assert "Campari / Aperol" not in drink["_needed"] and "gentian" not in " ".join(drink["preparation"]).lower()
+
+
+def test_menu_is_built_once(monkeypatch):
+    monkeypatch.setattr(catalog, "ingredient_menu", lambda: pytest.fail("rebuilt for a visitor"))
+    assert TestClient(app_module.app).get("/api/ingredients").json()["categories"]

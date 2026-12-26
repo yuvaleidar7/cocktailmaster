@@ -43,7 +43,8 @@ _TABLE = [
     (r"^ice$|^ice cubes?$|caramel coloring", "Ice", EXTRA, dict(staple=True)),
     (r"marshmallow", "Marshmallow", EXTRA, dict(staple=True)),
     (r"soda water|club soda|carbonated water|sparkling water", "Soda Water", JUICE, {}),
-    (r"orange flower water|rose water", "Orange Flower Water", EXTRA, {}),
+    (r"orange flower water", "Orange Flower Water", EXTRA, {}),
+    (r"rose water", "Orange Flower Water", EXTRA, dict(show="Rose Water")),
     (r"star anise", "Warm Spices", EXTRA, dict(spice=10, piece_ml=1)),
     (r"red bell pepper", "Fresh Fruit", JUICE, dict(sugar=.04, piece_ml=10, show="Red Bell Pepper")),
     (r"bell pepper", "Fresh Fruit", JUICE, dict(sugar=.03, piece_ml=10, show="Green Bell Pepper")),
@@ -54,9 +55,9 @@ _TABLE = [
     (r"^water$|plain water|^wormwood water", "Water", EXTRA, dict(staple=True)),
 
     # --- ביטרס ---
-    (r"orange bitters", "Bitters", EXTRA, dict(bitter=70, abv=.35)),
-    (r"peychaud", "Bitters", EXTRA, dict(bitter=70, abv=.35)),
-    (r"peach bitters", "Bitters", EXTRA, dict(bitter=60, abv=.35)),
+    (r"orange bitters", "Bitters", EXTRA, dict(bitter=70, abv=.35, show="Orange Bitters (or any bitters)")),
+    (r"peychaud", "Bitters", EXTRA, dict(bitter=70, abv=.35, show="Peychaud's Bitters (or any bitters)")),
+    (r"peach bitters", "Bitters", EXTRA, dict(bitter=60, abv=.35, show="Peach Bitters (or any bitters)")),
     (r"bitter lemon|russchian", "Tonic Water", JUICE, dict(sugar=.1, acid=.006, bitter=2.5, show="Bitter Lemon Soda")),
     (r"campari", "Campari / Aperol", LIQUEUR, dict(sugar=.24, bitter=25, abv=.25, show="Campari")),
     (r"angostura|bitters", "Bitters", EXTRA, dict(sugar=.04, bitter=90, abv=.45, spice=8)),
@@ -93,7 +94,8 @@ _TABLE = [
     (r"drambuie", "Herbal Liqueur", LIQUEUR, dict(sugar=.3, abv=.4)),
     (r"falernum", "Spiced Syrup", LIQUEUR, dict(sugar=.4, abv=.11, spice=1, show="Spiced Lime Syrup")),
     (r"allspice saint|allspice dram", "Spiced Syrup", LIQUEUR, dict(sugar=.25, abv=.22, spice=8, show="Allspice Liqueur")),
-    (r"absinthe|pernod|ricard|pastis|ouzo", "Anise Liqueur", LIQUEUR, dict(sugar=.02, bitter=4, abv=.55)),
+    *[(rx, "Anise Liqueur", LIQUEUR, dict(sugar=.02, bitter=4, abv=.55, show=show))
+      for rx, show in ((r"absinthe", "Absinthe (or pastis)"), (r"pernod|ricard|pastis", "Pastis (or absinthe)"), (r"ouzo", "Ouzo (or pastis)"))],
     (r"sambuc+a|anis|galliano", "Anise Liqueur", LIQUEUR, dict(sugar=.33, abv=.4)),
     (r"midori|melon liqueur", "Fruit Liqueur", LIQUEUR, dict(sugar=.4, abv=.2, show="Melon Liqueur")),
     (r"banan[ea] liqueur|creme de banan|pisang", "Fruit Liqueur", LIQUEUR, dict(sugar=.4, abv=.2, show="Banana Liqueur")),
@@ -120,7 +122,7 @@ _TABLE = [
     (r"bianco vermouth", "Sweet Vermouth", LIQUEUR, dict(sugar=.15, acid=.004, bitter=2, abv=.16, show="Sweet White Vermouth (Bianco)")),
     (r"dry vermouth", "Dry Vermouth", LIQUEUR, dict(sugar=.03, acid=.005, bitter=2.5, abv=.18)),
     (r"vermouth|dubonnet", "Sweet Vermouth", LIQUEUR, dict(sugar=.16, acid=.004, bitter=4, abv=.165)),
-    (r"lillet", "Dry Vermouth", LIQUEUR, dict(sugar=.09, acid=.005, bitter=3, abv=.17)),
+    (r"lillet", "Dry Vermouth", LIQUEUR, dict(sugar=.09, acid=.005, bitter=3, abv=.17, show="Lillet (or dry vermouth)")),
     (r"champagne|prosecco|cava|sparkling wine", "Sparkling Wine", LIQUEUR, dict(sugar=.01, acid=.006, abv=.12)),
     (r"\bport\b", "Dessert Wine", LIQUEUR, dict(sugar=.1, acid=.004, bitter=.5, abv=.2, show="Port Wine")),
     (r"sweet sherry", "Dessert Wine", LIQUEUR, dict(sugar=.2, acid=.004, bitter=.5, abv=.18, show="Sweet Sherry")),
@@ -240,7 +242,9 @@ _TABLE = [
     (r"mango|papaya|cantaloupe", "Fresh Fruit", JUICE, dict(sugar=.12, acid=.004, piece_ml=200)),
     (r"banana", "Fresh Fruit", JUICE, dict(sugar=.15, acid=.003, piece_ml=100)),
     (r"(?:rhubarb|pumpkin|prickly pear|tamarind) puree", "Fresh Fruit", JUICE, dict(sugar=.05, acid=.01)),
-    (r"grapes|\bfigs?\b", "Fresh Fruit", JUICE, dict(sugar=.15, acid=.004, piece_ml=30)),
+    (r"grapes", "Fresh Fruit", JUICE, dict(sugar=.15, acid=.004, piece_ml=5)),
+    (r"\bfigs?\b", "Fresh Fruit", JUICE, dict(sugar=.15, acid=.004, piece_ml=30)),
+    (r"blueberr(?:y|ies)", "Fresh Fruit", JUICE, dict(sugar=.07, acid=.009, piece_ml=1)),
     (r"berries|berry", "Fresh Fruit", JUICE, dict(sugar=.07, acid=.009, piece_ml=12)),
     (r"kiwi|fruit", "Fresh Fruit", JUICE, dict(sugar=.1, acid=.008, piece_ml=60)),
     (r"ginger ale", "Ginger Ale / Ginger Beer", JUICE, dict(sugar=.09, acid=.002, spice=1, show="Ginger Ale")),
@@ -249,6 +253,7 @@ _TABLE = [
     (r"cola|\bcoke\b|dr\.? pepper", "Cola", JUICE, dict(sugar=.107, acid=.0015, bitter=.4)),
     (r"espresso", "Coffee", JUICE, dict(bitter=9, piece_ml=30, show="Espresso")),
     (r"coffee", "Coffee", JUICE, dict(bitter=4, piece_ml=150)),
+    (r"thai tea", "Tea", JUICE, dict(bitter=1.5, piece_ml=200, show="Thai Tea Powder")),
     (r"\btea\b", "Tea", JUICE, dict(bitter=1.5, piece_ml=200)),
     (r"whipped cream", "Cream", JUICE, dict(sugar=.08, piece_ml=20, show="Whipped Cream")),
     (r"half-and-half|cream", "Cream", JUICE, dict(sugar=.03, piece_ml=30)),
@@ -303,14 +308,14 @@ _EVERYDAY_BY_NAME = {"Sherry": [("White wine", 1)], "Sweet Muscat Wine": [("Whit
 
 # איך המצרך הנדיר נקרא בהוראות ההכנה אחרי plain_text
 _RARE_WORDS = {
-    "Bitter Herbal Liqueur": r"bitter herbal liqueur|amaro\b(?: \w+ino\b)?|j[äa]germeister",
+    "Bitter Herbal Liqueur": r"bitter herbal liqueur|gentian liqueur|amaro\b(?: \w+ino\b)?|j[äa]germeister",
     "Herbal Liqueur": r"(?<!bitter )herbal liqueur",
     "Floral Liqueur": r"floral liqueur|violet liqueur|elderflower liqueur|st\.? germain",
     "Spiced Syrup": r"spiced (?:lime )?syrup|allspice (?:dram|liqueur)",
     "Cinnamon Liqueur": r"cinnamon (?:liqueur|schnapps)|goldschlager|firewater",
     "Dessert Wine": r"dessert wine|(?:ruby |tawny )?\bport\b(?: wine)?|(?:sweet )?muscat(?:el)?(?: wine)?|(?:\w+illado )?sherry|palo cortado",
     "Ginger Wine": r"(?:green )?ginger wine", "Wormwood": r"wormwood",
-    "Orange Flower Water": r"orange flower water",
+    "Orange Flower Water": r"orange flower water|rose water",
 }
 
 
@@ -357,7 +362,7 @@ def everyday_version(items, preparation):
         return sum(g.abv * measure_to_ml(r["measure"], g, r["name"]) for g, r in known if g)
 
     result = [dict(i) for i, g in zip(items, found) if not (g and g.key in SPECIAL)]
-    added, words = [], []
+    added, words, skipped = [], [], []
 
     def add(name, amount):
         """amount: כמות בטקסט, או מיליליטרים"""
@@ -378,6 +383,9 @@ def everyday_version(items, preparation):
     for item, ingredient in zip(items, found):
         if ingredient is None or ingredient.key not in SPECIAL:
             continue
+        if "optional" in f"{item['name']} {item['measure']}".lower():  # רשות: מוותרים עליו, ולא מחליפים אותו במצרך חובה
+            skipped.append(_RARE_WORDS[ingredient.key])
+            continue
         ml = measure_to_ml(item["measure"], ingredient, item["name"])
         removed += ml
         substitutes = _EVERYDAY_BY_NAME.get(ingredient.show, EVERYDAY[ingredient.key])
@@ -391,6 +399,8 @@ def everyday_version(items, preparation):
         words[0][1].insert(0, "Vodka")
 
     text = plain_text(preparation)
+    for pattern in skipped:
+        text = re.sub(rf"[^.]*(?:{pattern})[^.]*\.\s*", "", text, flags=re.I).strip()
     for pattern, poured in words:
         names = [n.lower() for n in poured]
         new = [n for n in names if not re.search(rf"\b{re.escape(n)}\b", text, re.I)]
@@ -399,6 +409,9 @@ def everyday_version(items, preparation):
     if len(result) > 2:
         text = re.sub(r"\bboth (?:of the )?ingredients\b", "all the ingredients", text, flags=re.I)
     text = re.sub(r"Crush the bitters and add to ice", "Add the bitters to the ice", text)
+    # הסירופ נכנס לשייקר עם השאר: הוא לא נמזג בסוף עם היין, ולא שוטפים בו את הכוס
+    text = re.sub(r"(except the red wine) and sugar syrup", r"\1", text)
+    text = re.sub(r"Rinse a chilled glass with the sugar syrup and pour out the excess\.\s*", "", text)
     return result, _add_everyday_steps(_collapse_repeats(text), added, result)
 
 
@@ -434,7 +447,7 @@ def plain_text(text):
         ingredient = identify(match.group(0))
         if ingredient is None:
             return match.group(0)
-        return re.sub(r"\s*\(.*?\)", "", display_name(match.group(0), ingredient).split(" or ")[0]).lower()
+        return re.sub(r"\s*\(.*?\)", "", display_name(match.group(0), ingredient).split(" or ")[0]).lower().replace("peychaud", "Peychaud")
     return _collapse_repeats(_BRANDS.sub(swap, unicodedata.normalize("NFC", text)))
 
 
@@ -710,7 +723,7 @@ _COOLED = re.compile(r"\bice[ds]?\b|shak|stir|blend|frozen|on the rocks|chill", 
 
 
 _NO_ICE = re.compile(r"\b(?:no|without)(?: any)? ice\b|do not stir", re.I)
-_HOT = re.compile(r"\b(?:hot|warm)\b(?: \w+)? (?:coffee|tea|chocolate)", re.I)  # במשקה חם "stir" ו-"chilled cream" הם לא קרח
+_HOT = re.compile(r"\b(?:hot|warm)\b(?: \w+)? (?:coffee|tea|chocolate)|hot espresso|pre-?heated|heatproof|low heat", re.I)  # במשקה חם "stir" ו-"chilled cream" הם לא קרח
 _ICED = re.compile(r"\bice[ds]?\b|shak|blend|frozen|on the rocks", re.I)
 _DISSOLVED = 0.6  # סוכר ואבקה מוסיפים לנוזל רק חלק מהנפח שלהם
 
@@ -721,8 +734,9 @@ def served_abv(pours, preparation, batch):
     ב-flavor_profile יש תמיד מים מקרח שנמס, אבל שוט או ליקר ביתי נמזגים בלי קרח. הטעם נשאר לפי ההנחה ההיא, כי עליה כוונו הקבועים.
     """
     volume = sum(ml * _DISSOLVED if powder or ing.show == "Sugar" else ml for ing, ml, powder in pours)
-    text = _NO_ICE.sub("", preparation)
-    cooled = (_ICED if _HOT.search(text) else _COOLED).search(text)
+    text = re.sub(r"For the cold version[^.]*\.?", "", _NO_ICE.sub("", preparation), flags=re.I)
+    hot = _HOT.search(text) or any(ing.key in ("Coffee", "Tea") for ing, _, _ in pours)
+    cooled = (_ICED if hot else _COOLED).search(text)
     if not batch and (any(ing.key == "Ice" for ing, _, _ in pours) or cooled):
         volume = sum(ml for _, ml, _ in pours) * _DILUTION
     return round(100 * sum(ing.abv * ml for ing, ml, _ in pours) / volume, 1) if volume else 0.0

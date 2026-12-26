@@ -146,7 +146,7 @@
         </div>
         <div class="amounts" id="amounts" hidden>
             <fieldset class="units sort" id="sortBox">
-                <legend class="amounts-label">Sort these cocktails by</legend>
+                <legend class="amounts-label">Sort all matches by</legend>
                 <label class="choice"><input type="radio" name="sort" value="match" checked><span>Best match</span></label>
                 <label class="choice"><input type="radio" name="sort" value="fewest"><span>Fewest ingredients</span></label>
                 <label class="choice"><input type="radio" name="sort" value="most"><span>Most ingredients</span></label>
@@ -174,7 +174,7 @@
         <p class="more-status" id="moreStatus" role="status"></p>
         <div class="note" id="noteBox" hidden>
             <button type="button" class="button" id="askBartender">Ask the bartender</button>
-            <p id="noteText" aria-live="polite">Get a short AI tip on which of these to make first.</p>
+            <p id="noteText">Get a short AI tip on which of these to make first.</p>
         </div>
     </section>
 </main>
@@ -197,6 +197,9 @@
     </div>
     </div>
 </footer>
+
+<!-- הודעות לקוראי מסך, נכתבות ב-script.js -->
+<p class="sr" id="said" role="status"></p>
 
 <!-- סרגל קבוע: ביטול הבחירה האחרונה ואיפוס הכול, מכל מקום בעמוד -->
 <div class="actions" id="actions" role="region" aria-label="Your choices" hidden>
@@ -291,7 +294,7 @@
 <!-- תחליפים למצרך: נפתח ליד המצרך שנלחץ, והתוכן נכתב ב-swaps.js -->
 <div class="swap-pop" id="swapPop" role="dialog" aria-labelledby="swapTitle" tabindex="-1" hidden></div>
 
-<script src="/planner.js?v=9"></script>
+<script src="/planner.js?v=10"></script>
 <script src="/swaps.js?v=9"></script>
 <script src="/script.js?v=14"></script>
 </body>

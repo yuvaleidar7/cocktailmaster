@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        file: [test_security.py, test_substitutions.py, test_flavors.py, test_matching_algorithm.py, test_backend_exhaustive.py]
+        file: [test_security.py, test_substitutions.py, test_planner.py, test_flavors.py, test_matching_algorithm.py, test_backend_exhaustive.py]
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
@@ -22,6 +22,13 @@ jobs:
         with: { python-version-file: .python-version, cache: pip }
       - run: pip install -r requirements.txt pytest pillow
       - run: python -m pytest -q ${{ matrix.file }}
+  javascript:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: for f in *.js; do node --check "$f" || exit 1; done
   vulnerabilities:
     runs-on: ubuntu-24.04  # Python 3.12.10 is not available on newer images
     timeout-minutes: 10
