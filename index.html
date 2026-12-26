@@ -19,30 +19,37 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style.css?v=12">
+    <link rel="stylesheet" href="/style.css?v=14">
     <link rel="manifest" href="/manifest.json">
     <link rel="icon" href="/images/icon.png">
     <link rel="apple-touch-icon" href="/images/icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#fdeca6">
+    <meta name="theme-color" content="#1F4D3A">
 </head>
 <body>
 
-<header class="hero">
+<header class="site-head">
+    <div class="wrap">
+        <svg viewBox="14 30 172 242" aria-hidden="true"><path d="M26 42H174L159 244Q157 260 141 260H59Q43 260 41 244Z" fill="none" stroke="#E9A90F" stroke-width="18" stroke-linejoin="round"/><path d="M45 128H155L148 236Q147 246 137 246H63Q53 246 52 236Z" fill="#E9A90F"/></svg>
+        <span>Cocktailmaster</span>
+    </div>
+</header>
+
+<div class="hero">
     <div class="wrap hero-grid">
         <div class="intro">
             <h1>What do you feel like drinking?</h1>
             <p>Choose a flavor, a kind of alcohol, or both. You get the five cocktails that fit best.</p>
             <!-- הכוס מתמלאת בשכבות לפי הטעמים שנבחרו -->
-            <svg class="glass" id="glass" viewBox="0 0 200 270" role="img" aria-label="Empty glass">
+            <div class="glass-stand">
+            <svg class="glass" id="glass" viewBox="22 8 174 254" role="img" aria-label="Empty glass">
                 <defs>
                     <clipPath id="bowl"><path d="M34 50 H166 L152 240 Q151 250 141 250 H59 Q49 250 48 240 Z"/></clipPath>
                 </defs>
-                <ellipse cx="104" cy="256" rx="76" ry="8" fill="var(--ink)" opacity=".14"/>
                 <path d="M26 42 H174 L159 244 Q157 260 141 260 H59 Q43 260 41 244 Z" fill="#fff" opacity=".5"/>
                 <g clip-path="url(#bowl)">
                     <g id="layers"></g>
-                    <rect id="waterLayer" x="30" y="80" width="140" height="170" fill="var(--sky)" opacity=".6" style="transform:translateY(200px)"/>
+                    <rect id="waterLayer" x="30" y="80" width="140" height="170" fill="var(--water)" style="transform:translateY(200px)"/>
                     <g fill="#fff" opacity=".26">
                         <rect x="58" y="150" width="40" height="40" rx="7" transform="rotate(-14 78 170)"/>
                         <rect x="102" y="182" width="42" height="42" rx="7" transform="rotate(11 123 203)"/>
@@ -52,29 +59,42 @@
                 </g>
                 <path d="M26 42 H174 L159 244 Q157 260 141 260 H59 Q43 260 41 244 Z" class="line"/>
                 <g transform="translate(160 44)">
-                    <circle r="31" fill="var(--peach)" stroke="var(--ink)" stroke-width="4"/>
+                    <circle r="31" fill="var(--action)" stroke="var(--ink)" stroke-width="4"/>
                     <circle r="23" fill="#fff"/>
-                    <path d="M0-21V21M-21 0H21M-15-15 15 15M15-15-15 15" stroke="var(--peach)" stroke-width="4"/>
+                    <path d="M0-21V21M-21 0H21M-15-15 15 15M15-15-15 15" stroke="var(--action)" stroke-width="4"/>
                 </g>
             </svg>
+            </div>
         </div>
 
         <section class="mixer" aria-labelledby="mixerTitle">
             <div class="row-head">
                 <h2 id="mixerTitle" tabindex="-1">Pick a flavor</h2>
+                <button type="button" class="link" id="resetFlavors" aria-disabled="true">Reset all flavors</button>
             </div>
             <div class="presets" id="presets" role="group" aria-label="Quick flavors"></div>
             <p class="hint">Or set how strong each flavor should be, from 1 (a hint) to 10 (intense). At 0 it stays on “Any”, which means you don’t mind. For any flavor without alcohol, tick “Alcohol-free” under Strong.</p>
             <div id="sliders"></div>
-            <button type="button" class="button light" id="resetFlavors" aria-disabled="true">Reset all flavors</button>
-            <h2 class="spirit-title" id="spiritTitle">Kind of alcohol</h2>
-            <p class="hint">Pick one or more to see drinks made with it, or skip this and go by flavor alone.</p>
-            <div class="tiles" id="spirits" role="group" aria-labelledby="spiritTitle"><i class="bone"></i><i class="bone"></i><i class="bone"></i><i class="bone"></i><i class="bone"></i><i class="bone"></i><i class="bone"></i></div>
-            <button type="button" class="button" id="findTop">Find my cocktails</button>
-            <p class="hint">Want to shop less? First <a href="#barTitle">add what you have at home</a>.</p>
         </section>
     </div>
-</header>
+</div>
+
+<!-- הדלפק: הכוס עומדת עליו, וסוגי האלכוהול מסודרים עליו -->
+<section class="counter" aria-labelledby="spiritTitle">
+    <div class="wrap counter-grid">
+        <div>
+            <h2 id="spiritTitle">Kind of alcohol</h2>
+            <p class="hint">Pick one or more to see drinks made with it, or skip this and go by flavor alone.</p>
+        </div>
+        <div>
+            <div class="tiles" id="spirits" role="group" aria-labelledby="spiritTitle"><i class="bone"></i><i class="bone"></i><i class="bone"></i><i class="bone"></i><i class="bone"></i><i class="bone"></i><i class="bone"></i></div>
+            <div class="go">
+                <button type="button" class="button" id="findTop">Find my cocktails</button>
+                <p class="hint">Want to shop less? First <a href="#barTitle">add what you have at home</a>.</p>
+            </div>
+        </div>
+    </div>
+</section>
 
 <main class="wrap layout">
     <section class="bar" aria-labelledby="barTitle">
@@ -87,7 +107,7 @@
             <span class="sr">Find an ingredient</span>
             <input type="search" id="ingredientSearch" placeholder="Find an ingredient" autocomplete="off">
         </label>
-        <p class="sr" id="searchStatus" role="status"></p>
+        <p class="search-status" id="searchStatus" role="status"></p>
         <div id="categories"><div class="tiles" aria-hidden="true"><i class="bone"></i><i class="bone"></i><i class="bone"></i><i class="bone"></i><i class="bone"></i><i class="bone"></i></div></div>
         <p class="hint">We assume you have ice, water, salt and pepper. Garnishes are optional.</p>
     </section>
@@ -160,10 +180,13 @@
     </section>
 </main>
 
-<footer class="wrap">
+<footer>
+    <div class="wrap foot-grid">
+    <p class="responsible">Please drink responsibly.</p>
+    <div>
     <p>Recipes come from the International Bartenders Association, two Kaggle datasets, Decent Cocktails (after The PDT Cocktail Book)
         and Wikipedia, plus a few home-bar recipes. Photos are from TheCocktailDB, Wikimedia Commons and photographers credited on their recipe.
-        Pictures from Decent Cocktails are AI-generated. Flavor and alcohol levels are estimates. Please drink responsibly.</p>
+        Pictures from Decent Cocktails are AI-generated. Flavor and alcohol levels are estimates.</p>
     <div class="footer-links">
         <button type="button" class="link" id="openAbout">About this app</button>
         <a class="link" href="https://iba-world.com/cocktails/all-cocktails/">IBA cocktails</a>
@@ -171,6 +194,8 @@
         <a class="link" href="https://www.kaggle.com/datasets/filipkin/cocktails-and-ingredients-dataset">Cocktails and Ingredients dataset</a>
         <a class="link" href="https://www.thecocktaildb.com">TheCocktailDB</a>
         <a class="link" href="https://media.decentespresso.com/cocktails/">Decent Cocktails</a>
+    </div>
+    </div>
     </div>
 </footer>
 
@@ -185,6 +210,29 @@
 
 <dialog id="welcome" aria-labelledby="welcomeTitle">
     <div class="dialog-body">
+        <svg class="gate-glass" viewBox="22 8 174 254" aria-hidden="true">
+            <defs><clipPath id="gateBowl"><path d="M34 50 H166 L152 240 Q151 250 141 250 H59 Q49 250 48 240 Z"/></clipPath></defs>
+            <g clip-path="url(#gateBowl)">
+                <g class="gate-fill">
+                    <rect x="30" y="206" width="140" height="44" fill="var(--sweet)"/>
+                    <rect x="30" y="166" width="140" height="40" fill="var(--sour)"/>
+                    <rect x="30" y="130" width="140" height="36" fill="var(--bitter)"/>
+                    <rect x="30" y="98" width="140" height="32" fill="var(--strong)"/>
+                    <rect x="30" y="70" width="140" height="28" fill="var(--spicy)"/>
+                </g>
+                <g fill="#fff" opacity=".26">
+                    <rect x="58" y="150" width="40" height="40" rx="7" transform="rotate(-14 78 170)"/>
+                    <rect x="102" y="182" width="42" height="42" rx="7" transform="rotate(11 123 203)"/>
+                    <rect x="98" y="112" width="38" height="38" rx="7" transform="rotate(24 117 131)"/>
+                </g>
+            </g>
+            <path d="M26 42 H174 L159 244 Q157 260 141 260 H59 Q43 260 41 244 Z" fill="none" stroke="var(--page)" stroke-width="4" stroke-linejoin="round"/>
+            <g transform="translate(160 44)">
+                <circle r="31" fill="var(--action)" stroke="var(--page)" stroke-width="4"/>
+                <circle r="23" fill="#fff"/>
+                <path d="M0-21V21M-21 0H21M-15-15 15 15M15-15-15 15" stroke="var(--action)" stroke-width="4"/>
+            </g>
+        </svg>
         <div class="dialog-head">
             <h2 id="welcomeTitle" tabindex="-1" autofocus>Welcome to Cocktailmaster</h2>
             <button type="button" class="close" id="closeX" aria-label="Close">
